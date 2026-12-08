@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTMM All-In-One Template MT5 — User Guide | G-Labs</title>
+<meta name="description" content="User guide for the G-Labs BTMM All-In-One Template indicator for MetaTrader 5. Covers TDI, EMAs, Asian stop-hunt zones, sessions, signals, ADR panel, and setup.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.g-labs.software/guides/BTMM_All_In_One_UserGuide.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.g-labs.software/guides/BTMM_All_In_One_UserGuide.html">
+<meta property="og:title" content="BTMM All-In-One Template MT5 — User Guide | G-Labs">
+<meta property="og:description" content="Complete user guide for the BTMM All-In-One Template indicator on MetaTrader 5.">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181b23;
+    --surface2: #1e2230;
+    --border: #2a2e3a;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --green: #22c55e;
+    --red: #ef4444;
+    --gold: #eab308;
+    --mustard: #f5d732;
+    --ketchup: #e14141;
+    --water: #3cd7d7;
+    --mayo: #e1e1eb;
+    --berry: #8270d2;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --heading: #f1f5f9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .hero {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.12), transparent 60%),
+      linear-gradient(135deg, #0c1220 0%, #162038 50%, #0c1220 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 24px 48px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.35rem;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin: 18px 0 8px;
+  }
+  .hero .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 4px; }
+  .hero .version {
+    display: inline-block;
+    background: var(--gold);
+    color: #1a1408;
+    font-size: 0.75rem;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 14px;
+  }
+  .hero-logo {
+    width: 96px; height: 96px; margin: 0 auto;
+    border: 2px solid #d4a843; border-radius: 12px;
+    background: #0e0e16;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-logo span {
+    font-weight: 800; color: #fff; font-size: 0.95rem; letter-spacing: 1px;
+  }
+  .hero-logo small {
+    position: absolute; top: 8px; font-size: 0.55rem; color: #d4a843; letter-spacing: 2px;
+  }
+
+  .wrapper { display: flex; max-width: 1360px; margin: 0 auto; }
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; width: 260px; min-width: 260px;
+    overflow-y: auto; background: var(--surface); border-right: 1px solid var(--border);
+    padding: 28px 0; font-size: 0.88rem;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .sidebar .nav-group { margin-bottom: 20px; }
+  .sidebar .nav-title {
+    color: var(--muted); font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 1px; padding: 0 22px; margin-bottom: 6px; font-weight: 700;
+  }
+  .sidebar a {
+    display: block; padding: 5px 22px; color: var(--muted);
+    transition: all .15s; border-left: 2px solid transparent;
+  }
+  .sidebar a:hover {
+    color: var(--text); background: rgba(59,130,246,0.06);
+    border-left-color: var(--accent); text-decoration: none;
+  }
+  .content { flex: 1; min-width: 0; padding: 48px 52px 80px; }
+
+  h2 {
+    font-size: 1.55rem; color: var(--heading); margin: 52px 0 16px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); letter-spacing: -0.3px;
+  }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 1.15rem; color: var(--accent2); margin: 32px 0 10px; }
+  h4 { font-size: 1rem; color: var(--gold); margin: 22px 0 8px; }
+  p { margin-bottom: 12px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.9rem; }
+  thead th {
+    background: var(--surface2); color: var(--heading); font-weight: 600;
+    text-align: left; padding: 10px 14px; border: 1px solid var(--border); white-space: nowrap;
+  }
+  tbody td { padding: 9px 14px; border: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,0.015); }
+  code {
+    background: var(--surface2); padding: 2px 6px; border-radius: 4px;
+    font-size: 0.88em; font-family: Consolas, 'Cascadia Code', monospace; color: var(--accent2);
+  }
+  .param-table td:first-child {
+    color: var(--accent); font-family: Consolas, monospace; font-size: 0.88em; white-space: nowrap;
+  }
+  .param-table td:nth-child(2) { color: var(--muted); white-space: nowrap; }
+
+  .box { border-radius: 8px; padding: 16px 20px; margin: 18px 0; border-left: 4px solid; }
+  .box-info { background: rgba(59,130,246,0.08); border-color: var(--accent); }
+  .box-tip  { background: rgba(34,197,94,0.08); border-color: var(--green); }
+  .box-warn { background: rgba(234,179,8,0.08); border-color: var(--gold); }
+  .box strong { display: block; margin-bottom: 4px; }
+  .box-info strong { color: var(--accent); }
+  .box-tip strong  { color: var(--green); }
+  .box-warn strong { color: var(--gold); }
+  ul, ol { margin: 8px 0 14px 24px; }
+  li { margin-bottom: 4px; }
+  .swatch {
+    display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+    margin-right: 6px; vertical-align: middle;
+  }
+
+  /* Visual figures */
+  .figure {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 18px 12px;
+    margin: 22px 0 28px;
+    overflow: hidden;
+  }
+  .figure svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #0c0e14; }
+  .figure figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .fig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 22px 0 28px;
+  }
+  .fig-grid .figure { margin: 0; }
+  .legend-row {
+    display: flex; flex-wrap: wrap; gap: 14px 22px;
+    margin: 8px 0 18px; font-size: 0.88rem; color: var(--muted);
+  }
+  .legend-row span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend-line {
+    display: inline-block; width: 22px; height: 3px; border-radius: 2px;
+  }
+
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin: 18px 0 28px;
+  }
+  .flow-step {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; color: var(--heading);
+  }
+  .flow-step b { color: var(--gold); display: block; font-size: 0.72rem; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .flow-arrow { color: var(--accent); font-size: 1.2rem; font-weight: 700; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 24px; text-align: center;
+    color: var(--muted); font-size: 0.85rem;
+  }
+  @media (max-width: 980px) {
+    .wrapper { flex-direction: column; }
+    .sidebar { position: relative; height: auto; width: 100%; min-width: 0; border-right: none; border-bottom: 1px solid var(--border); }
+    .content { padding: 32px 18px 60px; }
+    .hero h1 { font-size: 1.7rem; }
+    .fig-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">
+    <small>G-LABS</small>
+    <span>BTMM</span>
+  </div>
+  <h1>BTMM All-In-One Template</h1>
+  <p class="subtitle">Complete Beat The Market Maker chart template for MetaTrader 5</p>
+  <p class="subtitle">TDI · 5 EMAs · Sessions · Stop Hunt Zones · Signals · W/M · ADR Panel</p>
+  <span class="version">v3.03 · Indicator · MT5</span>
+</div>
+
+<div class="wrapper">
+  <nav class="sidebar">
+    <div class="nav-group">
+      <div class="nav-title">Start</div>
+      <a href="#overview">Overview</a>
+      <a href="#install">Installation</a>
+      <a href="#quickstart">Quick Start</a>
+      <a href="#anatomy">Chart Anatomy</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">Features</div>
+      <a href="#tdi">TDI Oscillator</a>
+      <a href="#emas">Moving Averages</a>
+      <a href="#sessions">Session Boxes</a>
+      <a href="#stophunt">Stop Hunt Zones</a>
+      <a href="#signals">Signal Arrows</a>
+      <a href="#wm">W/M Shark Fins</a>
+      <a href="#ranges">Range Boxes</a>
+      <a href="#days">Day Labels</a>
+      <a href="#yhl">Yesterday H/L</a>
+      <a href="#panel">ADR Panel</a>
+      <a href="#help">Help Panel</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">Reference</div>
+      <a href="#inputs">Inputs</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
+    </div>
+  </nav>
+
+  <main class="content">
+
+    <h2 id="overview">Overview</h2>
+    <p>
+      <strong>BTMM All-In-One Template</strong> is a MetaTrader 5 indicator that replaces a full
+      Beat The Market Maker chart template with one file. The TDI lives in a sub-window; everything
+      else draws on the main chart: five EMAs, Asian / London / New York boxes, Asian stop-hunt
+      trading zones (25–50 pips), signal arrows, W/M shark-fin detection, ATR range boxes,
+      day labels, yesterday high/low, and a live ADR panel.
+    </p>
+    <div class="box box-info">
+      <strong>What this is</strong>
+      An educational / analytical chart template indicator. It does not place trades.
+      Built to support Steve Mauro’s Market Maker Method workflow on MT5.
+    </div>
+
+    <!-- CHART ANATOMY HERO DIAGRAM -->
+    <h2 id="anatomy">Chart Anatomy</h2>
+    <p>Everything the indicator draws at a glance:</p>
+
+    <figure class="figure">
+      <svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full chart anatomy diagram">
+        <rect width="980" height="520" fill="#0c0e14"/>
+        <!-- main chart area -->
+        <rect x="40" y="28" width="700" height="300" rx="6" fill="#12151d" stroke="#2a2e3a"/>
+        <!-- TDI subwindow -->
+        <rect x="40" y="340" width="700" height="150" rx="6" fill="#10131a" stroke="#2a2e3a"/>
+
+        <!-- Day separators -->
+        <line x1="160" y1="28" x2="160" y2="328" stroke="#32364a" stroke-dasharray="3 4"/>
+        <line x1="300" y1="28" x2="300" y2="328" stroke="#32364a" stroke-dasharray="3 4"/>
+        <line x1="440" y1="28" x2="440" y2="328" stroke="#32364a" stroke-dasharray="3 4"/>
+        <line x1="580" y1="28" x2="580" y2="328" stroke="#32364a" stroke-dasharray="3 4"/>
+        <text x="168" y="320" fill="#c0c0c0" font-size="11" font-family="Segoe UI">Mon 24</text>
+        <text x="308" y="320" fill="#c0c0c0" font-size="11" font-family="Segoe UI">Tue 25</text>
+        <text x="448" y="320" fill="#c0c0c0" font-size="11" font-family="Segoe UI">Wed 26</text>
+
+        <!-- Asian box -->
+        <rect x="180" y="150" width="110" height="90" fill="rgba(20,30,45,0.55)" stroke="#3cd7d7" stroke-width="1.5"/>
+        <line x1="180" y1="195" x2="290" y2="195" stroke="#3cd7d7" stroke-dasharray="4 3"/>
+        <text x="200" y="145" fill="#3cd7d7" font-size="11" font-family="Segoe UI" font-weight="700">ASIAN</text>
+        <text x="205" y="200" fill="#ffffff" font-size="10" font-family="Segoe UI">R=38</text>
+        <!-- Asian H/L extend -->
+        <line x1="290" y1="150" x2="520" y2="150" stroke="#3cd7d7" stroke-dasharray="5 4" opacity="0.7"/>
+        <line x1="290" y1="240" x2="520" y2="240" stroke="#3cd7d7" stroke-dasharray="5 4" opacity="0.7"/>
+
+        <!-- Stop hunt upper -->
+        <rect x="290" y="100" width="200" height="40" fill="rgba(55,30,25,0.55)" stroke="#ff6347" stroke-width="1.2"/>
+        <text x="340" y="125" fill="#ff6347" font-size="11" font-family="Segoe UI" font-weight="700">SH 25-50</text>
+        <!-- Stop hunt lower -->
+        <rect x="290" y="250" width="200" height="40" fill="rgba(25,40,40,0.55)" stroke="#3cd7d7" stroke-width="1.2"/>
+        <text x="340" y="275" fill="#3cd7d7" font-size="11" font-family="Segoe UI" font-weight="700">SH 25-50</text>
+
+        <!-- London / NY outlines -->
+        <rect x="300" y="130" width="130" height="130" fill="none" stroke="#ff4500" stroke-width="1" opacity="0.55"/>
+        <text x="325" y="122" fill="#ff4500" font-size="10" font-family="Segoe UI">LONDON</text>
+        <rect x="390" y="120" width="140" height="150" fill="none" stroke="#3ce13c" stroke-width="1" opacity="0.5"/>
+        <text x="430" y="114" fill="#3ce13c" font-size="10" font-family="Segoe UI">NEW YORK</text>
+
+        <!-- EMA curves -->
+        <path d="M60,210 C120,205 180,180 240,175 S360,190 420,160 S540,120 700,130" fill="none" stroke="#f5d732" stroke-width="2"/>
+        <path d="M60,220 C120,215 180,195 240,190 S360,200 420,175 S540,145 700,150" fill="none" stroke="#e14141" stroke-width="2"/>
+        <path d="M60,235 C140,230 220,220 300,210 S460,200 560,185 700,180" fill="none" stroke="#3cd7d7" stroke-width="2"/>
+        <path d="M60,250 C160,248 280,240 400,230 S560,220 700,210" fill="none" stroke="#e1e1eb" stroke-width="2"/>
+        <path d="M60,268 C200,265 360,260 520,255 700,248" fill="none" stroke="#8270d2" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+        <!-- Candles hint -->
+        <g stroke-linecap="round">
+          <line x1="620" y1="140" x2="620" y2="200" stroke="#888"/>
+          <rect x="614" y="150" width="12" height="35" fill="#3ce13c"/>
+          <line x1="645" y1="155" x2="645" y2="215" stroke="#888"/>
+          <rect x="639" y="165" width="12" height="40" fill="#e14141"/>
+          <line x1="670" y1="148" x2="670" y2="205" stroke="#888"/>
+          <rect x="664" y="155" width="12" height="38" fill="#3ce13c"/>
+        </g>
+
+        <!-- Buy arrow -->
+        <polygon points="560,205 552,218 568,218" fill="#3ce13c"/>
+        <!-- Sell arrow -->
+        <polygon points="500,125 492,112 508,112" fill="#e14141"/>
+
+        <!-- ADR panel -->
+        <rect x="760" y="28" width="180" height="300" rx="6" fill="#1a1c24" stroke="#3a3e4a"/>
+        <text x="775" y="50" fill="#d4a843" font-size="12" font-family="Segoe UI" font-weight="700">ADR PANEL</text>
+        <text x="775" y="78" fill="#a0a4b0" font-size="11" font-family="Consolas">ASK</text>
+        <text x="870" y="78" fill="#3ce13c" font-size="11" font-family="Consolas">1.0854</text>
+        <text x="775" y="98" fill="#a0a4b0" font-size="11" font-family="Consolas">Spread</text>
+        <text x="870" y="98" fill="#3ce13c" font-size="11" font-family="Consolas">1.2</text>
+        <line x1="775" y1="110" x2="920" y2="110" stroke="#3a3e4a"/>
+        <text x="775" y="130" fill="#a0a4b0" font-size="11" font-family="Consolas">ADR High</text>
+        <text x="870" y="130" fill="#3cd7d7" font-size="11" font-family="Consolas">1.0889</text>
+        <text x="775" y="150" fill="#a0a4b0" font-size="11" font-family="Consolas">HOD</text>
+        <text x="870" y="150" fill="#ffe632" font-size="11" font-family="Consolas">1.0876</text>
+        <text x="775" y="170" fill="#a0a4b0" font-size="11" font-family="Consolas">LOD</text>
+        <text x="870" y="170" fill="#ffe632" font-size="11" font-family="Consolas">1.0831</text>
+        <text x="775" y="190" fill="#a0a4b0" font-size="11" font-family="Consolas">ADR Low</text>
+        <text x="870" y="190" fill="#3cd7d7" font-size="11" font-family="Consolas">1.0819</text>
+        <line x1="775" y1="202" x2="920" y2="202" stroke="#3a3e4a"/>
+        <text x="775" y="222" fill="#a0a4b0" font-size="11" font-family="Consolas">Today%</text>
+        <text x="870" y="222" fill="#3ce13c" font-size="11" font-family="Consolas">53%</text>
+        <text x="775" y="242" fill="#a0a4b0" font-size="11" font-family="Consolas">TDI Bias</text>
+        <text x="870" y="242" fill="#3ce13c" font-size="11" font-family="Consolas">BULL</text>
+        <text x="775" y="262" fill="#a0a4b0" font-size="11" font-family="Consolas">Candle</text>
+        <text x="870" y="262" fill="#3cd7d7" font-size="11" font-family="Consolas">42:15</text>
+        <text x="775" y="300" fill="#666" font-size="10" font-family="Segoe UI">26 live rows</text>
+
+        <!-- Buttons -->
+        <rect x="52" y="40" width="28" height="20" rx="4" fill="#323246" stroke="#3cd7d7"/>
+        <text x="60" y="54" fill="#fff" font-size="12" font-family="Segoe UI" font-weight="700">?</text>
+        <rect x="88" y="40" width="78" height="20" rx="4" fill="#233c2d" stroke="#3ce13c"/>
+        <text x="96" y="54" fill="#fff" font-size="10" font-family="Segoe UI">LON/NY ON</text>
+
+        <!-- TDI lines -->
+        <line x1="50" y1="370" x2="730" y2="370" stroke="#3a3e4a" stroke-dasharray="3 3"/>
+        <line x1="50" y1="415" x2="730" y2="415" stroke="#3a3e4a" stroke-dasharray="3 3"/>
+        <line x1="50" y1="460" x2="730" y2="460" stroke="#3a3e4a" stroke-dasharray="3 3"/>
+        <text x="735" y="374" fill="#666" font-size="10" font-family="Consolas">68</text>
+        <text x="735" y="419" fill="#666" font-size="10" font-family="Consolas">50</text>
+        <text x="735" y="464" fill="#666" font-size="10" font-family="Consolas">32</text>
+        <path d="M60,430 C120,440 180,455 240,450 S340,400 400,390 S500,370 560,385 S650,420 720,410" fill="none" stroke="#2890ff" stroke-width="1"/>
+        <path d="M60,400 C120,390 180,370 240,375 S340,420 400,430 S500,450 560,440 S650,400 720,405" fill="none" stroke="#2890ff" stroke-width="1"/>
+        <path d="M60,415 C140,410 220,395 300,400 S460,430 560,420 720,415" fill="none" stroke="#ffe632" stroke-width="2"/>
+        <path d="M60,420 C130,425 200,435 280,425 S420,390 500,385 S620,400 720,395" fill="none" stroke="#e14141" stroke-width="2"/>
+        <path d="M60,425 C120,435 190,450 270,440 S400,380 480,375 S620,395 720,388" fill="none" stroke="#3ce13c" stroke-width="2.2"/>
+        <text x="50" y="358" fill="#d4a843" font-size="11" font-family="Segoe UI" font-weight="700">TDI SUB-WINDOW</text>
+
+        <!-- Callouts on right of anatomy -->
+        <text x="760" y="360" fill="#ff6347" font-size="11" font-family="Segoe UI">▲ Tomato = upper hunt zone</text>
+        <text x="760" y="380" fill="#3cd7d7" font-size="11" font-family="Segoe UI">▼ Aqua = lower hunt zone</text>
+        <text x="760" y="400" fill="#f5d732" font-size="11" font-family="Segoe UI">— Yellow = 5 EMA</text>
+        <text x="760" y="420" fill="#e14141" font-size="11" font-family="Segoe UI">— Red = 13 EMA</text>
+        <text x="760" y="440" fill="#3cd7d7" font-size="11" font-family="Segoe UI">— Cyan = 50 EMA</text>
+        <text x="760" y="460" fill="#e1e1eb" font-size="11" font-family="Segoe UI">— White = 200 EMA</text>
+        <text x="760" y="480" fill="#8270d2" font-size="11" font-family="Segoe UI">·· Purple = 800 EMA</text>
+      </svg>
+      <figcaption>Full template layout: Asian box + SH 25-50 zones, EMAs, sessions, ADR panel, and TDI sub-window.</figcaption>
+    </figure>
+
+    <h2 id="install">Installation</h2>
+    <ol>
+      <li>In MetaTrader 5 open <code>File → Open Data Folder</code>.</li>
+      <li>Go to <code>MQL5 → Indicators</code>.</li>
+      <li>Copy <code>BTMM_All_In_One.ex5</code> into that folder (Market installs do this automatically).</li>
+      <li>Navigator → right-click <strong>Indicators</strong> → <strong>Refresh</strong>.</li>
+      <li>Drag <strong>BTMM All-In-One</strong> onto a chart (EURUSD / GBPUSD, H1 or M15 recommended).</li>
+    </ol>
+
+    <h2 id="quickstart">Quick Start</h2>
+    <ol>
+      <li>Attach with defaults.</li>
+      <li>Confirm TDI in the lower window.</li>
+      <li>Confirm five EMAs on price.</li>
+      <li>Confirm Asian cyan box + <strong>SH 25-50</strong> bands above and below.</li>
+      <li>Use <code>LON/NY</code> to tidy London/NY; Asian always stays.</li>
+      <li>Click <code>?</code> for the abbreviation guide.</li>
+    </ol>
+
+    <h2 id="tdi">Traders Dynamic Index (TDI)</h2>
+    <p>Five-line momentum oscillator in a dedicated sub-window.</p>
+
+    <div class="legend-row">
+      <span><i class="legend-line" style="background:#2890ff"></i> Volatility Bands</span>
+      <span><i class="legend-line" style="background:#3ce13c"></i> RSI Price</span>
+      <span><i class="legend-line" style="background:#e14141"></i> Trade Signal</span>
+      <span><i class="legend-line" style="background:#ffe632"></i> Market Base</span>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TDI oscillator diagram">
+        <rect width="900" height="320" fill="#0c0e14"/>
+        <rect x="40" y="30" width="820" height="250" rx="6" fill="#12151d" stroke="#2a2e3a"/>
+        <!-- OB / OS zones -->
+        <rect x="40" y="30" width="820" height="55" fill="rgba(80,30,30,0.25)"/>
+        <rect x="40" y="225" width="820" height="55" fill="rgba(30,70,40,0.25)"/>
+        <!-- levels -->
+        <line x1="40" y1="85" x2="860" y2="85" stroke="#3a3e4a" stroke-dasharray="4 4"/>
+        <line x1="40" y1="155" x2="860" y2="155" stroke="#3a3e4a" stroke-dasharray="4 4"/>
+        <line x1="40" y1="225" x2="860" y2="225" stroke="#3a3e4a" stroke-dasharray="4 4"/>
+        <text x="870" y="90" fill="#888" font-size="12" font-family="Consolas">68 OB</text>
+        <text x="870" y="160" fill="#888" font-size="12" font-family="Consolas">50</text>
+        <text x="870" y="230" fill="#888" font-size="12" font-family="Consolas">32 OS</text>
+        <!-- VB -->
+        <path d="M60,130 C140,110 220,90 300,100 S460,150 540,140 S700,90 840,100" fill="none" stroke="#2890ff" stroke-width="1.4"/>
+        <path d="M60,200 C140,210 220,230 300,220 S460,170 540,180 S700,230 840,220" fill="none" stroke="#2890ff" stroke-width="1.4"/>
+        <!-- Base / Sig / RSI -->
+        <path d="M60,160 C160,155 280,150 400,155 S600,170 720,160 840,158" fill="none" stroke="#ffe632" stroke-width="2.2"/>
+        <path d="M60,175 C150,180 260,190 360,170 S520,130 640,140 840,135" fill="none" stroke="#e14141" stroke-width="2.2"/>
+        <path d="M60,185 C140,195 250,210 340,185 S500,110 620,120 S740,150 840,125" fill="none" stroke="#3ce13c" stroke-width="2.5"/>
+        <!-- cross marker -->
+        <circle cx="620" cy="130" r="5" fill="#3ce13c" stroke="#fff" stroke-width="1"/>
+        <text x="632" y="122" fill="#3ce13c" font-size="12" font-family="Segoe UI">Buy cross</text>
+        <!-- shark fin callout -->
+        <circle cx="500" cy="112" r="5" fill="#2890ff" stroke="#fff" stroke-width="1"/>
+        <text x="512" y="104" fill="#2890ff" font-size="12" font-family="Segoe UI">Shark fin (outside VB)</text>
+        <text x="50" y="22" fill="#d4a843" font-size="13" font-family="Segoe UI" font-weight="700">TDI — Traders Dynamic Index</text>
+      </svg>
+      <figcaption>Green/red crosses drive momentum reads. Outside the blue bands = extreme / shark-fin territory.</figcaption>
+    </figure>
+
+    <table>
+      <thead><tr><th>Line</th><th>Colour</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>Volatility Bands</td><td><span class="swatch" style="background:#2890ff"></span>DodgerBlue</td><td>RSI Bollinger bands — squeeze / expansion</td></tr>
+        <tr><td>RSI Price Line</td><td><span class="swatch" style="background:#3ce13c"></span>Lime</td><td>Smoothed RSI momentum</td></tr>
+        <tr><td>Trade Signal</td><td><span class="swatch" style="background:#e14141"></span>Red</td><td>Crossover trigger</td></tr>
+        <tr><td>Market Base</td><td><span class="swatch" style="background:#ffe632"></span>Yellow</td><td>Trend bias vs the 50 level</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="emas">BTMM Moving Averages</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five BTMM EMAs">
+        <rect width="900" height="280" fill="#0c0e14"/>
+        <rect x="30" y="24" width="560" height="230" rx="6" fill="#12151d" stroke="#2a2e3a"/>
+        <path d="M50,160 C120,150 180,120 250,115 S380,140 460,100 580,90" fill="none" stroke="#f5d732" stroke-width="2.5"/>
+        <path d="M50,170 C130,165 200,140 270,135 S400,150 480,120 580,110" fill="none" stroke="#e14141" stroke-width="2.3"/>
+        <path d="M50,185 C150,180 250,170 350,160 S480,150 580,140" fill="none" stroke="#3cd7d7" stroke-width="2.2"/>
+        <path d="M50,205 C180,200 320,195 450,185 580,175" fill="none" stroke="#e1e1eb" stroke-width="2"/>
+        <path d="M50,225 C200,222 360,218 500,212 580,208" fill="none" stroke="#8270d2" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="50" y="18" fill="#d4a843" font-size="13" font-family="Segoe UI" font-weight="700">EMA STACK (bullish order)</text>
+        <!-- legend cards -->
+        <g font-family="Segoe UI">
+          <rect x="620" y="30" width="250" height="38" rx="6" fill="#1a1c24" stroke="#2a2e3a"/>
+          <rect x="632" y="40" width="16" height="16" fill="#f5d732"/><text x="658" y="53" fill="#fff" font-size="13">5 EMA · Mustard</text>
+          <rect x="620" y="76" width="250" height="38" rx="6" fill="#1a1c24" stroke="#2a2e3a"/>
+          <rect x="632" y="86" width="16" height="16" fill="#e14141"/><text x="658" y="99" fill="#fff" font-size="13">13 EMA · Ketchup</text>
+          <rect x="620" y="122" width="250" height="38" rx="6" fill="#1a1c24" stroke="#2a2e3a"/>
+          <rect x="632" y="132" width="16" height="16" fill="#3cd7d7"/><text x="658" y="145" fill="#fff" font-size="13">50 EMA · Water</text>
+          <rect x="620" y="168" width="250" height="38" rx="6" fill="#1a1c24" stroke="#2a2e3a"/>
+          <rect x="632" y="178" width="16" height="16" fill="#e1e1eb"/><text x="658" y="191" fill="#fff" font-size="13">200 EMA · Mayo</text>
+          <rect x="620" y="214" width="250" height="38" rx="6" fill="#1a1c24" stroke="#2a2e3a"/>
+          <rect x="632" y="224" width="16" height="16" fill="#8270d2"/><text x="658" y="237" fill="#fff" font-size="13">800 EMA · Blueberry</text>
+        </g>
+      </svg>
+      <figcaption>When all five EMAs stack in order, the trend condition is strong.</figcaption>
+    </figure>
+
+    <h2 id="sessions">Session Boxes</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="24-hour session timeline">
+        <rect width="920" height="220" fill="#0c0e14"/>
+        <text x="30" y="28" fill="#d4a843" font-size="13" font-family="Segoe UI" font-weight="700">24-HOUR SESSION TIMELINE (broker server time)</text>
+        <!-- axis -->
+        <line x1="40" y1="170" x2="880" y2="170" stroke="#3a3e4a"/>
+        <!-- hours -->
+        <g fill="#666" font-size="11" font-family="Consolas">
+          <text x="40" y="190">00</text><text x="180" y="190">08</text><text x="320" y="190">13:30</text>
+          <text x="430" y="190">16:30</text><text x="600" y="190">22</text><text x="860" y="190">24</text>
+        </g>
+        <!-- Asian -->
+        <rect x="40" y="50" width="140" height="36" rx="4" fill="rgba(20,40,45,0.8)" stroke="#3cd7d7"/>
+        <text x="75" y="73" fill="#3cd7d7" font-size="13" font-family="Segoe UI" font-weight="700">ASIAN</text>
+        <text x="195" y="73" fill="#888" font-size="12" font-family="Segoe UI">00:00 – 08:00</text>
+        <!-- London -->
+        <rect x="180" y="95" width="250" height="36" rx="4" fill="rgba(50,25,25,0.8)" stroke="#ff4500"/>
+        <text x="255" y="118" fill="#ff4500" font-size="13" font-family="Segoe UI" font-weight="700">LONDON</text>
+        <text x="445" y="118" fill="#888" font-size="12" font-family="Segoe UI">08:00 – 16:30</text>
+        <!-- NY -->
+        <rect x="320" y="140" width="280" height="28" rx="4" fill="rgba(25,50,25,0.8)" stroke="#3ce13c"/>
+        <text x="410" y="159" fill="#3ce13c" font-size="13" font-family="Segoe UI" font-weight="700">NEW YORK</text>
+        <text x="615" y="159" fill="#888" font-size="12" font-family="Segoe UI">13:30 – 22:00</text>
+        <!-- overlap -->
+        <rect x="320" y="95" width="110" height="36" fill="rgba(212,168,67,0.15)" stroke="#d4a843" stroke-dasharray="3 2"/>
+        <text x="340" y="88" fill="#d4a843" font-size="11" font-family="Segoe UI">OVERLAP</text>
+      </svg>
+      <figcaption>Asian always stays. London &amp; New York toggle with the LON/NY button.</figcaption>
+    </figure>
+
+    <h2 id="stophunt">Asian Stop Hunt Zones</h2>
+    <p>
+      Steve Mauro’s trading zone is a <strong>band from 25 to 50 pips</strong> beyond the Asian high
+      <em>and</em> low — not a single 25-pip or 50-pip line. That is where London/NY stop hunts
+      typically reverse.
+    </p>
+
+    <figure class="figure">
+      <svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asian range with 25-50 pip stop hunt zones">
+        <rect width="920" height="420" fill="#0c0e14"/>
+        <text x="30" y="28" fill="#d4a843" font-size="14" font-family="Segoe UI" font-weight="700">ASIAN RANGE + STOP HUNT / TRADING ZONES</text>
+
+        <!-- price scale labels -->
+        <g fill="#888" font-size="11" font-family="Consolas">
+          <text x="20" y="78">Asia High +50</text>
+          <text x="20" y="118">Asia High +25</text>
+          <text x="40" y="175">Asia High</text>
+          <text x="55" y="230">50%</text>
+          <text x="45" y="285">Asia Low</text>
+          <text x="20" y="340">Asia Low −25</text>
+          <text x="20" y="380">Asia Low −50</text>
+        </g>
+
+        <!-- Upper SH band -->
+        <rect x="160" y="60" width="520" height="60" fill="rgba(80,35,28,0.45)" stroke="#ff6347" stroke-width="1.6"/>
+        <text x="330" y="95" fill="#ff6347" font-size="16" font-family="Segoe UI" font-weight="700">SH 25–50  (UPPER)</text>
+
+        <!-- Asian accumulation -->
+        <rect x="160" y="150" width="220" height="140" fill="rgba(20,30,45,0.7)" stroke="#3cd7d7" stroke-width="2"/>
+        <line x1="160" y1="220" x2="380" y2="220" stroke="#3cd7d7" stroke-dasharray="5 4"/>
+        <text x="210" y="210" fill="#fff" font-size="13" font-family="Segoe UI">ASIAN BOX</text>
+        <text x="215" y="245" fill="#3cd7d7" font-size="12" font-family="Segoe UI">Accumulation</text>
+        <text x="225" y="265" fill="#aaa" font-size="11" font-family="Segoe UI">ideal ≤ ~50 pips</text>
+
+        <!-- Asian H/L extend -->
+        <line x1="380" y1="150" x2="680" y2="150" stroke="#3cd7d7" stroke-dasharray="6 4" opacity="0.8"/>
+        <line x1="380" y1="290" x2="680" y2="290" stroke="#3cd7d7" stroke-dasharray="6 4" opacity="0.8"/>
+
+        <!-- Lower SH band -->
+        <rect x="160" y="320" width="520" height="60" fill="rgba(25,50,48,0.45)" stroke="#3cd7d7" stroke-width="1.6"/>
+        <text x="330" y="355" fill="#3cd7d7" font-size="16" font-family="Segoe UI" font-weight="700">SH 25–50  (LOWER)</text>
+
+        <!-- Hunt path example -->
+        <path d="M400,200 L430,170 L460,155 L490,120 L520,95 L545,78" fill="none" stroke="#ff8a65" stroke-width="2"/>
+        <circle cx="545" cy="78" r="6" fill="#ff6347"/>
+        <text x="560" y="72" fill="#ff8a65" font-size="12" font-family="Segoe UI">Typical hunt into zone</text>
+        <path d="M545,78 L570,110 L595,150 L620,200" fill="none" stroke="#3ce13c" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="625" y="195" fill="#3ce13c" font-size="12" font-family="Segoe UI">Distribution / reverse</text>
+
+        <!-- Dimension braces -->
+        <line x1="700" y1="60" x2="700" y2="120" stroke="#ff6347" stroke-width="1.5"/>
+        <line x1="692" y1="60" x2="708" y2="60" stroke="#ff6347"/>
+        <line x1="692" y1="120" x2="708" y2="120" stroke="#ff6347"/>
+        <text x="712" y="95" fill="#ff6347" font-size="12" font-family="Segoe UI">25–50 pips</text>
+
+        <line x1="700" y1="320" x2="700" y2="380" stroke="#3cd7d7" stroke-width="1.5"/>
+        <line x1="692" y1="320" x2="708" y2="320" stroke="#3cd7d7"/>
+        <line x1="692" y1="380" x2="708" y2="380" stroke="#3cd7d7"/>
+        <text x="712" y="355" fill="#3cd7d7" font-size="12" font-family="Segoe UI">25–50 pips</text>
+
+        <text x="160" y="410" fill="#666" font-size="11" font-family="Segoe UI">Zones extend right from Asia end (default 14h) so London / early NY are covered.</text>
+      </svg>
+      <figcaption>Exact BTMM geometry: trading zone = 25–50 pips above Asia High and 25–50 pips below Asia Low.</figcaption>
+    </figure>
+
+    <div class="box box-warn">
+      <strong>Pair-dependent</strong>
+      Quieter pairs often hunt nearer the inner edge (~20–30). Volatile crosses often use more of the outer edge (~50).
+      Tune with <code>SH_InnerPips</code> and <code>SH_OuterPips</code>.
+    </div>
+
+    <table class="param-table">
+      <thead><tr><th>Input</th><th>Default</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>SH_On</td><td>true</td><td>Show / hide stop-hunt zones</td></tr>
+        <tr><td>SH_InnerPips</td><td>25</td><td>Inner edge beyond Asia H/L</td></tr>
+        <tr><td>SH_OuterPips</td><td>50</td><td>Outer edge beyond Asia H/L</td></tr>
+        <tr><td>SH_ExtendHours</td><td>14</td><td>Hours to extend right from Asia end</td></tr>
+        <tr><td>SH_ShowFill</td><td>true</td><td>Soft fill inside the zone</td></tr>
+        <tr><td>SH_ShowLabels</td><td>true</td><td>Show SH 25-50 labels</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="signals">Signal Arrows</h2>
+    <div class="fig-grid">
+      <figure class="figure">
+        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buy signal">
+          <rect width="420" height="220" fill="#0c0e14"/>
+          <text x="20" y="28" fill="#3ce13c" font-size="14" font-family="Segoe UI" font-weight="700">BUY SIGNAL</text>
+          <path d="M40,140 C100,145 160,130 220,100 S320,60 380,55" fill="none" stroke="#f5d732" stroke-width="2"/>
+          <path d="M40,155 C110,150 180,145 250,125 S340,90 380,80" fill="none" stroke="#e14141" stroke-width="2"/>
+          <polygon points="250,145 238,165 262,165" fill="#3ce13c"/>
+          <text x="20" y="195" fill="#aaa" font-size="12" font-family="Segoe UI">Fast EMA crosses above slow EMA</text>
+          <text x="20" y="212" fill="#aaa" font-size="12" font-family="Segoe UI">+ TDI Price Line above Signal (if filter on)</text>
+        </svg>
+        <figcaption>Green up arrow</figcaption>
+      </figure>
+      <figure class="figure">
+        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sell signal">
+          <rect width="420" height="220" fill="#0c0e14"/>
+          <text x="20" y="28" fill="#e14141" font-size="14" font-family="Segoe UI" font-weight="700">SELL SIGNAL</text>
+          <path d="M40,60 C100,65 160,90 220,120 S320,160 380,170" fill="none" stroke="#f5d732" stroke-width="2"/>
+          <path d="M40,50 C110,55 180,75 250,110 S340,150 380,155" fill="none" stroke="#e14141" stroke-width="2"/>
+          <polygon points="250,95 238,75 262,75" fill="#e14141"/>
+          <text x="20" y="195" fill="#aaa" font-size="12" font-family="Segoe UI">Fast EMA crosses below slow EMA</text>
+          <text x="20" y="212" fill="#aaa" font-size="12" font-family="Segoe UI">+ TDI Price Line below Signal (if filter on)</text>
+        </svg>
+        <figcaption>Red down arrow</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="wm">TDI W/M Shark Fin Patterns</h2>
+    <div class="fig-grid">
+      <figure class="figure">
+        <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="W pattern">
+          <rect width="420" height="240" fill="#0c0e14"/>
+          <text x="20" y="28" fill="#00bfff" font-size="14" font-family="Segoe UI" font-weight="700">W PATTERN (bullish)</text>
+          <line x1="30" y1="70" x2="390" y2="70" stroke="#3a3e4a" stroke-dasharray="3 3"/>
+          <text x="395" y="74" fill="#666" font-size="10" font-family="Consolas">50</text>
+          <line x1="30" y1="160" x2="390" y2="160" stroke="#2890ff" opacity="0.5"/>
+          <text x="300" y="154" fill="#2890ff" font-size="10" font-family="Segoe UI">VB Low</text>
+          <path d="M60,100 L120,175 L180,130 L250,170 L320,90" fill="none" stroke="#00bfff" stroke-width="3"/>
+          <circle cx="120" cy="175" r="5" fill="#00bfff"/>
+          <circle cx="250" cy="170" r="5" fill="#00bfff"/>
+          <text x="95" y="198" fill="#888" font-size="11" font-family="Segoe UI">1st fin</text>
+          <text x="225" y="198" fill="#888" font-size="11" font-family="Segoe UI">2nd leg</text>
+          <polygon points="250,210 238,225 262,225" fill="#00bfff"/>
+          <text x="20" y="230" fill="#aaa" font-size="11" font-family="Segoe UI">DeepSkyBlue arrow on 2nd-leg confirmation</text>
+        </svg>
+        <figcaption>Double bottom in TDI with shark-fin extreme</figcaption>
+      </figure>
+      <figure class="figure">
+        <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M pattern">
+          <rect width="420" height="240" fill="#0c0e14"/>
+          <text x="20" y="28" fill="#ff4500" font-size="14" font-family="Segoe UI" font-weight="700">M PATTERN (bearish)</text>
+          <line x1="30" y1="160" x2="390" y2="160" stroke="#3a3e4a" stroke-dasharray="3 3"/>
+          <text x="395" y="164" fill="#666" font-size="10" font-family="Consolas">50</text>
+          <line x1="30" y1="70" x2="390" y2="70" stroke="#2890ff" opacity="0.5"/>
+          <text x="300" y="64" fill="#2890ff" font-size="10" font-family="Segoe UI">VB High</text>
+          <path d="M60,130 L120,55 L180,100 L250,60 L320,145" fill="none" stroke="#ff4500" stroke-width="3"/>
+          <circle cx="120" cy="55" r="5" fill="#ff4500"/>
+          <circle cx="250" cy="60" r="5" fill="#ff4500"/>
+          <text x="95" y="48" fill="#888" font-size="11" font-family="Segoe UI">1st fin</text>
+          <text x="225" y="48" fill="#888" font-size="11" font-family="Segoe UI">2nd leg</text>
+          <polygon points="250,190 238,175 262,175" fill="#ff4500"/>
+          <text x="20" y="230" fill="#aaa" font-size="11" font-family="Segoe UI">OrangeRed arrow on 2nd-leg confirmation</text>
+        </svg>
+        <figcaption>Double top in TDI with shark-fin extreme</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="ranges">ATR Range Boxes</h2>
+    <div class="fig-grid">
+      <figure class="figure">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="120" fill="#0c0e14"/><rect x="30" y="25" width="220" height="70" fill="rgba(40,60,70,0.6)" stroke="#add8e6"/><text x="50" y="55" fill="#add8e6" font-size="14" font-family="Consolas">R = 15.3</text><text x="50" y="78" fill="#add8e6" font-size="12" font-family="Segoe UI">BULLISH</text></svg>
+        <figcaption>Close &gt; Open</figcaption>
+      </figure>
+      <figure class="figure">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="120" fill="#0c0e14"/><rect x="30" y="25" width="220" height="70" fill="rgba(70,40,45,0.6)" stroke="#ffb6c1"/><text x="50" y="55" fill="#ffb6c1" font-size="14" font-family="Consolas">R = 12.8</text><text x="50" y="78" fill="#ffb6c1" font-size="12" font-family="Segoe UI">BEARISH</text></svg>
+        <figcaption>Close &lt; Open</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="days">Day Labels &amp; Separators</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Day labels">
+        <rect width="700" height="110" fill="#0c0e14"/>
+        <g stroke="#32364a" stroke-dasharray="3 4">
+          <line x1="80" y1="20" x2="80" y2="70"/><line x1="210" y1="20" x2="210" y2="70"/>
+          <line x1="340" y1="20" x2="340" y2="70"/><line x1="470" y1="20" x2="470" y2="70"/>
+          <line x1="600" y1="20" x2="600" y2="70"/>
+        </g>
+        <g fill="#c0c0c0" font-size="14" font-family="Segoe UI" font-weight="600">
+          <text x="88" y="92">Mon 24</text><text x="218" y="92">Tue 25</text>
+          <text x="348" y="92">Wed 26</text><text x="478" y="92">Thu 27</text>
+          <text x="608" y="92">Fri 28</text>
+        </g>
+      </svg>
+      <figcaption>Vertical day separators with day name + date.</figcaption>
+    </figure>
+
+    <h2 id="yhl">Yesterday High / Low</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 700 140" xmlns="http://www.w3.org/2000/svg">
+        <rect width="700" height="140" fill="#0c0e14"/>
+        <line x1="40" y1="45" x2="660" y2="45" stroke="#2890ff" stroke-width="2" stroke-dasharray="10 6"/>
+        <line x1="40" y1="100" x2="660" y2="100" stroke="#2890ff" stroke-width="2" stroke-dasharray="10 6"/>
+        <text x="50" y="36" fill="#2890ff" font-size="13" font-family="Consolas">Yest High  1.08890</text>
+        <text x="50" y="120" fill="#2890ff" font-size="13" font-family="Consolas">Yest Low   1.08310</text>
+      </svg>
+      <figcaption>DodgerBlue dashed rays with optional price labels.</figcaption>
+    </figure>
+
+    <h2 id="panel">ADR Data Panel</h2>
+    <figure class="figure">
+      <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ADR panel mock">
+        <rect width="520" height="360" fill="#0c0e14"/>
+        <rect x="140" y="20" width="240" height="320" rx="8" fill="#1a1c24" stroke="#3a3e4a"/>
+        <text x="160" y="48" fill="#d4a843" font-size="14" font-family="Segoe UI" font-weight="700">ADR PANEL</text>
+        <g font-family="Consolas" font-size="13">
+          <text x="160" y="78" fill="#a0a4b0">ASK</text><text x="290" y="78" fill="#3ce13c">1.08542</text>
+          <text x="160" y="98" fill="#a0a4b0">Spread</text><text x="290" y="98" fill="#3ce13c">1.2</text>
+          <text x="160" y="118" fill="#444">────────────</text>
+          <text x="160" y="138" fill="#a0a4b0">ADR High</text><text x="290" y="138" fill="#3cd7d7">1.08890</text>
+          <text x="160" y="158" fill="#a0a4b0">HOD</text><text x="290" y="158" fill="#ffe632">1.08765</text>
+          <text x="160" y="178" fill="#a0a4b0">LOD</text><text x="290" y="178" fill="#ffe632">1.08310</text>
+          <text x="160" y="198" fill="#a0a4b0">ADR Low</text><text x="290" y="198" fill="#3cd7d7">1.08190</text>
+          <text x="160" y="218" fill="#444">────────────</text>
+          <text x="160" y="238" fill="#a0a4b0">Today%</text><text x="290" y="238" fill="#3ce13c">53.4%</text>
+          <text x="160" y="258" fill="#a0a4b0">PTC</text><text x="290" y="258" fill="#ffe632">40</text>
+          <text x="160" y="278" fill="#a0a4b0">TDI Bias</text><text x="290" y="278" fill="#3ce13c">BULL</text>
+          <text x="160" y="298" fill="#a0a4b0">Candle</text><text x="290" y="298" fill="#3cd7d7">42:15</text>
+        </g>
+        <text x="160" y="328" fill="#666" font-size="11" font-family="Segoe UI">26 live rows · auto bg match</text>
+      </svg>
+      <figcaption>Corner panel with ASK, ADR boundaries, ranges, TDI bias, and candle countdown.</figcaption>
+    </figure>
+
+    <h2 id="help">Help Panel</h2>
+    <p>
+      Click the <code>?</code> button (top-left) to toggle the on-chart reference for abbreviations,
+      TDI readout, chart elements, W/M keys, and stop-hunt labels.
+    </p>
+
+    <h2 id="inputs">Inputs Reference</h2>
+    <table>
+      <thead><tr><th>Group</th><th>Controls</th></tr></thead>
+      <tbody>
+        <tr><td>TDI</td><td>RSI period, VB period, BB deviation, smooth, signal, base</td></tr>
+        <tr><td>Moving Averages</td><td>Show / period / method / colour / width for MA1–MA5</td></tr>
+        <tr><td>Yesterday H/L</td><td>On/off, colour, style, labels</td></tr>
+        <tr><td>Signal Arrows</td><td>On/off, offset, colours, size, TDI filter</td></tr>
+        <tr><td>TDI W/M Patterns</td><td>Pivot, leg range, tolerance, extremes, divergence, MBL hook, solo fins</td></tr>
+        <tr><td>Range Boxes</td><td>ATR factor, min/max candles, colours</td></tr>
+        <tr><td>Sessions</td><td>Asian / London / NY times and colours</td></tr>
+        <tr><td>Asian Stop Hunt Zones</td><td>25–50 pip bands, fill, labels, extend hours</td></tr>
+        <tr><td>Day Separators / ADR / Help / General</td><td>Labels, panel sync, EMA depth</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="workflow">Suggested Workflow</h2>
+    <div class="flow">
+      <div class="flow-step"><b>1</b>News check</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>2</b>H1 EMA + ADR bias</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>3</b>Draw Asia (≤~50 pips ideal)</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>4</b>Hunt into SH 25–50</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>5</b>2nd-leg M/W + TDI</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><b>6</b>Manage vs hunt / ADR</div>
+    </div>
+    <ol>
+      <li>Check news. Prefer quieter windows while learning.</li>
+      <li>On H1: note EMA stack / bias and ADR / Today%.</li>
+      <li>On M15/H1: Asian box — ideal majors often ≤ ~50 pips.</li>
+      <li>Watch for a hunt into the <strong>SH 25-50</strong> zone.</li>
+      <li>Look for a 2nd-leg M/W in that zone — not the first spike.</li>
+      <li>Confirm with TDI and EMA context. Educational only — not a signal service.</li>
+    </ol>
+
+    <h2 id="faq">FAQ</h2>
+    <h4>Is this an Expert Advisor?</h4>
+    <p>No. It is an <strong>indicator</strong>. Analysis objects and TDI buffers only.</p>
+    <h4>Why 25–50 pips, not just 25 or 50?</h4>
+    <p>
+      Steve Mauro teaches the trading zone as a <strong>range</strong> 25 to 50 pips beyond the Asian high/low.
+      Reversals can finish anywhere in that band.
+    </p>
+    <h4>Strategy Tester looks empty</h4>
+    <p>
+      Chart objects are skipped in the tester so Market validation does not time out.
+      Live charts show the full template; TDI buffers still calculate.
+    </p>
+    <h4>London / NY boxes disappeared</h4>
+    <p>Check the <code>LON/NY</code> button — Asian always stays.</p>
+    <h4>Session times look wrong</h4>
+    <p>Adjust session hour inputs for your broker server time (DST matters).</p>
+
+    <h2 id="support">Support</h2>
+    <p>
+      Market buyers: product comments and MQL5 private messages.
+      Docs: <a href="https://www.g-labs.software/downloads.html">g-labs.software/downloads</a>.
+    </p>
+    <div class="box box-info">
+      <strong>Disclaimer</strong>
+      For chart analysis and education. Past structure does not guarantee future results.
+      Trade only with capital you can afford to risk.
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  &copy; 2026 G-Labs Software · BTMM All-In-One Template v3.03 ·
+  <a href="https://www.g-labs.software/">g-labs.software</a>
+</footer>
+
+</body>
+</html>
