@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G-Labs Trade Manager v4.2 — User Guide</title>
+<title>G-Labs Trade Manager v4.21 — User Guide</title>
 <style>
   :root {
     --bg: #1e2030;
@@ -320,7 +320,7 @@
 
 <!-- ============ HERO ============ -->
 <div class="hero" id="top">
-  <h1>G-Labs Trade Manager v4.2</h1>
+  <h1>G-Labs Trade Manager v4.21</h1>
   <p class="subtitle">The Ultimate Trade Management Panel for MT5 &amp; MT4</p>
   <p style="color:var(--text3); font-size:0.88rem; margin-bottom:0;">
     Pure UI &mdash; No BMP Dependencies &mdash; Zero DLL
@@ -372,6 +372,7 @@
     <li><a href="#safety">Safety Features</a></li>
     <li><a href="#notifications">Notifications</a></li>
     <li><a href="#profiles">Profiles &amp; Persistence</a></li>
+    <li><a href="#display-scaling">Display scaling on laptops</a></li>
     <li><a href="#inputs">Input Parameters Reference</a></li>
     <li><a href="#mt4-vs-mt5">MT4 vs MT5 Differences</a></li>
   </ol>
@@ -859,7 +860,7 @@
 
 <!-- ============ 14. INSIGHTS (EDGE) ============ -->
 <section id="insights-tab">
-  <h2><span class="num">14</span>Insights (Edge) Tab <span class="badge green" style="font-size:0.7rem; vertical-align:middle;">New in v4.1</span> <span class="badge blue" style="font-size:0.7rem; vertical-align:middle;">MT4 &amp; MT5</span></h2>
+  <h2><span class="num">14</span>Insights (Edge) Tab <span class="badge green" style="font-size:0.7rem; vertical-align:middle;">New in v4.2</span> <span class="badge blue" style="font-size:0.7rem; vertical-align:middle;">MT4 &amp; MT5</span></h2>
   <p>The <strong>Edge</strong> tab is a behavioural analytics engine that goes beyond the Stats dashboard. Where <em>Stats</em> answers <em>"how did I perform?"</em>, <strong>Insights answers "which of my behaviours are hurting my performance?"</strong> It automatically studies your closed trades, surfaces the most damaging patterns, and lets you run a historical "what-if" on each one.</p>
 
   <div class="card highlight">
@@ -1096,6 +1097,17 @@
 </section>
 
 <!-- ============ 22. INPUTS ============ -->
+<section id="display-scaling">
+  <h2>Display scaling on laptops</h2>
+  <p>Trade Manager v4.21 adds automatic display scaling on MT4 and MT5 for laptops and high-resolution screens. Open the EA properties, choose <strong>Inputs</strong>, and find the <strong>Panel</strong> group.</p>
+  <ol>
+    <li>Leave <strong>Auto-fit panel to screen DPI</strong> on. At standard 96 DPI, the default panel size matches the previous release.</li>
+    <li>If the whole panel still looks small, raise <strong>Manual overall scale %</strong>. If only the text needs to be larger, try <strong>Panel font size</strong> at 10 or 11.</li>
+    <li>If the controls feel cramped, try <strong>Panel width %</strong> or <strong>Panel height %</strong> at 125%. Increase the dimension that needs more room, and check that the panel fits on your chart.</li>
+  </ol>
+  <p>After updating the EA, reattach it to reload the panel. Do this when it is safe to interrupt any active EA-managed orders or virtual stops. See the <a href="#inputs">Panel input reference</a> for every setting.</p>
+</section>
+
 <section id="inputs">
   <h2><span class="num">23</span>Input Parameters Reference</h2>
 
@@ -1105,6 +1117,11 @@
     <tr><td>InpPanelX</td><td>20</td><td>Initial panel X position</td></tr>
     <tr><td>InpPanelY</td><td>40</td><td>Initial panel Y position</td></tr>
     <tr><td>InpMagic</td><td>123456</td><td>Magic number for order identification</td></tr>
+    <tr><td><code>InpUIAutoDPI</code><br>Auto-fit panel to screen DPI</td><td>true</td><td>Scales the panel using the DPI reported by MetaTrader. Leave enabled for high-DPI displays.</td></tr>
+    <tr><td><code>InpUIGlobalScalePct</code><br>Manual overall scale %</td><td>100</td><td>Scales the whole panel by an additional 50&ndash;200%. At 100%, only automatic DPI scaling applies when enabled.</td></tr>
+    <tr><td><code>InpUIFontSize</code><br>Panel font size</td><td>0</td><td>Uses the scaled font size at 0. Set 6&ndash;24 to override it. Rows and buttons expand as needed to fit larger text.</td></tr>
+    <tr><td><code>InpPanelWidthPct</code><br>Panel width %</td><td>100</td><td>Adjusts width independently from 50&ndash;200%. At 100%, it uses the scaled design width.</td></tr>
+    <tr><td><code>InpPanelHeightPct</code><br>Panel height %</td><td>100</td><td>Adjusts height independently from 50&ndash;200%. At 100%, it uses the scaled design height.</td></tr>
   </table>
 
   <h3>Risk Management</h3>
@@ -1215,7 +1232,7 @@
     <tr><td>Config</td><td>Config</td></tr>
     <tr><td>Edge (Insights)</td><td>Edge (Insights)</td></tr>
   </table>
-  <p>The MT4 version has 7 tabs &mdash; the full MT5 set except <strong>News</strong>. As of v4.1 the <strong>Edge/Insights</strong> tab is available on both platforms; the MT4 build reconstructs logical trades from the classic order history and stores prospective metadata in the shared file sandbox. Only the News tab remains MT5-only, because MetaTrader 4 has no built-in economic calendar API.</p>
+  <p>The MT4 version has 7 tabs &mdash; the full MT5 set except <strong>News</strong>. As of v4.2 the <strong>Edge/Insights</strong> tab is available on both platforms; the MT4 build reconstructs logical trades from the classic order history and stores prospective metadata in the shared file sandbox. Only the News tab remains MT5-only, because MetaTrader 4 has no built-in economic calendar API.</p>
 
   <h3>Why No News Calendar on MT4?</h3>
   <div class="card blue-hl">
@@ -1248,7 +1265,7 @@
 </div>
 
 <footer>
-  <p><strong>G-Labs Trade Manager v4.2</strong> &mdash; G-Labs Trading Technologies</p>
+  <p><strong>G-Labs Trade Manager v4.21</strong> &mdash; G-Labs Trading Technologies</p>
   <p>Pure UI &bull; No BMP &bull; Zero DLL &bull; Built for MetaTrader 5 &amp; MetaTrader 4</p>
 </footer>
 
