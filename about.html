@@ -28,6 +28,12 @@
         .nav-container{display:flex;justify-content:space-between;align-items:center}
         .logo{font-weight:800;font-size:1.5rem;color:var(--dark);text-decoration:none}.logo span{color:var(--primary)}
         .main-nav{display:flex;gap:20px}.main-nav a{text-decoration:none;color:#666;font-weight:600;font-size:.95rem;transition:color .3s}.main-nav a:hover,.main-nav a.active{color:var(--primary)}
+        .nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid #e6e6e6;border-radius:8px;background:#fff;cursor:pointer}
+        .nav-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+        .nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;width:18px;height:2px;background:#131722;border-radius:1px;position:relative}
+        .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0}
+        .nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+
         .hero{text-align:center;padding:60px 0 40px}
         h1{font-size:2.5rem;color:var(--dark);margin-bottom:10px}
         .subtitle{font-size:1.15rem;color:#666;max-width:650px;margin:0 auto 40px;line-height:1.7}
@@ -51,7 +57,18 @@
         .btn.outline{background:transparent;border:2px solid var(--dark);color:var(--dark)}.btn.outline:hover{background:var(--dark);color:#fff}
         footer{background:var(--light);padding:40px 0;text-align:center;font-size:.9rem;color:#666;border-top:1px solid #eee}
         footer a{color:#666;text-decoration:none;margin:0 10px}footer a:hover{color:var(--primary)}
-        @media(max-width:768px){.nav-container{flex-direction:column;gap:15px}.main-nav{flex-wrap:wrap;justify-content:center}}
+        @media(max-width:768px){
+            header { position: relative; z-index: 40; }
+            .nav-container { position: relative; flex-direction: row; }
+            .nav-toggle { display: inline-flex; }
+            .main-nav { display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 8px; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 12px 30px rgba(19, 23, 34, 0.08); }
+            .main-nav.is-open { display: flex; }
+            .main-nav a { padding: 12px 14px; border-radius: 8px; }
+            .main-nav a:hover, .main-nav a.active { background: #f0f3fa; }
+            .nav-toggle[aria-expanded="true"] span { background: transparent; }
+            .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+            .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+        }
     </style>
 </head>
 <body>
@@ -61,7 +78,8 @@
                 <img src="favicon.svg" alt="G-Labs Logo" style="height:32px;width:32px">
                 <div>G-LABS <span>SOFTWARE</span></div>
             </a>
-            <nav class="main-nav">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span></button>
+            <nav class="main-nav" id="main-nav">
                 <a href="index.html">Home</a>
                 <a href="global_intel.html">Trader Hub</a>
                 <a href="tradingview.html">TradingView</a>
@@ -167,6 +185,7 @@
             <p style="margin-top:8px;font-size:.85rem">Support: info@g-labs.software</p>
         </div>
     </footer>
+<script src="nav.js" defer></script>
 <script src="cookie-consent.js" defer></script>
 </body>
 </html>

@@ -111,6 +111,34 @@
         .main-nav a { text-decoration: none; color: #666; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
         .main-nav a:hover, .main-nav a.active { color: var(--primary); }
 
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+        }
+        .nav-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .nav-toggle span,
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: #131722;
+            border-radius: 1px;
+            position: relative;
+        }
+        .nav-toggle span::before,
+        .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+        .nav-toggle span::before { top: -6px; }
+        .nav-toggle span::after { top: 6px; }
+
         .hero { padding: 60px 0 40px; text-align: center; }
         h1 { font-size: 2.5rem; color: var(--dark); margin-bottom: 10px; }
         .subtitle { font-size: 1.1rem; color: #666; margin-bottom: 40px; }
@@ -173,8 +201,29 @@
         }
 
         @media(max-width: 768px) {
-            .nav-container { flex-direction: column; gap: 15px; }
-            .main-nav { flex-wrap: wrap; justify-content: center; }
+            header { position: relative; z-index: 40; }
+            .nav-container { position: relative; }
+            .nav-toggle { display: inline-flex; }
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 2px;
+                padding: 8px;
+                background: #fff;
+                border: 1px solid #eee;
+                border-radius: 12px;
+                box-shadow: 0 12px 30px rgba(19, 23, 34, 0.08);
+            }
+            .main-nav.is-open { display: flex; }
+            .main-nav a { padding: 12px 14px; border-radius: 8px; }
+            .main-nav a:hover, .main-nav a.active { background: #f0f3fa; }
+            .nav-toggle[aria-expanded="true"] span { background: transparent; }
+            .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+            .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
             .product-grid { grid-template-columns: 1fr; } 
         }
     </style>
@@ -186,7 +235,8 @@
                 <img src="favicon.svg" alt="G-Labs Logo" style="height: 32px; width: 32px;">
                 <div>G-LABS <span>SOFTWARE</span></div>
             </a>
-            <nav class="main-nav">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span></button>
+            <nav class="main-nav" id="main-nav">
                 <a href="index.html">Home</a>
                 <a href="global_intel.html">Trader Hub</a>
                 <a href="tradingview.html" class="active">TradingView</a>
@@ -241,7 +291,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
                             User Guide
                         </a>
-                        <a href="https://www.youtube.com/@g-labs" target="_blank" class="btn-demo" style="margin-right: 0;">
+                        <a href="https://www.youtube.com/watch?v=_lRB0pDHbI4" target="_blank" rel="noopener" class="btn-demo" style="margin-right: 0;" title="BTMM State Engine Pro on TradingView">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M8 5v14l11-7z"/></svg>
                             Watch Demo
                         </a>
@@ -267,7 +317,7 @@
                 <div class="price-tag">£9.99 / month</div>
                 <div style="display: flex; flex-direction: column; align-items: flex-end;">
                     <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 8px;">
-                        <a href="https://www.youtube.com/@g-labs" target="_blank" class="btn-demo" style="margin-right: 0;">
+                        <a href="https://www.youtube.com/watch?v=jT-WmwoeVUI" target="_blank" rel="noopener" class="btn-demo" style="margin-right: 0;" title="Magic Lines on a TradingView chart">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M8 5v14l11-7z"/></svg>
                             Watch Demo
                         </a>
@@ -299,7 +349,7 @@
                 <div class="price-tag">£19.99 / month</div>
                 <div style="display: flex; flex-direction: column; align-items: flex-end;">
                     <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 8px;">
-                        <a href="https://www.youtube.com/@g-labs" target="_blank" class="btn-demo" style="margin-right: 0;">
+                        <a href="https://www.youtube.com/watch?v=ewRDznGnw08&amp;t=360s" target="_blank" rel="noopener" class="btn-demo" style="margin-right: 0;" title="Magic Lines system, including the multi-asset scanner">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M8 5v14l11-7z"/></svg>
                             Watch Demo
                         </a>
@@ -336,7 +386,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
                             User Guide
                         </a>
-                        <a href="https://www.youtube.com/@g-labs" target="_blank" class="btn-demo" style="margin-right: 0;">
+                        <a href="https://www.youtube.com/watch?v=o0DEPfHs028&amp;t=48s" target="_blank" rel="noopener" class="btn-demo" style="margin-right: 0;" title="Connix Smart Trading on a TradingView chart">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M8 5v14l11-7z"/></svg>
                             Watch Demo
                         </a>
@@ -372,7 +422,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
                             User Guide
                         </a>
-                        <a href="https://www.youtube.com/@g-labs" target="_blank" class="btn-demo" style="margin-right: 0;">
+                        <a href="https://www.youtube.com/watch?v=o0DEPfHs028&amp;t=707s" target="_blank" rel="noopener" class="btn-demo" style="margin-right: 0;" title="Connix multi-asset scanner">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M8 5v14l11-7z"/></svg>
                             Watch Demo
                         </a>
@@ -409,7 +459,7 @@
                             User Guide
                         </a>
                         <!-- Watch Demo Link  -->
-                        <a href="https://www.youtube.com/@g-labs" target="_blank" class="btn-demo" style="margin-right: 0;">
+                        <a href="https://www.youtube.com/watch?v=tXgt9s3QwWE&amp;t=11s" target="_blank" rel="noopener" class="btn-demo" style="margin-right: 0;" title="Market Maker on a TradingView chart">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M8 5v14l11-7z"/></svg>
                             Watch Demo
                         </a>
@@ -445,7 +495,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
                             User Guide
                         </a>
-                        <a href="https://www.youtube.com/@g-labs" target="_blank" class="btn-demo" style="margin-right: 0;">
+                        <a href="https://www.youtube.com/watch?v=tXgt9s3QwWE&amp;t=398s" target="_blank" rel="noopener" class="btn-demo" style="margin-right: 0;" title="Market Maker multi-asset scanner">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;"><path d="M8 5v14l11-7z"/></svg>
                             Watch Demo
                         </a>
@@ -617,6 +667,7 @@
         });
     </script>
 
+<script src="nav.js" defer></script>
 <script src="cookie-consent.js" defer></script>
 </body>
 </html>

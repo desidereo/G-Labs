@@ -81,9 +81,41 @@
         .main-nav a { text-decoration: none; color: #666; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
         .main-nav a:hover, .main-nav a.active { color: var(--primary); }
 
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+        }
+        .nav-toggle:hover { background: #fff; }
+        .nav-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .nav-toggle span,
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: #131722;
+            border-radius: 1px;
+            position: relative;
+        }
+        .nav-toggle span::before,
+        .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+        .nav-toggle span::before { top: -6px; }
+        .nav-toggle span::after { top: 6px; }
+
         .hero { text-align: center; padding: 80px 0 40px; }
         h1 { font-size: 3rem; margin-bottom: 10px; color: var(--dark); }
-        .subtitle { font-size: 1.2rem; color: #666; max-width: 600px; margin: 0 auto 50px; }
+        .subtitle { font-size: 1.2rem; color: #666; max-width: 600px; margin: 0 auto; }
+        .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .hero-actions .btn { box-sizing: border-box; }
+        .hero-actions .btn.outline { padding: 10px 28px; }
 
         .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-bottom: 100px; }
         .card { border: 1px solid #eee; border-radius: 12px; padding: 40px; text-align: center; transition: all 0.3s; cursor: pointer; background: #fff; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
@@ -106,9 +138,35 @@
         footer { background: var(--light); padding: 40px 0; text-align: center; font-size: 0.9rem; color: #666; }
 
         @media(max-width: 768px) {
-            .nav-container { flex-direction: column; gap: 15px; }
-            .main-nav { flex-wrap: wrap; justify-content: center; }
-            .platform-grid { grid-template-columns: 1fr; } 
+            header { position: relative; z-index: 40; }
+            .nav-container { position: relative; }
+            .nav-toggle { display: inline-flex; }
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 2px;
+                padding: 8px;
+                background: #fff;
+                border: 1px solid #eee;
+                border-radius: 12px;
+                box-shadow: 0 12px 30px rgba(19, 23, 34, 0.08);
+            }
+            .main-nav.is-open { display: flex; }
+            .main-nav a { padding: 12px 14px; border-radius: 8px; }
+            .main-nav a:hover, .main-nav a.active { background: #f0f3fa; }
+            .nav-toggle[aria-expanded="true"] span { background: transparent; }
+            .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+            .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+            .hero { padding: 32px 0 8px; }
+            h1 { font-size: 1.9rem; line-height: 1.15; }
+            .subtitle { font-size: 1.02rem; }
+            .hero-actions { margin-top: 22px; }
+            .hero-actions .btn { display: block; width: 100%; }
+            .platform-grid { grid-template-columns: 1fr; margin-bottom: 56px; } 
         }
     </style>
 </head>
@@ -119,7 +177,8 @@
                 <img src="favicon.svg" alt="G-Labs Logo" style="height: 32px; width: 32px;">
                 <div>G-LABS <span>SOFTWARE</span></div>
             </a>
-            <nav class="main-nav">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span></button>
+            <nav class="main-nav" id="main-nav">
                 <a href="index.html" class="active">Home</a>
                 <a href="global_intel.html">Trader Hub</a>
                 <a href="tradingview.html">TradingView</a>
@@ -139,20 +198,11 @@
             </div>
             <h1>Trading indicators for MetaTrader and TradingView</h1>
             <p class="subtitle">Stop Guessing. See the State. Institutional grade algorithms, simplified for the retail trader. Powered by Apex Pro Group.</p>
-        </section>
-
-        <section style="text-align: center; margin-bottom: 80px;">
-            <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 15px;">Turn Your Strategy into an Automated System</h2>
-            <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">Stop staring at charts all day. Hire our professional team to code your manual trading strategy in MQL4, MQL5, or Pine Script for MetaTrader 4, MetaTrader 5, and TradingView.</p>
-            
-            <div style="max-width: 1000px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
-                <div style="position: relative; padding-bottom: 56.25%; height: 0;">
-                    <iframe src="https://www.youtube.com/embed/85dLS0pvQUw?rel=0&vq=hd1080" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
-                </div>
+            <div class="hero-actions">
+                <a href="tradingview.html" class="btn">Browse indicators</a>
+                <a href="custom_development.html" class="btn outline">Get a custom quote</a>
             </div>
         </section>
-
-
 
         <div class="platform-grid">
             <div class="card" onclick="window.location.href='tradingview.html'">
@@ -188,6 +238,16 @@
                 <a href="https://crypto-dashboard-9kt5.onrender.com/" target="_blank" rel="noopener" class="btn outline">Launch App</a>
             </div>
         </div>
+
+        <section style="text-align: center; margin-bottom: 80px;">
+            <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 15px;">Turn Your Strategy into an Automated System</h2>
+            <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">Stop staring at charts all day. Hire our professional team to code your manual trading strategy in MQL4, MQL5, or Pine Script for MetaTrader 4, MetaTrader 5, and TradingView.</p>
+            <div style="max-width: 1000px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+                <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                    <iframe src="https://www.youtube.com/embed/85dLS0pvQUw?rel=0&vq=hd1080" title="Custom trading software overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                </div>
+            </div>
+        </section>
     </div>
 
     <section style="background: #f8f9fa; padding: 80px 0; border-top: 1px solid #eee;">
@@ -346,6 +406,7 @@
             <p style="margin-top: 10px; color: #666;">Support: info@g-labs.software</p>
         </div>
     </footer>
+<script src="nav.js" defer></script>
 <script src="cookie-consent.js" defer></script>
 </body>
 </html>

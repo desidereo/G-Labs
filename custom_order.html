@@ -39,6 +39,34 @@
         .main-nav a { text-decoration: none; color: #666; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
         .main-nav a:hover, .main-nav a.active { color: var(--primary); }
 
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+        }
+        .nav-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .nav-toggle span,
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: #131722;
+            border-radius: 1px;
+            position: relative;
+        }
+        .nav-toggle span::before,
+        .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+        .nav-toggle span::before { top: -6px; }
+        .nav-toggle span::after { top: 6px; }
+
         .hero { padding: 80px 0 60px; text-align: center; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); margin-bottom: 60px; }
         h1 { font-size: 2.5rem; color: var(--dark); margin-bottom: 15px; }
         .subtitle { font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto 30px; line-height: 1.6; }
@@ -71,8 +99,29 @@
         .btn-pay:hover { background: #4b45e6; }
 
         @media(max-width: 768px) {
-            .nav-container { flex-direction: column; gap: 15px; }
-            .main-nav { flex-wrap: wrap; justify-content: center; }
+            header { position: relative; z-index: 40; }
+            .nav-container { position: relative; }
+            .nav-toggle { display: inline-flex; }
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 2px;
+                padding: 8px;
+                background: #fff;
+                border: 1px solid #eee;
+                border-radius: 12px;
+                box-shadow: 0 12px 30px rgba(19, 23, 34, 0.08);
+            }
+            .main-nav.is-open { display: flex; }
+            .main-nav a { padding: 12px 14px; border-radius: 8px; }
+            .main-nav a:hover, .main-nav a.active { background: #f0f3fa; }
+            .nav-toggle[aria-expanded="true"] span { background: transparent; }
+            .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+            .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
         }
     </style>
 </head>
@@ -83,7 +132,8 @@
                 <img src="favicon.svg" alt="G-Labs Logo" style="height: 32px; width: 32px;">
                 <div>G-LABS <span>SOFTWARE</span></div>
             </a>
-            <nav class="main-nav">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span></button>
+            <nav class="main-nav" id="main-nav">
                 <a href="index.html">Home</a>
                 <a href="tradingview.html">TradingView</a>
                 <a href="mql5.html">MetaTrader 4/5</a>
@@ -198,6 +248,7 @@
             <p style="margin-top: 10px; color: #666;">Support: info@g-labs.software</p>
         </div>
     </footer>
+<script src="nav.js" defer></script>
 <script src="cookie-consent.js" defer></script>
 </body>
 </html>
