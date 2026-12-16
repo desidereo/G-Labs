@@ -117,7 +117,117 @@
         .hero-actions .btn { box-sizing: border-box; }
         .hero-actions .btn.outline { padding: 10px 28px; }
 
-        .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-bottom: 100px; }
+        .proof {
+            background: #f4f7fc;
+            border-top: 1px solid #e6ebf4;
+            border-bottom: 1px solid #e6ebf4;
+            padding: 72px 0 64px;
+            margin-bottom: 80px;
+        }
+        .proof-kicker {
+            display: inline-block;
+            background: #e8eefc;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .proof h2 {
+            margin: 0 0 12px;
+            font-size: 2.15rem;
+            line-height: 1.2;
+            color: var(--dark);
+            text-align: center;
+        }
+        .proof-lead {
+            max-width: 640px;
+            margin: 0 auto 32px;
+            text-align: center;
+            color: #5c6573;
+            font-size: 1.08rem;
+            line-height: 1.65;
+        }
+        .proof-scores {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .proof-score {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            border: 1px solid #e3e8f2;
+            border-radius: 12px;
+            padding: 12px 16px;
+            min-width: 220px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 6px 18px rgba(19, 23, 34, 0.04);
+        }
+        .proof-score:hover { border-color: var(--primary); }
+        .proof-score svg { width: 28px; height: 28px; flex-shrink: 0; }
+        .proof-score img { width: 52px; height: 28px; object-fit: contain; flex-shrink: 0; }
+        .proof-score strong { display: block; color: var(--dark); font-size: 1.05rem; }
+        .proof-score span { display: block; color: #6b7280; font-size: 0.82rem; margin-top: 2px; }
+        .proof-score .proof-stars { color: #f5b400; letter-spacing: 1px; font-size: 0.82rem; }
+        .proof-stars { color: #f5b400; letter-spacing: 1px; font-size: 0.82rem; }
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .proof-card {
+            background: #fff;
+            border: 1px solid #e6ebf4;
+            border-radius: 14px;
+            padding: 22px 22px 20px;
+            box-shadow: 0 8px 24px rgba(19, 23, 34, 0.04);
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+        .proof-card .proof-stars { margin-bottom: 10px; }
+        .proof-card blockquote {
+            margin: 0 0 18px;
+            color: #2b3340;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .proof-card footer {
+            background: transparent;
+            padding: 0;
+            text-align: left;
+            font-size: 0.86rem;
+            color: #667085;
+            border-top: 1px solid #eef2f7;
+            padding-top: 12px;
+        }
+        .proof-card footer strong { display: block; color: var(--dark); font-size: 0.92rem; }
+        .proof-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+        .proof-note {
+            margin: 18px auto 0;
+            max-width: 620px;
+            text-align: center;
+            color: #8a93a3;
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-bottom: 64px; }
         .card { border: 1px solid #eee; border-radius: 12px; padding: 40px; text-align: center; transition: all 0.3s; cursor: pointer; background: #fff; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
         .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--primary); }
         .icon { font-size: 3rem; margin-bottom: 20px; }
@@ -166,7 +276,12 @@
             .subtitle { font-size: 1.02rem; }
             .hero-actions { margin-top: 22px; }
             .hero-actions .btn { display: block; width: 100%; }
-            .platform-grid { grid-template-columns: 1fr; margin-bottom: 56px; } 
+            .platform-grid { grid-template-columns: 1fr; margin-bottom: 40px; }
+            .proof { padding: 48px 0 44px; margin-bottom: 56px; }
+            .proof h2 { font-size: 1.7rem; }
+            .proof-grid { grid-template-columns: 1fr; }
+            .proof-score { width: 100%; box-sizing: border-box; }
+            .proof-actions .btn { display: block; width: 100%; text-align: center; box-sizing: border-box; }
         }
     </style>
 </head>
@@ -238,7 +353,94 @@
                 <a href="https://crypto-dashboard-9kt5.onrender.com/" target="_blank" rel="noopener" class="btn outline">Launch App</a>
             </div>
         </div>
+    </div>
 
+    <section class="proof" id="reviews" aria-labelledby="reviews-heading">
+        <div class="container">
+            <div style="text-align: center;">
+                <div class="proof-kicker">Buyer reviews</div>
+            </div>
+            <h2 id="reviews-heading">Already on traders’ charts. Here’s what they said.</h2>
+            <p class="proof-lead">These notes come from people who bought G-Labs tools. Read them, then pick TradingView or MetaTrader and get the same setup on your charts.</p>
+
+            <div class="proof-scores">
+                <a class="proof-score" href="https://www.mql5.com/en/users/gcash01/seller" target="_blank" rel="noopener">
+                    <img src="assets/images/mql5.svg" alt="">
+                    <div>
+                        <strong>4.7 on MQL5</strong>
+                        <span>24 buyer ratings</span>
+                    </div>
+                </a>
+                <a class="proof-score" href="https://share.google/wB427yYmADZvumPT4" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    <div>
+                        <strong>5.0 on Google</strong>
+                        <span class="proof-stars" aria-hidden="true">★★★★★</span>
+                        <span>4 Google reviews</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="proof-grid">
+                <article class="proof-card">
+                    <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <blockquote>“I’ve purchased 5 of Garry’s indicators for TradingView and MT5, and I’m thoroughly impressed with the quality. They work even better than advertised. He’s open to suggestions and executes changes swiftly.”</blockquote>
+                    <footer>
+                        <strong>Sherman Hu</strong>
+                        Google · TradingView and MT5
+                    </footer>
+                </article>
+                <article class="proof-card">
+                    <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <blockquote>“An excellent tool for anyone interested in the BTMM methodology. Market levels, peak formations, session timings and multiple pairs in one place make analysis much easier. The video and PDF give a clear strategy.”</blockquote>
+                    <footer>
+                        <strong>Tahir_k81</strong>
+                        MQL5 · BTMM State Engine Pro
+                    </footer>
+                </article>
+                <article class="proof-card">
+                    <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <blockquote>“Easily one of the best tools for SMC. It captures Order Blocks, FVG and structure shifts with high precision. My charts are much cleaner now, and it has saved me a ton of time on manual analysis.”</blockquote>
+                    <footer>
+                        <strong>SEAN</strong>
+                        MQL5 · Smart Market Structure Toolkit
+                    </footer>
+                </article>
+                <article class="proof-card">
+                    <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <blockquote>“Absolute game changing dashboard. I was not a BTMM trader previously because of the difficulty, but this dashboard makes learning and trading along with the market makers extremely easy.”</blockquote>
+                    <footer>
+                        <strong>George Heck</strong>
+                        MQL5 · Market Maker Dashboard
+                    </footer>
+                </article>
+                <article class="proof-card">
+                    <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <blockquote>“This product is by far the best tool I have ever purchased in my trading career. The dashboard has cut hours and hours off of my day by giving me all the information I would normally have to gather.”</blockquote>
+                    <footer>
+                        <strong>Justin Samson</strong>
+                        MQL5 · Market Maker Dashboard
+                    </footer>
+                </article>
+                <article class="proof-card">
+                    <div class="proof-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <blockquote>“Using many indicators from Garry — always responsive and helpful. I had this one for MT4, then bought the MT5 version too. The customisation is awesome.”</blockquote>
+                    <footer>
+                        <strong>Levent Safak</strong>
+                        MQL5 · Trade Manager
+                    </footer>
+                </article>
+            </div>
+
+            <div class="proof-actions">
+                <a href="tradingview.html" class="btn">Browse TradingView tools</a>
+                <a href="mql5.html" class="btn outline">View MetaTrader tools</a>
+            </div>
+            <p class="proof-note">Quotes copied from public Google and MQL5 reviews. Analysis tools only. Past comments are not a forecast of trading results.</p>
+        </div>
+    </section>
+
+    <div class="container">
         <section style="text-align: center; margin-bottom: 80px;">
             <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 15px;">Turn Your Strategy into an Automated System</h2>
             <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">Stop staring at charts all day. Hire our professional team to code your manual trading strategy in MQL4, MQL5, or Pine Script for MetaTrader 4, MetaTrader 5, and TradingView.</p>
