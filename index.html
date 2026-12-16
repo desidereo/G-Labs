@@ -60,6 +60,30 @@
       ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "Meet the Developer Behind G-Labs Software",
+      "description": "Garry Goodchild introduces G-Labs trading tools for market structure, multi-pair scanning, risk management and custom strategies on TradingView, MT4 and MT5.",
+      "thumbnailUrl": [
+        "https://www.g-labs.software/assets/videos/glabs-home.jpg",
+        "https://www.g-labs.software/assets/videos/glabs-mobile.jpg"
+      ],
+      "uploadDate": "2026-12-16",
+      "duration": "PT58S",
+      "contentUrl": "https://www.g-labs.software/assets/videos/glabs-home.mp4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/vMYC2VtkPfI",
+      "inLanguage": "en-GB",
+      "isFamilyFriendly": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "G-Labs",
+        "url": "https://www.g-labs.software/"
+      },
+      "transcript": "Which part of trading would you hand over to software? Scanning charts, sizing a trade, or running your own strategy? I’m Garry from G-Labs Software. We build ready-made indicators and custom tools in-house for TradingView, MetaTrader 4 and MetaTrader 5. Our BTMM scanner compares signals across pairs. See that green tick? Only one of these two signals agrees with both the four-hour and daily charts. Our Smart Money Concepts tools mark the swing high and low. See how price has slipped below halfway? I set my risk and choose where my stop goes. Trade Manager calculates my position size and helps me manage the trade. You’ll also find our Crypto Scanner, a free Trader Hub with market news, and step-by-step guides. Already got your own rules? Request a free quote for a custom indicator or a MetaTrader robot. Read the reviews below, then pick TradingView or MetaTrader to compare prices and buy the tool that suits you."
+    }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
@@ -116,6 +140,143 @@
         .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
         .hero-actions .btn { box-sizing: border-box; }
         .hero-actions .btn.outline { padding: 10px 28px; }
+
+        .intro-film {
+            background: #07111f;
+            color: #d7e3f2;
+            padding: 72px 0 64px;
+        }
+        .intro-film .container { text-align: center; }
+        .intro-kicker {
+            display: inline-block;
+            color: #8ec8ff;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .intro-film h2 {
+            margin: 0 0 12px;
+            font-size: 2.15rem;
+            line-height: 1.2;
+            color: #f4f7fb;
+        }
+        .intro-lead {
+            max-width: 680px;
+            margin: 0 auto 28px;
+            color: #b7c6d8;
+            font-size: 1.08rem;
+            line-height: 1.65;
+        }
+        .intro-player {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #040914;
+            box-shadow: 0 0 0 1px #2a3d57, 0 18px 50px rgba(0, 0, 0, 0.35);
+        }
+        .intro-player.is-portrait {
+            max-width: 390px;
+        }
+        .intro-poster,
+        .intro-player video,
+        .intro-player iframe {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #040914;
+        }
+        .intro-player video,
+        .intro-player iframe {
+            aspect-ratio: 16 / 9;
+        }
+        .intro-player.is-portrait video,
+        .intro-player.is-portrait iframe {
+            aspect-ratio: 9 / 16;
+        }
+        .intro-poster { aspect-ratio: 16 / 9; object-fit: cover; }
+        .intro-player.is-portrait .intro-poster { aspect-ratio: 9 / 16; }
+        .intro-play {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        .intro-play:hover { background: transparent; }
+        .intro-play:focus-visible { outline: 3px solid #7eb6ff; outline-offset: -6px; }
+        .intro-play-icon {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 78px;
+            height: 78px;
+            margin: -39px 0 0 -39px;
+            border-radius: 50%;
+            background: #2962ff;
+            box-shadow: 0 10px 28px rgba(41, 98, 255, 0.38);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .intro-play-icon::before {
+            content: "";
+            position: absolute;
+            left: 31px;
+            top: 24px;
+            border-style: solid;
+            border-width: 15px 0 15px 24px;
+            border-color: transparent transparent transparent #fff;
+        }
+        .intro-play:hover .intro-play-icon,
+        .intro-play:focus-visible .intro-play-icon { transform: scale(1.06); background: #1e4bd1; }
+        .intro-player picture { display: block; }
+        .intro-player.is-playing picture,
+        .intro-player.is-playing .intro-poster,
+        .intro-player.is-playing .intro-play { display: none; }
+        .intro-player noscript video { display: block; }
+        .intro-player:not(.is-playing) video,
+        .intro-player:not(.is-fallback) iframe { display: none; }
+        .intro-player.is-fallback video,
+        .intro-player.is-fallback .intro-poster,
+        .intro-player.is-fallback .intro-play { display: none; }
+        .intro-player.is-fallback iframe { display: block; }
+        .intro-meta {
+            margin: 16px auto 0;
+            max-width: 680px;
+            color: #9aadc2;
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+        .intro-transcript {
+            max-width: 720px;
+            margin: 14px auto 0;
+            text-align: left;
+            color: #c5d3e4;
+        }
+        .intro-transcript summary {
+            cursor: pointer;
+            color: #d7e6f7;
+            font-weight: 600;
+            text-align: center;
+        }
+        .intro-transcript summary:focus-visible { outline: 2px solid #7eb6ff; outline-offset: 3px; }
+        .intro-transcript p {
+            margin: 12px 0 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #c5d3e4;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .intro-play-icon { transition: none; }
+            .intro-play:hover .intro-play-icon,
+            .intro-play:focus-visible .intro-play-icon { transform: none; }
+        }
 
         .proof {
             background: #f4f7fc;
@@ -283,6 +444,10 @@
             .hero-actions { margin-top: 22px; }
             .hero-actions .btn { display: block; width: 100%; }
             .platform-grid { grid-template-columns: 1fr; margin-bottom: 40px; }
+            .intro-film { padding: 48px 0 44px; }
+            .intro-film h2 { font-size: 1.7rem; }
+            .intro-play-icon { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+            .intro-play-icon::before { left: 27px; top: 20px; border-width: 14px 0 14px 22px; }
             .proof { padding: 48px 0 44px; margin-bottom: 56px; }
             .proof h2 { font-size: 1.7rem; }
             .proof-grid { grid-template-columns: 1fr; }
@@ -360,6 +525,43 @@
             </div>
         </div>
     </div>
+
+    <section class="intro-film" id="intro" aria-labelledby="intro-heading">
+        <div class="container">
+            <div class="intro-kicker">58-second introduction</div>
+            <h2 id="intro-heading">Meet the Developer Behind G-Labs Software</h2>
+            <p class="intro-lead">Discover how our in-house trading tools help traders identify market structure, scan multiple currency pairs, manage risk and automate their trading strategies across TradingView, MT4 and MT5.</p>
+            <div class="intro-player" id="intro-player">
+                <picture>
+                    <source media="(max-width: 768px) and (orientation: portrait)" srcset="assets/videos/glabs-mobile.jpg">
+                    <img class="intro-poster" src="assets/videos/glabs-home.jpg" alt="Garry introducing G-Labs Software, with a customer quote from Tahir_k81" width="1920" height="1080" loading="lazy" decoding="async">
+                </picture>
+                <button class="intro-play" id="intro-play" type="button" aria-label="Play the G-Labs introduction video">
+                    <span class="intro-play-icon" aria-hidden="true"></span>
+                </button>
+                <video id="intro-video" controls playsinline preload="none" aria-label="Garry introduces G-Labs Software. English captions are included in the picture.">
+                    <track label="English" srclang="en" kind="subtitles" src="assets/videos/glabs-home.vtt">
+                </video>
+                <noscript>
+                    <video controls playsinline preload="metadata" poster="assets/videos/glabs-home.jpg">
+                        <source src="assets/videos/glabs-home.mp4" type="video/mp4">
+                    </video>
+                </noscript>
+            </div>
+            <p class="intro-meta">Presented by Garry’s AI avatar. Analysis tools only. No promise of trading results.</p>
+            <details class="intro-transcript">
+                <summary>Read the video transcript</summary>
+                <p>Which part of trading would you hand over to software? Scanning charts, sizing a trade, or running your own strategy?</p>
+                <p>I’m Garry from G-Labs Software. We build ready-made indicators and custom tools in-house for TradingView, MetaTrader 4 and MetaTrader 5.</p>
+                <p>Our BTMM scanner compares signals across pairs. See that green tick? Only one of these two signals agrees with both the four-hour and daily charts.</p>
+                <p>Our Smart Money Concepts tools mark the swing high and low. See how price has slipped below halfway?</p>
+                <p>I set my risk and choose where my stop goes. Trade Manager calculates my position size and helps me manage the trade.</p>
+                <p>You’ll also find our Crypto Scanner, a free Trader Hub with market news, and step-by-step guides.</p>
+                <p>Already got your own rules? Request a free quote for a custom indicator or a MetaTrader robot.</p>
+                <p>Read the reviews below, then pick TradingView or MetaTrader to compare prices and buy the tool that suits you.</p>
+            </details>
+        </div>
+    </section>
 
     <section class="proof" id="reviews" aria-labelledby="reviews-heading">
         <div class="container">
@@ -439,8 +641,9 @@
             </div>
 
             <div class="proof-actions">
-                <a href="tradingview.html" class="btn">Browse TradingView tools</a>
-                <a href="mql5.html" class="btn outline">View MetaTrader tools</a>
+                <a href="tradingview.html" class="btn" data-intro-cta="tradingview">Explore TradingView Indicators</a>
+                <a href="mql5.html" class="btn outline" data-intro-cta="metatrader">Explore MetaTrader Indicators</a>
+                <a href="custom_development.html" class="btn outline" data-intro-cta="custom">Request a Custom Indicator or Trading Robot</a>
             </div>
             <p class="proof-note">Quotes copied from public Google and MQL5 reviews. Analysis tools only. Past comments are not a forecast of trading results.</p>
         </div>
@@ -616,5 +819,102 @@
     </footer>
 <script src="nav.js" defer></script>
 <script src="cookie-consent.js" defer></script>
+<script>
+(function () {
+    var player = document.getElementById("intro-player");
+    var playBtn = document.getElementById("intro-play");
+    var video = document.getElementById("intro-video");
+    var poster = player ? player.querySelector(".intro-poster") : null;
+    if (!player || !playBtn || !video) return;
+
+    var portraitQuery = window.matchMedia("(max-width: 768px) and (orientation: portrait)");
+    var started = false;
+    var marks = { 25: false, 50: false, 75: false };
+
+    function isPortrait() { return portraitQuery.matches; }
+
+    function applyLayout() {
+        var portrait = isPortrait();
+        player.classList.toggle("is-portrait", portrait);
+        if (poster) {
+            poster.width = portrait ? 1080 : 1920;
+            poster.height = portrait ? 1920 : 1080;
+        }
+    }
+
+    function canTrack() {
+        return localStorage.getItem("g_labs_cookie_consent") !== "declined" && typeof window.gtag === "function";
+    }
+
+    function track(name, params) {
+        if (!canTrack()) return;
+        window.gtag("event", name, params || {});
+    }
+
+    function filmName() {
+        return isPortrait() ? "mobile_58s" : "desktop_58s";
+    }
+
+    function showFallback() {
+        var iframe = document.createElement("iframe");
+        iframe.src = isPortrait()
+            ? "https://www.youtube-nocookie.com/embed/gzFMR0dS5fA?playsinline=1&autoplay=1"
+            : "https://www.youtube-nocookie.com/embed/vMYC2VtkPfI?playsinline=1&autoplay=1";
+        iframe.title = "G-Labs introduction video";
+        iframe.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.setAttribute("playsinline", "1");
+        player.appendChild(iframe);
+        player.classList.add("is-fallback");
+        track("intro_video_fallback", { video_variant: filmName() });
+    }
+
+    function startFilm() {
+        if (started) return;
+        started = true;
+        applyLayout();
+        video.poster = isPortrait() ? "assets/videos/glabs-mobile.jpg" : "assets/videos/glabs-home.jpg";
+        video.src = isPortrait() ? "assets/videos/glabs-mobile.mp4" : "assets/videos/glabs-home.mp4";
+        video.preload = "metadata";
+        player.classList.add("is-playing");
+        track("intro_video_play", { video_variant: filmName() });
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) {
+            playPromise.catch(function () {});
+        }
+    }
+
+    applyLayout();
+    if (portraitQuery.addEventListener) portraitQuery.addEventListener("change", applyLayout);
+    else if (portraitQuery.addListener) portraitQuery.addListener(applyLayout);
+
+    playBtn.addEventListener("click", startFilm);
+    video.addEventListener("error", function () {
+        if (started) showFallback();
+    });
+    video.addEventListener("timeupdate", function () {
+        if (!video.duration) return;
+        var pct = (video.currentTime / video.duration) * 100;
+        [25, 50, 75].forEach(function (mark) {
+            if (!marks[mark] && pct >= mark) {
+                marks[mark] = true;
+                track("intro_video_progress", { video_variant: filmName(), progress: mark });
+            }
+        });
+    });
+    video.addEventListener("ended", function () {
+        track("intro_video_complete", { video_variant: filmName() });
+    });
+
+    document.querySelectorAll("[data-intro-cta]").forEach(function (link) {
+        link.addEventListener("click", function () {
+            track("intro_cta_click", {
+                cta: link.getAttribute("data-intro-cta"),
+                video_started: started
+            });
+        });
+    });
+})();
+</script>
 </body>
 </html>
