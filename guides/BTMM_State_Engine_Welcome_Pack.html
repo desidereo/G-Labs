@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BTMM State Engine Pro — Welcome Pack</title>
+<title>BTMM State Engine Pro | 2.02 guide for MT4 and MT5</title>
+<meta name="description" content="Set up BTMM State Engine Pro 2.02 on MT4 or MT5. Read the H1 cycle, compare Original and Strict on M15 and try a single symbol in the visual tester.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -605,8 +606,973 @@
   }
   .footer a { color: var(--blue); text-decoration: none; }
 </style>
+<style>
+body{background:#edf2f6}
+#se202,.se-archive{margin:0 auto;width:min(100%,960px);font:16px/1.65 Inter,Segoe UI,sans-serif;color:#21364b}
+#se202 header{background:linear-gradient(115deg,#08192a,#123955);color:#fff;padding:clamp(25px,6vw,58px);border-top:5px solid #3ce2cf}
+#se202 .stamp{color:#75ebdb;font-size:13px;letter-spacing:.13em;font-weight:750}
+#se202 h1,#se202 h2,#se202 h3,#se202 p,#se202 li{color:inherit;line-height:inherit;letter-spacing:normal;text-align:left;border:0;padding:0;background:none;text-transform:none}
+#se202 h1{font-size:clamp(32px,5.7vw,56px);line-height:1.08;margin:26px 0 16px;font-weight:800}
+#se202 header p{font-size:17px;color:#dbedfa;max-width:690px}
+#se202 header a{color:#83ede0}
+#se202 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d3e0e9}
+#se202 nav a{display:flex;gap:.5em;align-items:center;background:#fff;padding:14px 16px;color:#113c60;font-size:14px;text-decoration:none;font-weight:650}
+#se202 nav a:hover,#se202 nav a:focus{background:#e3f6ff}
+#se202 nav span,.section-id{color:#096e74;font:700 13px/1.35 Consolas,monospace;letter-spacing:.08em}
+#se202 section,#se202 details{background:#fff;margin-top:15px;padding:clamp(22px,5vw,50px)}
+#se202 h2{font-size:clamp(25px,4vw,34px);line-height:1.25;color:#0d2c48;font-weight:780;margin:9px 0 19px}
+#se202 h3{font-size:21px;line-height:1.35;color:#125279;margin:28px 0 11px}
+#se202 strong{color:#10354f}
+#se202 p,#se202 li{font-size:16px;margin:0 0 .92em}
+#se202 ul,#se202 ol{padding:0 0 0 1.45em;margin:15px 0}
+#se202 li::marker{color:#047c78;font-weight:700}
+#se202 table{width:100%;border-collapse:collapse;table-layout:fixed;margin:20px 0 26px;box-shadow:none;border:1px solid #cee1e9}
+#se202 td,#se202 th{font-size:15px;line-height:1.55;text-align:left;color:#203b4c;padding:14px;white-space:normal;overflow-wrap:anywhere;border:0;border-bottom:1px solid #d4e0e7;vertical-align:top}
+#se202 th{background:#103452;color:#fff;text-transform:none;letter-spacing:normal}
+#se202 tr:nth-child(even){background:#f3f8fb}
+#se202 tr>*:first-child{width:29%;font-weight:650}
+#se202 details tr>*:nth-child(2){width:20%}
+#se202 code{color:#0a526b;font:600 13px/1.4 Consolas,monospace;background:none;padding:0;overflow-wrap:anywhere;white-space:normal}
+#se202 .demo-case{display:flex;align-items:center;justify-content:space-evenly;gap:8px;background:#102c48;padding:23px 12px;margin:22px 0;border-radius:8px;color:white}
+#se202 .demo-case b{display:block;color:#71ead6;font-size:23px}
+#se202 .demo-case strong{color:#bddcf0;font-size:22px}
+#se202 .demo-case span{font-size:14px}
+#se202 .back{display:inline-block;margin-top:12px;color:#076776;font-size:14px;font-weight:650}
+#se202 summary,.se-archive>summary{cursor:pointer;color:#0c3b5f;font-weight:700;font-size:18px}
+.se-archive{margin:16px auto;background:white;overflow-x:auto}
+.se-archive>summary{padding:24px}
+#se202 footer{margin-top:15px;color:#e6f5f9;background:#0c2a42;padding:25px;font-size:14px}
+#se202 footer a{color:#82eee0}
+@media(max-width:700px){#se202 nav{grid-template-columns:1fr 1fr}#se202 nav a{font-size:13px;padding:12px 8px}#se202 td,#se202 th{font-size:14px;padding:10px 8px}#se202 .demo-case b{font-size:18px}#se202 .demo-case span{font-size:12px}#se202 .demo-case strong{font-size:15px}#se202 p,#se202 li{font-size:15px}#se202 details{padding:18px 10px}#se202 details tr>*:first-child{width:39%}#se202 details code{font-size:12px}}
+@media print{#se202{width:100%}#se202 section{padding:6mm 3mm}#se202 header,#se202 header p,#se202 .stamp,#se202 header a,#se202 th,#se202 footer,#se202 footer a,#se202 .demo-case,#se202 .demo-case b,#se202 .demo-case strong{background:white;color:black}#se202 nav,#se202 .back,.se-archive{display:none}#se202 h2,#se202 h3{break-after:avoid}#se202 tr,#se202 .demo-case{break-inside:avoid}}
+</style>
 </head>
 <body>
+<main id="se202"><header>
+<div class="stamp">G-LABS &nbsp; / &nbsp; METATRADER 4 + 5 &nbsp; / &nbsp; VERSION 2.02</div>
+<h1>BTMM State Engine Pro</h1>
+<p>Read the cycle on H1. Check the entry on M15. Follow one pair from the scanner to the chart and see what each label actually means.</p>
+<p>The Market lists this update as <strong>2.2</strong>. The indicator shows <strong>2.02</strong>. <a href="#se-7">Try the visual demo</a> or choose <a href="https://www.mql5.com/en/market/product/164997">MT5</a> or <a href="https://www.mql5.com/en/market/product/169368">MT4</a>. Using 1.x? <a href="#previous-guide">Open the earlier welcome pack.</a></p>
+</header><nav id="se-menu" aria-label="Guide topics"><a href="#se-1"><span>01</span> Quick start</a><a href="#se-2"><span>02</span> Peak or level?</a><a href="#se-3"><span>03</span> Original &amp; Strict</a><a href="#se-4"><span>04</span> Scanner</a><a href="#se-5"><span>05</span> Controls</a><a href="#se-6"><span>06</span> History</a><a href="#se-7"><span>07</span> Demo</a><a href="#se-8"><span>08</span> Alerts</a></nav><section id="se-1"><div class="section-id">01 / 08</div><h2>Start with one pair</h2><p>Open a clean <strong>H1</strong> chart. Select the indicator for your platform in Navigator and attach it once. Allow the symbol’s history to load. On a normal licensed chart, click the pair in the scanner, check its H1 cycle and then switch to <strong>M15</strong> to inspect the entry candle. The current chart period and the timeframes used by the scanner are separate.</p>
+<ol>
+<li>Check <strong>LVL</strong>, <strong>PEAK</strong> and <strong>DIR</strong> together. Ask where the last confirmed turn occurred and how many distinct levels have formed since.</li>
+<li>Compare <strong>H4</strong> and <strong>D1</strong> on that same symbol. Check the Asian range, the fraction of average daily range already travelled and any upcoming news.</li>
+<li>Read <strong>SIG</strong>, <strong>LEFT</strong> and <strong>ENTRY GAP</strong>. Choose the method and inspect the closed M15 candle that produced the label.</li>
+<li>Select <strong>E</strong> to see the latest levels. Zoom out and adjust the price scale until entry, SL, TP1 and TP2 are visible. Turn <strong>E</strong> off for a clean chart. Use <strong>EH</strong> for previous examples.</li>
+</ol>
+<h3 id="upgrading-from-an-older-version">Upgrading from an older version</h3>
+<p>Check the toolbar version before following these instructions. Keep your existing template and save your Inputs first. Start with the new defaults and reapply your preferences individually. Use the EX4 on MT4 or the EX5 on MT5. Keep just one State Engine dashboard per chart. A tester preview uses the selected symbol only.</p><a class="back" href="#se-menu">Back to topics ↑</a></section><section id="se-2"><div class="section-id">02 / 08</div><h2>Read a peak and a level together</h2><p><strong>H1 L2 UP · PFL ✓</strong> means the pair is now in the second rising level. The peak formation low is the earlier turning point used as a reference. The L2 box itself did not become a second peak.</p>
+<p>The engine compares the range of H1 closing prices inside completed Asian sessions. The full high and low still define the visible range. When the ranges of closes overlap, successive sessions can occupy the same level. A wick through the edge alone cannot establish a level shift. The default maximum number of boxes per level is five. A level can reset or continue beyond L3.</p>
+<figure class="demo-case" aria-label="Earlier low, then rising levels one and two"><div><b>PFL ✓</b><span>Earlier low</span></div><strong>→</strong><div><b>L1 ↑</b><span>First room</span></div><strong>→</strong><div><b>L2 ↑</b><span>Current room</span></div></figure><table>
+<thead>
+<tr>
+<th>Chart or panel</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 ↑ or L2 ↓</td>
+<td>Current room number and direction. The next day can still belong to this level.</td>
+</tr>
+<tr>
+<td>PFH? or PFL?</td>
+<td>Possible peak formation high or low. Wait for confirmation. A later move can cancel it.</td>
+</tr>
+<tr>
+<td>PFH ✓ or PFL ✓</td>
+<td>A confirmed reference. In the visual tester a later completed Asian closing range must clear the prior closing boundary, below for a high or above for a low.</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>In visual replay a confirmed turn out of L1 stays in the panel. A confirmed turn out of L2 or higher gets one separate chart caption at the earlier extreme. This is a display convention.</td>
+</tr>
+<tr>
+<td>REV? or L3!</td>
+<td>A late-cycle warning when the configured checks line up. Reassess the direction and the room boundary. A reversal can still fail.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-a-marker-appears-later">Why a marker appears later</h3>
+<p>In the EURGBP MT5 replay, the first possible PFL appeared on 5 February 2026 at 07:00 broker time. On 6 February at 07:00 the lowest close in the new Asian box was 0.86988, above the prior closing boundary of 0.86320. Only then did the chart label the earlier low. At 16:45 the panel showed L2 up, H4 bullish and D1 bearish. The higher timeframes were split. That example illustrates timing, without claiming an entry or profit.</p>
+<p>Check the first-seen and confirmation times in the tester tooltip before interpreting an earlier label. The dashed price reference starts at confirmation. A W or M is separate pattern evidence. A confirmed peak can exist without a matching shape.</p><a class="back" href="#se-menu">Back to topics ↑</a></section><section id="se-3"><div class="section-id">03 / 08</div><h2>Compare the two methods</h2><p>Use <strong>Mode</strong> on the toolbar or in <strong>Patterns</strong>. The selected method governs scanner rows, rankings, active lines and history. Original and Strict keep separate records. Switching back does not create a fresh alert for an old event.</p>
+<p><strong>Original</strong> starts from the closed M15 fast and slow EMA crossover. The default periods are 5 and 13. Cycle, candle body and TDI filters can apply. A move beyond the relevant Asian edge starts as T1, otherwise T2. Proximity to the 50 EMA and an earlier range break can change the primary label to ID50 or Safety. <strong>+T3</strong> is an additional midpoint and 50 EMA rejection on the same candle with a close back on the required side. The primary label still governs the stop and alert category.</p>
+<p><strong>Strict</strong> first records a candidate. It allows up to eight subsequent M15 bars by default for additional confirmation. A setup can form, change family, expire or fail. Compare the final label with the starting one. Fewer confirmations do not establish better outcomes.</p>
+<table>
+<thead>
+<tr>
+<th>Strict label</th>
+<th>What the software checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type 1</td>
+<td>A second turn beyond the relevant Asian edge and rejection of an approaching 200 EMA outside the range on a qualifying leg. The optional FX 25–50 pip sweep filter starts off. It also applies to Strict T1 Safety on supported FX pairs.</td>
+</tr>
+<tr>
+<td>Type 2</td>
+<td>A turn at the Asian high for a sell or low for a buy, with a 200 EMA rejection at the boundary. The engine looks back up to eight contiguous M15 bars for an approach from outside.</td>
+</tr>
+<tr>
+<td>Type 3</td>
+<td>The turn rejects the Asian midpoint and 50 EMA on the same candle and closes back on the required side.</td>
+</tr>
+<tr>
+<td>ID50</td>
+<td>An FX anchor, a 13/50 cross, departure, first return and rejection, directional shift and RSI signal check. The 25–50 pip measurement here concerns the pullback.</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>T1, T2 or T3 Safety and ID Safety are distinct. ID Safety needs a linked earlier ID return, second leg and baseline confirmation. Safety is a pattern name. Losses remain possible.</td>
+</tr>
+<tr>
+<td>50 Retest and 50 Reclaim</td>
+<td>L1 or L2 with EMA alignment, rejection, directional close and TDI evidence. Reclaim adds a change of side, a break of the previous bar and fresh crosses. These checks can apply to non-FX instruments.</td>
+</tr>
+</tbody>
+</table>
+<p>The Strict London checks also consider H1 direction, ordered legs, an intervening close across the 13 EMA, 50/200 alignment, a confirming close and a recent RSI cross of the market baseline. These are the product’s specific rules. London pattern names describe shapes. The alert time filter is a separate setting.</p>
+<h3 id="m-and-w-drawings">M and W drawings</h3>
+<p>Use <strong>Marks</strong> for H1 formations on H1 or M15. The first leg can precede the Asian session. The default allowance between the tips is 48 hours. Set <strong>InpPeakLegHours</strong> to zero to restrict the search to the room. A retest, sweep or uneven second leg can differ in shape. Check the neckline and its break. In the tester an eligible closed break must already exist by detection and the later box must confirm. A matching W can also accompany a reset.</p>
+<p>Use the M15 direction selector in <strong>Patterns</strong> to study the smaller turn. Half Bat, 12/22/21, Mayo, hourly 50/50, baseline bounce and zone flip are optional studies. Seeing one drawn on the chart alone does not trigger a scanner alert.</p><a class="back" href="#se-menu">Back to topics ↑</a></section><section id="se-4"><div class="section-id">04 / 08</div><h2>Choose a pair from the dashboard</h2><p><strong>ACTIVE</strong> ranks up to three current signals. <strong>WATCHLIST</strong> can contain pairs without one. The score combines context including peak agreement, higher timeframes, session, level, reversal context and freshness. It helps you decide which chart to inspect first. It does not express a probability.</p>
+<ul>
+<li><strong>H4 and D1</strong> compare the selected symbol’s closed EMA 5 and 13 values with its H1 direction. Aligned means both agree, Opposed means both disagree and Split means H4 and D1 disagree with each other. N/A means the data is missing or still loading.</li>
+<li><strong>Strength</strong> ranks FX currencies from strongest to weakest. EURUSD up gives EUR a positive vote and USD a negative one. Four positive votes and one negative give +0.6. Check how many pairs contributed. Rounded scores can look equal. Gold and Bitcoin sit outside the FX ranking.</li>
+<li><strong>LEFT</strong> counts from the source M15 bar’s open. A signal first confirmed at its close usually has 165 of the default 180 minutes left. Zero selects eight hours. Switching charts keeps the original clock.</li>
+<li><strong>ENTRY GAP</strong> measures ask minus entry for buys and entry minus bid for sells. The unit is pips or ticks. It describes distance from a reference price. It cannot establish profit.</li>
+<li><strong>+pk / xpk</strong> indicates agreement or opposition to the peak. The peak filter can hide opposing rows. Check the row tooltip if a setup seems missing.</li>
+<li><strong>Market closed</strong> requires supported session evidence. An old timestamp or last update by itself cannot establish a holiday. Look for fresh prices and sufficient history after reopening.</li>
+</ul><a class="back" href="#se-menu">Back to topics ↑</a></section><section id="se-5"><div class="section-id">05 / 08</div><h2>Control the chart</h2><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minus / plus</td>
+<td>Fold or restore the full dashboard while scanning continues. Drag the heading to move it and use page arrows to see other rows.</td>
+</tr>
+<tr>
+<td>Compact, Full and Reset view</td>
+<td>Shorten labels, restore them where space permits or return the panel and toolbar to their initial positions. Signal records stay intact.</td>
+</tr>
+<tr>
+<td>EMAs, M, Y and P</td>
+<td>Show the five curves, the horizontal Mayo reference, yesterday’s extremes or psychological price levels.</td>
+</tr>
+<tr>
+<td>Z and ZN</td>
+<td>Toggle the session windows or cycle through zones off, Asian range and true candle.</td>
+</tr>
+<tr>
+<td>E and EH</td>
+<td>Show the latest reference set or add historical examples. Hiding drawings does not silence alerts.</td>
+</tr>
+<tr>
+<td>ADR and Levels</td>
+<td>Change historical projections or filter rooms to All, 1–2, 2–3 or 1–3.</td>
+</tr>
+<tr>
+<td>Hide stats / Show stats</td>
+<td>Fold the separate statistics panel while keeping the chart lines. Use Older, Newer, Show latest or Latest bars to move through the examples.</td>
+</tr>
+<tr>
+<td>Help and X</td>
+<td>Open the nine-topic guide or remove the indicator from this chart.</td>
+</tr>
+</tbody>
+</table>
+<p>Leave <strong>Broker suffix</strong> blank initially. The scanner checks the chart suffix, exact spelling and unique matches. If your broker offers multiple variants, enter the suffix once or use the exact names. Check Experts for skipped symbols. The default roster has 28 FX pairs plus XAUUSD. Add the broker’s Bitcoin symbol if needed. BTCUSD and BTCUSDT are different instruments.</p>
+<p>Use <strong>AutoDPI</strong> and global scale before changing individual font sizes. If a heading clips, try Compact or a wider chart. Reset view brings a moved panel back.</p><a class="back" href="#se-menu">Back to topics ↑</a></section><section id="se-6"><div class="section-id">06 / 08</div><h2>Understand history and the price lines</h2><p>The confirmation candle’s close is the reference entry. The stop uses a candle or range reference plus a buffer, set in broker points. The standard first and second targets use one and two completed Asian widths from entry. Always inspect the four original prices for the specific record.</p>
+<p><strong>Solid lines</strong> represent saved signals. <strong>Dashed historical studies</strong> reconstruct M15 candles. A reconstructed setup cannot prove a live alert or the order of two touches inside a bar. A dashed peak reference serves a separate purpose.</p>
+<p>A buy entry requires an ask at or below the marker. A sell entry requires a bid at or above it. Exits use bid for a buy and ask for a sell. A short chart’s bid low can pass a target while the ask remains above it. That is insufficient evidence of a target hit.</p>
+<p><strong>Expiry</strong> ends new entry eligibility. A path already under observation can continue after that. TP1 can be followed by TP2 or a stop. A stop before the entry, a late touch and an unresolved gap are separate outcomes. An active signal’s age, the quote review window and a line’s lifetime are different.</p>
+<p>The statistics panel separates finished saved paths and bar studies. TP1 followed by a stop can still count toward TP1. Read the sample size, missing data and open paths alongside any percentage. These figures describe observed level reaches. They are not verified execution or a win rate.</p>
+<h3 id="mt4-and-mt5-evidence">MT4 and MT5 evidence</h3>
+<p><strong>MT4</strong> samples prices received while the indicator is running. The MT4 port cannot retrieve every earlier bid and ask after a restart. It keeps a limited recent sample per symbol. It can miss a fast touch or the order of moves between observations. Treat missing coverage as unknown. Saved records and simulated tester prices are separate.</p>
+<p><strong>MT5</strong> can request historical bid and ask ticks where available. Missing or inconsistent quotes can still leave the sequence unresolved. Neither platform infers a broker fill from a chart line.</p><a class="back" href="#se-menu">Back to topics ↑</a></section><section id="se-7"><div class="section-id">07 / 08</div><h2>Try the single-pair demo</h2><p>Open the desktop Strategy Tester, select the indicator, choose one symbol and <strong>M15</strong>, then use visual mode. Start with several weeks of history and a tick model. Allow earlier data for the 800 EMA, around 500 H1 bars and the higher timeframes. For an MT4 test, load M15, H1, H4 and daily history on that symbol first. Lower-quality modelling can skip intrabar moves.</p>
+<ol>
+<li>Leave <strong>Strict mode at start</strong> off for Original. Enable it and repeat the same dates for Strict.</li>
+<li>With automatic sessions, enter the broker’s historical UTC offset. The default is +2 hours. Split the test at offset changes. Manual hours are broker time. Automatic Asia runs 22:00–05:00 GMT. London and New York use 08:00–11:00 local time in their respective cities.</li>
+<li>Look for <strong>DEMO MODE</strong>. Only the tested symbol is shown. The purchased chart view includes the multi-pair scanner. Live alerts and interactive chart controls are omitted from replay. Change Inputs and run again.</li>
+<li>Check the H1 level, peak, Asian midpoint, H4 and daily context, and M15 state. Use the separate tester switches for levels, M/W drawings, session markers and candle colours.</li>
+<li>The history count covers the run. The preview follows up to three recent examples in memory. A compact display may show just one. Enlarge the chart to reveal more.</li>
+<li>Keep the latest price lines and the auto-fit detail panel enabled. The inset fits entry, stop and both targets. It shows twelve closed bars through confirmation and adds up to 48 more, until the next completed Asian box or 24 hours. The main chart uses its own scale.</li>
+</ol>
+<p><strong>Practice exercise</strong> &nbsp; Pause when an earlier low first looks like a possible peak. Write down the last completed Asian range. Step through to the next completed range and check when the peak was confirmed. The mark can appear on an earlier candle. Compare the same dates in both modes and record the time each signal became visible.</p>
+<p>Our MT5 visual test used EURGBP on M15 from 21 January to 5 March 2026 with a +2 broker offset. Both modes completed the replay. The MT4 visual replay has not yet been independently verified end to end. Results depend on available broker history and modelling. The tester simulates price movement. A broker demo account and a marketplace preview are separate things. A normal licensed chart is the place to test customer notifications.</p><a class="back" href="#se-menu">Back to topics ↑</a></section><section id="se-8"><div class="section-id">08 / 08</div><h2>Configure alerts and troubleshoot</h2><p>Open <strong>Help → Alerts → Test pop-ups</strong> on a normal chart. The master switch must be on. The terminal alert and on-chart banner are independent. Use <strong>Send test to phone</strong> separately after setting up notifications in the platform. Check the device itself. Each test has a ten-second cooldown. A test message does not create a signal.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>First checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No new entry alert</td>
+<td>Check the selected mode, master switch, chart and scanner routes, family levels, ID50 and Safety settings and peak agreement. Replayed and reloaded signals do not notify again.</td>
+</tr>
+<tr>
+<td>An alert appeared outside the window</td>
+<td>Scanner KZ Only filters the scanner route. Check whether chart entry alerts are enabled separately.</td>
+</tr>
+<tr>
+<td>No Strict setup</td>
+<td>Check the active method, completed Asian box, closed M15 bars and available history. Look at Patterns for the missing confirmation. A candidate can expire.</td>
+</tr>
+<tr>
+<td>Wrong session hours</td>
+<td>Check server time, GMT offset and historical daylight saving changes. MT4 needs advancing quotes for automatic timing. Use manual hours if needed.</td>
+</tr>
+<tr>
+<td>Checking, Baseline or Journal</td>
+<td>Wait for quotes, confirm that history is loaded and check Experts for write or data errors. Keep one dashboard per journal group on each feed to avoid duplicate alerts.</td>
+</tr>
+<tr>
+<td>Missing peak or shape</td>
+<td>Check Marks, timeframe, first leg allowance, neckline break and later box confirmation. A provisional turn can disappear.</td>
+</tr>
+</tbody>
+</table>
+<p>Peak and reversal alerts, chart and scanner entries, and session reminders have separate settings. The default peak cooldown is 15 minutes. A successful local alert does not prove mobile delivery.</p>
+<p><strong>Risk notice.</strong> State Engine is an analysis tool. It does not place trades. Historical examples, modelled touches and signals cannot guarantee future results. Trading can result in loss.</p><a class="back" href="#se-menu">Back to topics ↑</a></section><details id="se-inputs"><summary>Inputs and defaults · 127 settings</summary><h2 id="all-127-inputs">All 127 Inputs</h2>
+<p>These are the default values for version 2.02 on both platforms. The Inputs tab may show the description instead of the name. The older keys that contain “Dev” remain for compatibility. Check the displayed version before changing a preset.</p>
+<h3 id="chart-and-sessions">Chart and sessions</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpCandleBullColor</code></td>
+<td>clrBlue</td>
+<td>Candle Bull Color</td>
+</tr>
+<tr>
+<td><code>InpCandleBearColor</code></td>
+<td>clrRed</td>
+<td>Candle Bear Color</td>
+</tr>
+<tr>
+<td><code>InpChartBGColor</code></td>
+<td>clrBlack</td>
+<td>Chart BGColor</td>
+</tr>
+<tr>
+<td><code>InpChartFGColor</code></td>
+<td>clrWhite</td>
+<td>Chart FGColor</td>
+</tr>
+<tr>
+<td><code>InpChartGridColor</code></td>
+<td>clrDimGray</td>
+<td>Chart Grid Color</td>
+</tr>
+<tr>
+<td><code>InpFastEMAColor</code></td>
+<td>clrGoldenrod</td>
+<td>Fast EMAColor</td>
+</tr>
+<tr>
+<td><code>InpSlowEMAColor</code></td>
+<td>clrRed</td>
+<td>Slow EMAColor</td>
+</tr>
+<tr>
+<td><code>InpWaterEMAColor</code></td>
+<td>clrAqua</td>
+<td>Water = 50 EMA</td>
+</tr>
+<tr>
+<td><code>InpMayoEMAColor</code></td>
+<td>clrWhite</td>
+<td>Mayo = 200 EMA</td>
+</tr>
+<tr>
+<td><code>InpBlueberryEMAColor</code></td>
+<td>clrMediumSlateBlue</td>
+<td>--- Input parameters - State Engine</td>
+</tr>
+<tr>
+<td><code>InpAutoSessionTimes</code></td>
+<td>true</td>
+<td>Auto session/killzone times from broker GMT (DST-aware). OFF = use the hour inputs below as exact BROKER server-time hours</td>
+</tr>
+<tr>
+<td><code>InpAsianStartHour</code></td>
+<td>0</td>
+<td>Asian Start (broker server hour, used when Auto = OFF)</td>
+</tr>
+<tr>
+<td><code>InpAsianEndHour</code></td>
+<td>8</td>
+<td>Asian End (broker server hour, used when Auto = OFF)</td>
+</tr>
+<tr>
+<td><code>InpBoxColor</code></td>
+<td>clrDeepSkyBlue</td>
+<td>Box Color</td>
+</tr>
+<tr>
+<td><code>InpBoxWidth</code></td>
+<td>1</td>
+<td>Box Width</td>
+</tr>
+<tr>
+<td><code>InpFillBox</code></td>
+<td>true</td>
+<td>Fill Box</td>
+</tr>
+<tr>
+<td><code>InpLabelColor</code></td>
+<td>clrWhite</td>
+<td>Label Color</td>
+</tr>
+</tbody>
+</table>
+<h3 id="averages-and-setup-filters">Averages and setup filters</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpFastEMA</code></td>
+<td>5</td>
+<td>Fast EMA</td>
+</tr>
+<tr>
+<td><code>InpSlowEMA</code></td>
+<td>13</td>
+<td>Slow EMA</td>
+</tr>
+<tr>
+<td><code>InpWaterEMA</code></td>
+<td>50</td>
+<td>Water EMA</td>
+</tr>
+<tr>
+<td><code>InpMayoEMA</code></td>
+<td>200</td>
+<td>Mayo EMA</td>
+</tr>
+<tr>
+<td><code>InpBlueberryEMA</code></td>
+<td>800</td>
+<td>Blueberry EMA</td>
+</tr>
+<tr>
+<td><code>InpSLBuffer</code></td>
+<td>150</td>
+<td>SLBuffer</td>
+</tr>
+<tr>
+<td><code>InpUseTDIFilter</code></td>
+<td>true</td>
+<td>Use TDIFilter</td>
+</tr>
+<tr>
+<td><code>InpUseVectorCandle</code></td>
+<td>true</td>
+<td>Use Vector Candle</td>
+</tr>
+<tr>
+<td><code>InpUseCycleFilter</code></td>
+<td>true</td>
+<td>Use Cycle Filter</td>
+</tr>
+<tr>
+<td><code>InpHistoryDays</code></td>
+<td>60</td>
+<td>History Days</td>
+</tr>
+<tr>
+<td><code>InpShowID50</code></td>
+<td>true</td>
+<td>Show ID50</td>
+</tr>
+<tr>
+<td><code>InpShowSafety</code></td>
+<td>true</td>
+<td>Show Safety</td>
+</tr>
+<tr>
+<td><code>InpMaxBoxesPerLevel</code></td>
+<td>5</td>
+<td>Stale: Max Boxes per Level before reset</td>
+</tr>
+</tbody>
+</table>
+<h3 id="symbols-and-windows">Symbols and windows</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpSymbols</code></td>
+<td>28 FX pairs and XAUUSD</td>
+<td>Symbols</td>
+</tr>
+<tr>
+<td><code>InpSymbolSuffix</code></td>
+<td>blank</td>
+<td>Broker suffix (blank = auto, or enter e.g. .m once)</td>
+</tr>
+<tr>
+<td><code>InpLondonStartHour</code></td>
+<td>10</td>
+<td>London KZ Start (broker server hour, used when Auto = OFF)</td>
+</tr>
+<tr>
+<td><code>InpLondonEndHour</code></td>
+<td>13</td>
+<td>London KZ End (broker server hour, used when Auto = OFF)</td>
+</tr>
+<tr>
+<td><code>InpNYStartHour</code></td>
+<td>15</td>
+<td>NY KZ Start (broker server hour, used when Auto = OFF)</td>
+</tr>
+<tr>
+<td><code>InpNYEndHour</code></td>
+<td>18</td>
+<td>NY KZ End (broker server hour, used when Auto = OFF)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scanner-layout-and-fonts">Scanner, layout and fonts</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpShowHTFPanel</code></td>
+<td>true</td>
+<td>Show HTF Context Panel</td>
+</tr>
+<tr>
+<td><code>InpHTFPanelOffsetY</code></td>
+<td>4</td>
+<td>Panel Offset Below Scanner (px)</td>
+</tr>
+<tr>
+<td><code>InpScannerHistDays</code></td>
+<td>20</td>
+<td>Scanner Hist Days</td>
+</tr>
+<tr>
+<td><code>InpDashboardX</code></td>
+<td>10</td>
+<td>Dashboard X</td>
+</tr>
+<tr>
+<td><code>InpDashboardY</code></td>
+<td>155</td>
+<td>Dashboard Y</td>
+</tr>
+<tr>
+<td><code>InpTextColor</code></td>
+<td>clrWhite</td>
+<td>Text Color</td>
+</tr>
+<tr>
+<td><code>InpFontSize</code></td>
+<td>8</td>
+<td>Font Size</td>
+</tr>
+<tr>
+<td><code>InpScannerFontSize</code></td>
+<td>9</td>
+<td>Scanner Font Size</td>
+</tr>
+<tr>
+<td><code>InpScannerRowH</code></td>
+<td>18</td>
+<td>Scanner Row Height (px)</td>
+</tr>
+<tr>
+<td><code>InpScannerColWidth</code></td>
+<td>150</td>
+<td>Scanner Signal Col Width (px)</td>
+</tr>
+<tr>
+<td><code>InpScannerSymWidth</code></td>
+<td>55</td>
+<td>Scanner Symbol Col Width (px)</td>
+</tr>
+<tr>
+<td><code>InpSigPersistMins</code></td>
+<td>180</td>
+<td>SIG expiry in mins (0=8h). E keeps the levels</td>
+</tr>
+<tr>
+<td><code>InpUIAutoDPI</code></td>
+<td>true</td>
+<td>Auto-fit to screen DPI (recommended). Scales on top of the % below</td>
+</tr>
+<tr>
+<td><code>InpUIGlobalScalePct</code></td>
+<td>100</td>
+<td>Manual scale layout px &amp; default fonts (50-200. 100=design)</td>
+</tr>
+<tr>
+<td><code>InpUIFontScanner</code></td>
+<td>0</td>
+<td>Scanner table / scan labels: 0 = scale InpScannerFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontHTF</code></td>
+<td>0</td>
+<td>HTF context panel: 0 = scale InpScannerFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontCurrency</code></td>
+<td>0</td>
+<td>Currency strength strip: 0 = scale InpScannerFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontTopConf</code></td>
+<td>0</td>
+<td>Top confluence panel: 0 = scale InpScannerFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontDashTF</code></td>
+<td>0</td>
+<td>Dashboard TF buttons (M1..H4): 0 = scale InpFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontDashToggle</code></td>
+<td>0</td>
+<td>Dashboard MA M Y… toggles: 0 = scale InpFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontDashTitle</code></td>
+<td>0</td>
+<td>Dashboard header text: 0 = scale 9pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontDashMin</code></td>
+<td>0</td>
+<td>Dashboard [-] button: 0 = scale 10pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontDashHelp</code></td>
+<td>0</td>
+<td>Dashboard ? button: 0 = scale InpFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontDashStatus</code></td>
+<td>0</td>
+<td>Status line under toggles: 0 = scale 12pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontHelpF1</code></td>
+<td>0</td>
+<td>F1 guide panel lines: 0 = scale 8pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontScanHelp</code></td>
+<td>0</td>
+<td>Scanner ? legend popup: 0 = scale 9pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontTradeHist</code></td>
+<td>0</td>
+<td>Entry history labels: 0 = scale 8pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontTradeLatest</code></td>
+<td>0</td>
+<td>Active entry label: 0 = scale 9pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontStatLine</code></td>
+<td>0</td>
+<td>STATS line: 0 = scale 9pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontToast</code></td>
+<td>0</td>
+<td>Alert toast banner: 0 = scale 10pt</td>
+</tr>
+<tr>
+<td><code>InpUIFontCycleLbl</code></td>
+<td>0</td>
+<td>Cycle room L labels: 0 = scale InpFontSize</td>
+</tr>
+<tr>
+<td><code>InpUIFontProp</code></td>
+<td>"Arial"</td>
+<td>Proportional font family (Win: Arial/Tahoma/Verdana, Mac: Helvetica)</td>
+</tr>
+<tr>
+<td><code>InpUIFontMono</code></td>
+<td>"Courier New"</td>
+<td>Monospace font family (Win: Courier New/Consolas, Mac: Menlo/Monaco)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="notifications-and-scanner">Notifications and scanner</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpAlertPFConfirmed</code></td>
+<td>true</td>
+<td>Alert: daily PFL or PFH confirmed on this chart</td>
+</tr>
+<tr>
+<td><code>InpAlertScannerPF</code></td>
+<td>true</td>
+<td>Alert: PFL or PFH confirmed on any scanner symbol</td>
+</tr>
+<tr>
+<td><code>InpAlertEntrySignal</code></td>
+<td>true</td>
+<td>Alert: fresh chart entry (independent of E and EH)</td>
+</tr>
+<tr>
+<td><code>InpAlertScannerSignal</code></td>
+<td>true</td>
+<td>Alert: scanner SIG column (T1 T2 T3 Safety ID50)</td>
+</tr>
+<tr>
+<td><code>InpAlertScannerKZOnly</code></td>
+<td>false</td>
+<td>Scanner trade alerts: true=kill-zone hours only, false=all sessions</td>
+</tr>
+<tr>
+<td><code>InpAlertLondonKZStart</code></td>
+<td>true</td>
+<td>Alert once when London kill zone opens (session reminder)</td>
+</tr>
+<tr>
+<td><code>InpAlertNYKZStart</code></td>
+<td>true</td>
+<td>Alert once when New York kill zone opens (session reminder)</td>
+</tr>
+<tr>
+<td><code>InpAlertID50</code></td>
+<td>true</td>
+<td>Include ID50 (needs scanner or entry alerts on)</td>
+</tr>
+<tr>
+<td><code>InpAlertSafety</code></td>
+<td>true</td>
+<td>Include Safety (needs scanner or entry alerts on)</td>
+</tr>
+<tr>
+<td><code>InpAlertT123MinLevel</code></td>
+<td>1</td>
+<td>T1/T2/T3 alerts: only when cycle level &gt;= this (1=any)</td>
+</tr>
+<tr>
+<td><code>InpAlertT123MaxLevel</code></td>
+<td>9</td>
+<td>T1/T2/T3 alerts: only when cycle level &lt;= this (9=any)</td>
+</tr>
+<tr>
+<td><code>InpAlertID50MinLevel</code></td>
+<td>1</td>
+<td>ID50 alerts: only when cycle level &gt;= this</td>
+</tr>
+<tr>
+<td><code>InpAlertID50MaxLevel</code></td>
+<td>9</td>
+<td>ID50 alerts: only when cycle level &lt;= this</td>
+</tr>
+<tr>
+<td><code>InpAlertSafetyMinLevel</code></td>
+<td>1</td>
+<td>Safety alerts: only when cycle level &gt;= this</td>
+</tr>
+<tr>
+<td><code>InpAlertSafetyMaxLevel</code></td>
+<td>9</td>
+<td>Safety alerts: only when cycle level &lt;= this</td>
+</tr>
+<tr>
+<td><code>InpShowHTFInAlerts</code></td>
+<td>true</td>
+<td>Add HTF text to alert messages</td>
+</tr>
+<tr>
+<td><code>InpAlertIncludeLevels</code></td>
+<td>true</td>
+<td>Append "E:price SL:price TP1:price TP2:price" to entry alerts</td>
+</tr>
+<tr>
+<td><code>InpAlertCooldownMins</code></td>
+<td>15</td>
+<td>Peak notice cooldown in minutes</td>
+</tr>
+<tr>
+<td><code>InpShowRevWarn</code></td>
+<td>true</td>
+<td>Show L3+ reversal warning (H1 5/13 EMA shift + room break)</td>
+</tr>
+<tr>
+<td><code>InpRevWarnMinLevel</code></td>
+<td>3</td>
+<td>Reversal warning: only when cycle level &gt;= this (BTMM: expect turn after L3)</td>
+</tr>
+<tr>
+<td><code>InpAlertRevWarn</code></td>
+<td>true</td>
+<td>Alert once when an L3+ reversal warning first appears</td>
+</tr>
+<tr>
+<td><code>InpAlertPopup</code></td>
+<td>true</td>
+<td>On-chart BTMM banner when an alert fires</td>
+</tr>
+<tr>
+<td><code>InpAlertPopupSeconds</code></td>
+<td>10</td>
+<td>Banner stays visible (seconds)</td>
+</tr>
+<tr>
+<td><code>InpScannerSigFilterToPeak</code></td>
+<td>false</td>
+<td>Scanner: only show signals in peak direction</td>
+</tr>
+<tr>
+<td><code>InpShowCurrencyStrength</code></td>
+<td>true</td>
+<td>Show Currency Strength strip</td>
+</tr>
+<tr>
+<td><code>InpAlertPopupBuyClr</code></td>
+<td>clrLime</td>
+<td>Alert Popup Buy Clr</td>
+</tr>
+<tr>
+<td><code>InpAlertPopupSellClr</code></td>
+<td>clrRed</td>
+<td>Alert Popup Sell Clr</td>
+</tr>
+<tr>
+<td><code>InpAlertPopupInfoClr</code></td>
+<td>clrGold</td>
+<td>Alert Popup Info Clr</td>
+</tr>
+<tr>
+<td><code>InpShowTopConfluence</code></td>
+<td>true</td>
+<td>Show Top Confluence panel (separate from currency strip)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="method-and-studies">Method and studies</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpDevCaptureAlerts</code></td>
+<td>true</td>
+<td>Master alert switch (journal continues)</td>
+</tr>
+<tr>
+<td><code>InpDevQuoteFreshSec</code></td>
+<td>900</td>
+<td>Max quote age (seconds) before a row is stale. 0=off</td>
+</tr>
+<tr>
+<td><code>InpDevEvidenceView</code></td>
+<td>false</td>
+<td>Study: add checks to new scanner evidence (see Patterns)</td>
+</tr>
+<tr>
+<td><code>InpDevStrictConfirm</code></td>
+<td>false</td>
+<td>Strict mode at start (false = Original)</td>
+</tr>
+<tr>
+<td><code>InpDevDetHalfBat</code></td>
+<td>false</td>
+<td>Study: HB1 recross / HB2 trap (evidence only)</td>
+</tr>
+<tr>
+<td><code>InpDevDet122221</code></td>
+<td>false</td>
+<td>Study: 12 / 22 / 21 visits (off)</td>
+</tr>
+<tr>
+<td><code>InpDevDetMayo</code></td>
+<td>false</td>
+<td>Study: Mayo / SHHM (off)</td>
+</tr>
+<tr>
+<td><code>InpDevDetHourly5050</code></td>
+<td>false</td>
+<td>Study: hourly 50/50 (off)</td>
+</tr>
+<tr>
+<td><code>InpDevDetBaselineBounce</code></td>
+<td>false</td>
+<td>Study: TDI baseline bounce (off)</td>
+</tr>
+<tr>
+<td><code>InpDevDetZoneFlip</code></td>
+<td>false</td>
+<td>Study: zone flip (off)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="evidence-and-peak-drawings">Evidence and peak drawings</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpR2Group</code></td>
+<td>1</td>
+<td>Journal group within this feed</td>
+</tr>
+<tr>
+<td><code>InpR2ReplaySeconds</code></td>
+<td>28800</td>
+<td>Quote statistics window. E continues beyond it</td>
+</tr>
+<tr>
+<td><code>InpR2GapSeconds</code></td>
+<td>120</td>
+<td>Max distance between quotes. Larger = unresolved</td>
+</tr>
+<tr>
+<td><code>InpR2EdgeTicks</code></td>
+<td>1</td>
+<td>Location tolerance in symbol ticks</td>
+</tr>
+<tr>
+<td><code>InpR2PivotBars</code></td>
+<td>20</td>
+<td>Candidate pivot search depth, closed M15 bars</td>
+</tr>
+<tr>
+<td><code>InpR2CandidateBars</code></td>
+<td>8</td>
+<td>Max bars after setup for second-leg evidence</td>
+</tr>
+<tr>
+<td><code>InpR2ReturnBars</code></td>
+<td>8</td>
+<td>Max bars from 13/50 to first return</td>
+</tr>
+<tr>
+<td><code>InpR2BounceTolerance</code></td>
+<td>0</td>
+<td>MBL distance in RSI points. Zero means exact</td>
+</tr>
+<tr>
+<td><code>InpPeakLegHours</code></td>
+<td>48</td>
+<td>Pre-Asia first leg, max hours between tips (0 = room only, 2-72)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="delivery-and-visual-testing">Delivery and visual testing</h3>
+<table>
+<thead>
+<tr>
+<th>Input key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InpTerminalAlert</code></td>
+<td>true</td>
+<td>MetaTrader terminal alert window</td>
+</tr>
+<tr>
+<td><code>InpPhonePush</code></td>
+<td>true</td>
+<td>Push when configured in MetaTrader Notifications</td>
+</tr>
+<tr>
+<td><code>InpTesterCycle</code></td>
+<td>true</td>
+<td>H1 level rooms, Asian ranges and PFH / PFL</td>
+</tr>
+<tr>
+<td><code>InpTesterPeaks</code></td>
+<td>true</td>
+<td>Plot confirmed H1 M/W on replay</td>
+</tr>
+<tr>
+<td><code>InpTesterSessions</code></td>
+<td>true</td>
+<td>Mark London and New York windows</td>
+</tr>
+<tr>
+<td><code>InpTesterColours</code></td>
+<td>true</td>
+<td>Blue / red chart candles in visual test</td>
+</tr>
+<tr>
+<td><code>InpTesterUTCOffset</code></td>
+<td>2</td>
+<td>Historical broker UTC offset in hours (auto sessions)</td>
+</tr>
+<tr>
+<td><code>InpTesterDrawLevels</code></td>
+<td>true</td>
+<td>Plot latest entry, SL, TP1 and TP2</td>
+</tr>
+<tr>
+<td><code>InpTesterFitLevels</code></td>
+<td>true</td>
+<td>Visual test: auto-fit M15 detail panel</td>
+</tr>
+<tr>
+<td><code>InpStrictT1Zone</code></td>
+<td>false</td>
+<td>Require 25-50 pips beyond Asia (FX T1 only)</td>
+</tr>
+</tbody>
+</table></details><footer>G-Labs Software &nbsp; · &nbsp; <a href="https://www.g-labs.software">Website</a> &nbsp; · &nbsp; <a href="mailto:info@g-labs.software">Support</a><br>Independent software. No affiliation with or endorsement by Steve Mauro.</footer></main>
+<details class="se-archive" id="previous-guide"><summary>Earlier welcome pack · v1.69 and prior notes</summary>
 
 <!-- ========== COVER PAGE ========== -->
 <div class="page cover">
@@ -2970,5 +3936,5 @@
 </div>
 </div><!-- /page -->
 
-</body>
+</details></body>
 </html>
