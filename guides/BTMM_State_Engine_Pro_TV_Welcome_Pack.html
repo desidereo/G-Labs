@@ -633,8 +633,63 @@
   .cheat-cols li { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
   .cheat-cols li:last-child { border: none; }
 </style>
-</head>
-<body>
+<style>
+#tv27{background:#081827;color:#f3f8ff;font:18px/1.6 'Segoe UI',sans-serif;padding:clamp(20px,4vw,66px);text-align:left;margin:auto;max-width:1180px}
+#tv27 *{box-sizing:border-box}#tv27 h1,#tv27 h2,#tv27 h3{color:#fff;line-height:1.2;text-transform:none;margin:1em 0 .5em;padding:0;border:0}
+#tv27 h1{font-size:clamp(34px,5vw,62px);margin-top:16px}#tv27 h2{font-size:clamp(27px,4vw,39px)}
+#tv27 p,#tv27 li,#tv27 dd,#tv27 figcaption{font:inherit;color:#cee0f1;margin:0 0 1em}
+#tv27 a,#tv27 dt,#tv27 strong{color:#76efda;font-weight:650}
+#tv27 figure{margin:1.4em 0}#tv27 figure img{display:block;width:100%;margin-bottom:10px;border-radius:10px}
+#tv27 aside,#tv27 details{padding:18px 22px;border:1px solid #35526e;background:#112941;border-radius:14px;margin:18px 0}
+#tv27 summary{cursor:pointer;font-weight:700}#tv27 details[open] summary{margin-bottom:1em}
+#tv27 section{margin:45px 0}#tv27 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:18px}
+#tv27 .steps aside{margin:0}#tv27 .steps h3{margin-top:4px}#tv27 figcaption{font-size:16px}
+#tv27 nav{display:flex;flex-wrap:wrap;gap:12px 20px;position:static;margin-top:24px}
+body{margin:0;background:#081827}#archive{max-width:1180px;margin:auto;background:white;color:#12263a}#archive>summary{padding:22px;cursor:pointer;font:600 17px/1.5 'Segoe UI',sans-serif}
+@media print{#tv27{print-color-adjust:exact}#tv27 figure,#tv27 aside{break-inside:avoid}#archive{display:none}}
+</style></head><body>
+<main id="tv27">
+<a href="../tradingview.html">G-Labs / TradingView</a>
+<h1>BTMM State Engine Pro</h1>
+<p>TradingView chart and multi-pair scanner &nbsp; · &nbsp; January 2027 release preview</p>
+<aside><strong>Check your edition first.</strong> These instructions describe the new TradingView studies in testing. Your current invite may still show the earlier controls. The older manual is preserved below. For a MetaTrader licence, use the <a href="BTMM_State_Engine_Welcome_Pack.html">MT4 and MT5 manual</a>.</aside>
+<nav><a href="#start">Setup</a><a href="#count">H1 cycle</a><a href="#choose">Scanner</a><a href="#triggers">M15 signals</a><a href="#check">Replay</a><a href="#notifications">Alerts</a><a href="#settings">Settings</a></nav>
+<section id="start"><h2>01 &nbsp; Set up a matching pair of studies</h2>
+<ol><li>Sign in to the TradingView account that has access. In Indicators, open Invite-only and add the State Engine chart study and the multi-pair scanner. Use ordinary time candles. A missing script can mean the update has not reached your account yet.</li>
+<li>Pick a symbol and a provider. EURUSD from one provider can have different highs from another. Match the exact feed in the scanner’s symbol picker. Start with one bank of eight and the Compact view.</li>
+<li>Use 1 hour for the cycle. Then select 15 minutes for the entry checks. A 60-minute chart cannot reconstruct each of the four separate M15 decisions. Allow enough history for several complete Asian ranges, the moving averages and the ADR.</li>
+<li>Match sessions, time zone, EMA periods, confirmation filters and price tolerances on both studies. Pine inputs belong to each instance. Save the layout once both studies agree.</li></ol></section>
+<section id="count"><h2>02 &nbsp; Follow the hourly closes</h2>
+<p>At the end of Asia, identify the highest and lowest hourly closes inside the box. Compare that band with the previous room. Overlap can keep price in the same level for another session. A band that clears the previous area can move the count. A wick on its own is insufficient. After the configured overlap limit, the room can reset.</p>
+<figure><a href="tv-engine/h1.webp"><img src="tv-engine/h1.webp" alt="GBP/JPY hourly replay with session ranges, a peak formation high and the second downward level"></a><figcaption>GBP/JPY on H1 in the earlier TradingView review build. Follow the boxes left to right. Here the count reads Level 2 down from a peak formation high. Open either image at full size.</figcaption></figure>
+<div class="steps"><aside><h3>PFH · M</h3>Look for two highs around a pullback. The low between them is the neckline. A close through it is evidence of a change. Check the time the larger peak confirmed.</aside><aside><h3>PFL · W</h3>Follow the two lows either side of the bounce. Look above the intervening high for a neckline break. A W within an hourly pullback can be an intraday reset.</aside><aside><h3>L3 and beyond</h3>Reassess the larger move. A third level can persist or extend. A later label drawn over an earlier tip does not establish what was visible at that tip.</aside></div>
+<p>On the way down, A1 and A2 are the pullbacks between M and W. From W, look for V1 and V2 as price rises towards a possible M. The first tip may predate Asia. The default search allows 48 hours between tips and waits for the peak to confirm. Switch on the dashed neckline to inspect the break.</p></section>
+<section id="choose"><h2>03 &nbsp; Read across a scanner row</h2>
+<dl><dt>Symbol, H1 and Peak</dt><dd>Start with direction, level and whether the peak is still provisional. Look for a formation beside it. If the shape is blank, inspect the hourly swings before drawing a conclusion.</dd>
+<dt>M15 and age</dt><dd>Compare two symbols with the same inputs. Check which has a recent closed-bar signal inside your session, then open its chart. Age starts at the signal candle’s opening time. A blank signal can still leave useful cycle context.</dd>
+<dt>Window, L3+ and ADR</dt><dd>Check the time filter, late-cycle warning and how far the trading day has moved compared with previous days. A large percentage describes distance already covered. It sets no ceiling on future movement.</dd>
+<dt>Full view and price columns</dt><dd>Enable the optional phase, daily range, last close and recent prices when comparing rows. On a phone keep the first bank on, collapse secondary columns and place the studies in opposite corners. Repeat or unavailable rows should not generate a second notification.</dd></dl></section>
+<section id="triggers"><h2>04 &nbsp; What qualifies on M15?</h2>
+<p>Start with a completed Asian range and a closed 15-minute bar. The 5 and 13 EMAs supply the cross. A known cycle filters direction. The optional pause can also hold setups at L3 or above and after opposing range closes. The default body test asks for at least 1.2 times the previous five-bar mean. The RSI check compares RSI 13 with its seven-period signal. These are the TradingView rules. MetaTrader’s Original and Strict selections are separate.</p>
+<details open><summary>Read the label in the right order</summary>
+<p><strong>Safety</strong> takes priority near the water EMA after the recorded sweep on the relevant side, if enabled. <strong>ID50</strong> can then qualify near the water EMA when the tip is not beyond the relevant edge. The proximity check uses the nearer of the tip and the close. It must be strictly under the chosen tick distance.</p>
+<p>Otherwise a buy that dipped below the Asian low or a sell that stretched above the high is <strong>Type 1</strong>. The remaining qualifying crosses receive <strong>Type 2</strong>. In this version Type 2 alone does not prove an exact touch of the box.</p>
+<p><strong>+T3</strong> is extra evidence on a primary setup. The candle must span the midpoint and the water EMA. A buy stays above the Asian low and closes above both references. A sell stays below the high and closes below both. A touch without that close is insufficient.</p></details>
+<p>Use E for the latest levels and EH to review earlier sets. The signal close supplies the reference. TP1 and TP2 sit one and two Asian widths away. Type 1 and Safety use the relevant Asian edge for the buffered stop, moving beyond the tip if necessary. Other labels use the signal extreme. The default buffer is 150 minimum ticks. Check the instrument’s tick size before interpreting that distance.</p></section>
+<section id="check"><h2>05 &nbsp; Replay one decision at a time</h2>
+<figure><a href="tv-engine/m15.webp"><img loading="lazy" src="tv-engine/m15.webp" alt="TradingView GBP/JPY 15-minute Bar Replay with scanner and historical reference levels"></a><figcaption>Selected historical example from the earlier study. Provider OANDA, 13 November 2026. Use the time and reference levels to follow the replay. The updated filters can produce different signals.</figcaption></figure>
+<p>At 15:00 UK the candle was just starting. The original SELL Safety+T3 was knowable at 15:15. Pause there. Write down 211.550, stop 211.876, TP1 211.256 and TP2 210.962. The range width was 0.294. Check that twice that distance is 0.588.</p>
+<div class="steps"><aside><h3>15:45 candle</h3>The low was 211.240. The close was 211.372. The low crossed TP1, but the close was back above it.</aside><aside><h3>18:00 candle</h3>The low was 210.834. The close was 210.994. This was the first chart crossing of TP2.</aside></div>
+<p>These are candle opening times. This example was selected after the fact. The highest subsequent chart high through the 18:00 candle was 211.608, below the illustrated stop. One chart series cannot verify executable ask quotes, spreads, fills, returns or how frequently a setup succeeds.</p></section>
+<section id="notifications"><h2>06 &nbsp; Create and test an alert</h2>
+<ol><li>Choose the M15 chart, set the symbols and check the cycle clock. Open Create Alert and select the intended study under Condition.</li><li>For a consolidated notification, use the alert() function choice. For a narrower alert, inspect the named conditions such as Any Entry Signal, Any ID50 or Any Safety. Select bar close where offered.</li><li>Configure your delivery method. Check the TradingView alert log and the receiving device separately. A history marker cannot send a retroactive notification.</li><li>After changing the script, symbols or inputs, create a replacement alert with the new configuration. Verify its condition before retiring the old one to avoid duplicates.</li></ol></section>
+<section id="settings"><h2>07 &nbsp; Settings to compare</h2>
+<details open><summary>Sessions, ranges and time zones</summary><p>Defaults use Europe/London, Asia 22:00–05:00, London 08:00–11:00 and New York 13:00–16:00 in that selected zone. Use whole hours for Asia. Check daylight saving transitions. The overlap reset defaults to five boxes. Whole range, H1 closes and Candle extremes change the drawn edges. Keep the underlying closing-band test in mind.</p></details>
+<details open><summary>Chart readability and history</summary><p>The chart can show the 5, 13, 50, 200 and 800 EMAs, yesterday’s high and low, psychological levels, Asian midpoint and session shading. Limit past sets to five to begin. The formation controls can keep the latest six and adjust stroke weight. Show rejected crosses to diagnose filters, then switch them off for a clean chart.</p></details>
+<details open><summary>Age and units</summary><p>The default recency window is 180 minutes from bar open. A 07:00 bar seen at 07:15 has 165 minutes left. Expiry removes a recent indication. It does not close an order. Water proximity starts at 100 minimum ticks and ADR uses 14 prior trading days. Check symbol precision, duplicate rows and missing sessions if the scanner looks different.</p></details>
+<details><summary>What should I send support?</summary><p>Include the exact provider and symbol, H1 and M15 screenshots, both sets of inputs, session zone, alert text, timestamp and the bar you expected to qualify. Hide personal details. Email <a href="mailto:info@g-labs.software">info@g-labs.software</a>.</p></details>
+<p>Educational tools only. Trading involves risk. No trading result is promised.</p></section></main>
+<details id="archive"><summary>Earlier TradingView manual · previous edition only</summary>
 
 <!-- ============================================================= -->
 <!-- COVER PAGE                                                      -->
@@ -1820,5 +1875,4 @@
 </div>
 </div>
 
-</body>
-</html>
+</details></body></html>
