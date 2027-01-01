@@ -123,6 +123,19 @@
             .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
             .downloads-grid { grid-template-columns: 1fr; } 
         }
+        .tvdesk{margin:0 0 54px}
+        .tvdesk>h2,.mtbooks{font-size:clamp(24px,3vw,32px);line-height:1.2;color:var(--dark);margin:0 0 14px}
+        .tvdesk>p{color:#475569;margin-bottom:22px}.tvdesk>p a{color:#065686;text-decoration:underline}
+        .tvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+        .tvread{display:flex;flex-direction:column;text-decoration:none;color:#10223b;border:1px solid #dce4ed;border-radius:12px;overflow:hidden;background:white}
+        .tvread:focus-visible,.tvread:hover{outline:3px solid #4086ad;outline-offset:2px}
+        .tvread img{display:block;width:100%;height:auto}
+        .tvread div{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
+        .tvread span{font-size:12px;letter-spacing:1.4px;font-weight:700;color:#116457;text-transform:uppercase}
+        .tvread h3{font-size:23px;margin:6px 0 8px;line-height:1.25}
+        .tvread p{flex-grow:1;line-height:1.5;color:#475569;margin-bottom:16px}
+        .tvread strong{color:#065686}
+        @media(max-width:760px){.tvgrid{grid-template-columns:1fr}.tvread div{padding:16px}.tvread h3{font-size:21px}}
     </style>
 </head>
 <body>
@@ -152,24 +165,37 @@
             <p class="subtitle">Access detailed manuals and welcome packs for your G-Labs trading software.</p>
         </section>
 
-        <div class="downloads-grid">
-            <!-- TradingView Guide -->
-            <div class="download-card">
-                <div class="download-icon">
-                    <img src="assets/images/tradingview.svg" alt="TradingView" style="width: 48px; height: 48px;">
-                </div>
-                <h2>BTMM State Engine Pro (TV)</h2>
-                <p>Comprehensive welcome pack and user guide for the TradingView version of BTMM State Engine Pro. Includes installation instructions and feature overview.</p>
-                <a href="guides/BTMM_State_Engine_Pro_TV_Welcome_Pack.html" target="_blank" class="btn">View Guide</a>
+        <section aria-labelledby="tvdesk" class="tvdesk">
+            <h2 id="tvdesk">TradingView guides</h2>
+            <p>Explore all nine studies or <a href="tradingview.html#compare">compare each chart with its scanner</a>.</p>
+            <div class="tvgrid">
+                <a class="tvread" href="guides/BTMM_State_Engine_Pro_TV_Welcome_Pack.html">
+                    <img src="guides/suite/state-pair.png" width="1825" height="952" alt="">
+                    <div><span>TradingView</span><h3>BTMM State Engine Pro</h3><p>Compare scanner rows, check the hourly cycle and read the 15-minute setup.</p><strong>Read the guide &#8594;</strong></div>
+                </a>
+                <a class="tvread" href="guides/Magic_Lines_TradingView.html">
+                    <img src="guides/suite/magic-pair.png" width="1825" height="952" alt="">
+                    <div><span>TradingView</span><h3>Magic Lines</h3><p>Follow a scanner row to the chart and compare the midpoint with Momentum.</p><strong>Read the guide &#8594;</strong></div>
+                </a>
+                <a class="tvread" href="guides/Market_Maker_TradingView.html">
+                    <img src="guides/suite/maker-pair.png" width="1825" height="952" alt="">
+                    <div><span>TradingView</span><h3>Market Maker</h3><p>Compare the furthest move with the distance still showing in the scanner.</p><strong>Read the guide &#8594;</strong></div>
+                </a>
+                <a class="tvread" href="guides/Connix_TradingView.html">
+                    <img src="guides/suite/connix-pair.png" width="1825" height="952" alt="">
+                    <div><span>TradingView</span><h3>Connix Smart Trading</h3><p>Read structure breaks, swing position and zone revisits across intervals.</p><strong>Read the guide &#8594;</strong></div>
+                </a>
             </div>
-
+        </section>
+        <h2 class="mtbooks">MetaTrader guides</h2>
+        <div class="downloads-grid">
             <!-- MT4/MT5 Guide -->
             <div class="download-card">
                 <div class="download-icon">
                     <img src="assets/images/mql5.svg" alt="MetaTrader" style="width: 120px; height: 48px; object-fit: contain; object-position: left;">
                 </div>
-                <h2>BTMM State Engine (MT4/MT5)</h2>
-                <p>Complete user manual for the MetaTrader 4 and MetaTrader 5 versions of the BTMM State Engine. Learn how to configure the dashboard and interpret signals.</p>
+                <h2>BTMM State Engine Pro (MT4/MT5)</h2>
+                <p>Work through the illustrated guide to Original and Strict, the H1 cycle, M15 alerts and the single-symbol Strategy Tester preview.</p>
                 <a href="guides/BTMM_State_Engine_Welcome_Pack.html" target="_blank" class="btn">View Guide</a>
             </div>
 
@@ -183,13 +209,13 @@
                 <a href="guides/BTMM_All_In_One_UserGuide.html" target="_blank" class="btn">View Guide</a>
             </div>
 
-            <!-- Advanced Market Maker MT5 Guide -->
+            <!-- Advanced Market Maker MT4/MT5 Guide -->
             <div class="download-card">
                 <div class="download-icon">
                     <img src="assets/images/mql5.svg" alt="MetaTrader" style="width: 120px; height: 48px; object-fit: contain; object-position: left;">
                 </div>
-                <h2>Advanced Market Maker (MT5)</h2>
-                <p>User guide for the Advanced Market Maker Dashboard for MT5. Detailed instructions on Peak Formations, Stop Hunts, and ADR Cycle detection.</p>
+                <h2>Advanced Market Maker (MT4/MT5)</h2>
+                <p>Set up the dashboard on MT4 or MT5. Check peak formations, stop hunts and how far price has travelled relative to its average daily range.</p>
                 <a href="guides/Advanced_Market_Maker_MT5_UserGuide.html" target="_blank" class="btn">View Guide</a>
             </div>
             <!-- Market Maker Dashboard (MT4/MT5) Guide -->
@@ -245,7 +271,7 @@
                 <div class="download-icon">
                     <img src="assets/images/mql5.svg" alt="MetaTrader" style="width: 120px; height: 48px; object-fit: contain; object-position: left;">
                 </div>
-                <h2>G-Labs Trade Manager v4.21</h2>
+                <h2>Trade Manager 4.21 (MT4/MT5)</h2>
                 <p>Learn how to configure display scaling, size trades from risk, and use the Insights (Edge) tab on MT4 and MT5.</p>
                 <a href="guides/Trade_Manager_Guide.html" target="_blank" class="btn">View Guide</a>
             </div>
