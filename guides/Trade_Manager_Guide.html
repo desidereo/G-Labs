@@ -315,7 +315,12 @@
     th, td { padding: 8px 10px; }
   }
 </style>
-</head>
+<link rel="canonical" href="https://www.g-labs.software/guides/Trade_Manager_Guide.html"><style>
+.newread{border:1px solid #47627a;background:#0b2036;border-radius:16px;color:#dbeaf9;padding:clamp(15px,3vw,30px);margin:0 0 32px;text-align:left;line-height:1.62;overflow-wrap:anywhere}
+.newread h2,.newread h3,.newread p,.newread li,.newread b,.newread strong{color:inherit}.newread h2{margin:0 0 .5em;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;padding:0;border:0}.newread h3{font-size:1.14rem;margin:16px 0 5px}.newread p{margin:8px 0}.newread a{color:#7ce6d8;text-decoration:underline;text-underline-offset:3px}.newread .kicker{font:700 13px/1.5 monospace;letter-spacing:.08em;color:#85f2d6;margin-bottom:8px}.newread .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px;margin:17px 0}.newread .steps span{background:#123753;padding:14px;border-radius:9px;font-size:.92rem}.newread .steps b{color:#8df0df;display:block;font-size:1.02rem;margin:0 0 5px}.newread .safe{border-left:3px solid #e9b968;padding-left:14px;margin-top:14px}.newread a:hover{color:white}
+.content,.wrapper,.container{min-width:0} .content table,.container table{max-width:100%}
+@media(max-width:820px){.content,.container{width:100%;padding:18px 15px;overflow-wrap:anywhere}.content table,.container table{display:block;overflow-x:auto;width:100%}.content pre,.container pre{max-width:100%;overflow-x:auto}.wrapper{max-width:100%}.content code,.container code{white-space:normal;overflow-wrap:anywhere}}
+</style></head>
 <body>
 
 <!-- ============ HERO ============ -->
@@ -344,7 +349,10 @@
   </div>
 </div>
 
-<div class="container">
+<div class="container"><section class="newread" id="edition"><div class="kicker">MT4 &amp; MT5 &nbsp; / &nbsp; MARKET v4.21</div><h2>Set up the panel before managing a position</h2><p>Check your edition on MQL5 before following a screenshot or loading a saved profile. <a href="https://www.mql5.com/en/market/product/73601">MT4 listing</a> · <a href="https://www.mql5.com/en/market/product/171070">MT5 listing</a></p><div class="steps"><span><b>01 &nbsp; Chart</b>Select the broker’s exact instrument on a demo chart. Keep automated trading disabled during setup.</span><span><b>02 &nbsp; Panel</b>Start at 100% size with Auto DPI enabled and font 0. Check the entire panel, including the bottom controls.</span><span><b>03 &nbsp; Risk</b>Read the risk mode, account currency, stop distance and volume. Compare against the instrument specification.</span><span><b>04 &nbsp; Scope</b>Check which positions the controls can affect. Review the magic number and account-wide options.</span></div><h3>When a panel is cramped</h3><p>Open Inputs. Increase width if captions collide. Increase height if rows overlap. Change one dimension at a time and recheck the strength panel. If controls run off the screen, give the chart more room or lower the overall size first. See <a href="#display-scaling">the scaling controls</a>.</p>
+<h3>Check the symbol before trusting a calculation</h3><p>If Market Watch lists EURUSD.raw, select that exact instrument. Compare the tick size, tick value, contract size and volume step with the symbol specification. A similar-looking FX pair can belong to a different contract. If a strength value is missing, verify quote availability before interpreting the display.</p>
+<h3>Practice check without sending an order</h3><p>In percentage mode, compare 1% of a hypothetical balance of 10,000 with 1% of equity of 9,700. The figures are 100 and 97 account-currency units. They illustrate the two bases. Actual exposure also depends on price, volume increments, costs and execution.</p>
+<p class="safe"><b>Pause before an update.</b> Local management, including virtual stops, depends on a working terminal and EA. Removing it, disabling it or switching accounts can interrupt protection. Use a separate demo environment for setup and check broker-side protection independently.</p><p><a href="#installation">Install</a> · <a href="#inputs">Inputs</a> · <a href="#mt4-vs-mt5">Platform differences</a> · <a href="../mql5.html">Product catalogue</a></p></section>
 
 <!-- ============ TOC ============ -->
 <nav class="toc">
@@ -384,24 +392,20 @@
   <h3>MetaTrader 5</h3>
   <div class="card highlight">
     <ol>
-      <li>Copy <strong>G-Labs Trade Manager v4.2.mq5</strong> into your <code>MQL5/Experts/</code> folder inside the MetaTrader 5 data directory.</li>
-      <li>Restart MetaTrader 5 or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> to refresh the Navigator.</li>
-      <li>Drag the Expert Advisor onto any chart.</li>
-      <li>In the Inputs tab, configure your preferred settings (Magic Number, risk %, hotkeys, etc.).</li>
-      <li>Click <strong>OK</strong>. The panel will appear in the top-left corner of your chart.</li>
-      <li>Make sure <strong>AutoTrading</strong> is enabled (green play button on the toolbar).</li>
+      <li>In MetaTrader 5, sign in to the MQL5.community account used for the MT5 licence. Find Trade Manager in your Market purchases and use Install or Update. The Market supplies the compiled EA.</li>
+      <li>Open Navigator, expand Expert Advisors and find the Market installation. Drag it onto a separate demo chart with no open positions.</li>
+      <li>Review Inputs, especially the risk mode, scope, magic number and hotkeys. Keep trading permissions disabled while inspecting the panel. Press OK.</li>
+      <li>Check that the selected chart and exact symbol match the intended contract. Order actions require the appropriate permissions. A displayed calculation does not place an order.</li>
     </ol>
   </div>
 
   <h3>MetaTrader 4</h3>
   <div class="card highlight">
     <ol>
-      <li>Copy <strong>G-Labs Trade Manager v4.2.mq4</strong> into your <code>MQL4/Experts/</code> folder inside the MetaTrader 4 data directory. If you build from source, also copy the <code>Insights/</code> subfolder (it contains the Edge-tab include files) into <code>MQL4/Experts/Insights/</code>.</li>
-      <li>Restart MetaTrader 4 or press <kbd>Ctrl</kbd>+<kbd>N</kbd> to refresh the Navigator.</li>
-      <li>Drag the Expert Advisor onto any chart.</li>
-      <li>In the Inputs tab, configure your preferred settings (Magic Number, risk %, hotkeys, etc.).</li>
-      <li>Click <strong>OK</strong>. The panel will appear in the top-left corner of your chart.</li>
-      <li>Make sure <strong>AutoTrading</strong> is enabled (green play button on the toolbar).</li>
+      <li>In MetaTrader 4, sign in to the MQL5.community account used for the MT4 licence. Find Trade Manager in your Market purchases and use Install or Update. The Market supplies the compiled EA.</li>
+      <li>Open Navigator, expand Expert Advisors and find the Market installation. Drag it onto a separate demo chart with no open positions.</li>
+      <li>Review Inputs, especially the risk mode, scope, magic number and hotkeys. Keep trading permissions disabled while inspecting the panel. Press OK.</li>
+      <li>Check that the selected chart and exact symbol match the intended contract. Order actions require the appropriate permissions. A displayed calculation does not place an order.</li>
     </ol>
   </div>
   <div class="tip">See <a href="#mt4-vs-mt5">Section 24: MT4 vs MT5 Differences</a> for a full comparison between the two versions.</div>
@@ -1250,15 +1254,7 @@
     <tr><td><strong>News-based trade block</strong></td><td>Blocks trading before/after high-impact events</td><td>Not active (no calendar data source)</td></tr>
   </table>
 
-  <h3>Installation Paths</h3>
-  <table>
-    <tr><th>Version</th><th>File</th><th>Install Location</th></tr>
-    <tr><td><strong>MT5</strong></td><td><code>G-Labs Trade Manager v4.2.mq5</code></td><td><code>MQL5/Experts/</code></td></tr>
-    <tr><td><strong>MT4</strong></td><td><code>G-Labs Trade Manager v4.2.mq4</code></td><td><code>MQL4/Experts/</code></td></tr>
-  </table>
-
-  <div class="tip">Apart from the News Calendar, the MT4 and MT5 versions are functionally identical. All trading features, risk management, visual tools, currency strength, and panel controls work the same way on both platforms.</div>
-</section>
+  <h3>Check the installation</h3><p>Use the MT4 product in MetaTrader 4 and the MT5 product in MetaTrader 5. Both are Expert Advisors. Market manages the executable files. Customers do not need source files, include folders or MetaEditor.</p><p>MT5 has a calendar tab. The MT4 history model also handles partial closes differently. Compare the rows above before transferring a workflow.</p></section>
 
 <div class="back-top"><a href="#top">&uarr; Back to top</a></div>
 

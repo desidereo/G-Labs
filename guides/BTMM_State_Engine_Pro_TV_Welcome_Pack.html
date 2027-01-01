@@ -647,13 +647,31 @@
 #tv27 nav{display:flex;flex-wrap:wrap;gap:12px 20px;position:static;margin-top:24px}
 body{margin:0;background:#081827}#archive{max-width:1180px;margin:auto;background:white;color:#12263a}#archive>summary{padding:22px;cursor:pointer;font:600 17px/1.5 'Segoe UI',sans-serif}
 @media print{#tv27{print-color-adjust:exact}#tv27 figure,#tv27 aside{break-inside:avoid}#archive{display:none}}
+</style><style>
+.glx{--ink:#102841;--sea:#00675f;--line:#d3dfe7;--soft:#ebf4f7;color:var(--ink);text-align:left;font:400 clamp(16px,1.25vw,18px)/1.65 system-ui,sans-serif;max-width:1140px;padding:0;margin:38px auto;overflow-wrap:anywhere}
+.glx *{box-sizing:border-box}.glx p{margin:.5em 0 1em;color:inherit;max-width:78ch}.glx a{color:var(--sea);font-weight:680;text-decoration:underline;text-underline-offset:3px}.glx h1,.glx h2,.glx h3{font-family:inherit;text-align:left;color:inherit;line-height:1.13;letter-spacing:-.035em;margin:0 0 .38em;font-weight:750}.glx h1{font-size:clamp(2rem,5vw,4rem)}.glx h2{font-size:clamp(1.55rem,3vw,2.45rem)}.glx h3{font-size:1.26em;letter-spacing:-.02em}
+.glx .ey{font:700 13px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--sea);display:block;margin:0 0 12px}.glx .lead{background:#0b223a;color:#eef8ff;border-radius:18px;padding:clamp(20px,4vw,48px);border-left:6px solid #32cfbb}.glx .lead a,.glx .lead .ey{color:#8af0db}
+.glx .glinks{display:flex;flex-wrap:wrap;gap:7px 18px;margin:14px 0 30px}.glx .glinks a{display:block;font-size:15px}
+.glx .rowg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}.glx .feat{padding:26px 0 38px;border-top:1px solid var(--line);scroll-margin-top:95px}
+.glx .lineg{display:flex;gap:.5em 1em;flex-wrap:wrap;justify-content:space-between;align-items:center}.glx .lineg a{white-space:nowrap}
+.glx .viewers{display:flex;gap:6px;flex-wrap:wrap;margin:.7em 0}.glx .viewers a{cursor:pointer;display:block;text-decoration:none;background:#e2ebf1;color:#122f47;padding:8px 14px;border-radius:8px;font-size:14px;line-height:1.4}.glx .viewers [aria-current=true]{background:#0b3446;color:#fff;box-shadow:inset 0 -3px 0 #31beac}.glx figure{margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.glx figure img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}.glx figcaption{color:#203c53;padding:16px;font:500 16px/1.55 system-ui,sans-serif}.glx .note{background:var(--soft);color:var(--ink);border-left:4px solid #1a927f;border-radius:8px;padding:18px;margin:22px 0}.glx .note p:last-child{margin-bottom:0}.glx .step{padding:24px 0;border-top:1px solid var(--line)}.glx ol,.glx ul{padding-left:1.35em;margin:10px 0 18px;list-style-position:outside}.glx li{margin-bottom:9px}
+.glx dl{margin:0}.glx dt{font-weight:750;color:var(--sea)}.glx dd{margin:0 0 16px}.glx .footg{border-top:1px solid var(--line);padding:18px 0;font-size:15px}
+.glx:focus-within a:focus-visible{outline:3px solid #d78809;outline-offset:3px}@media(max-width:650px){.glx .viewers a{font-size:13px;padding:8px 10px}.glx figcaption{font-size:15px;padding:12px}.glx .glinks{gap:6px 13px}.glx .feat{padding:19px 0 26px}}@media print{.glx .viewers,.glx .glinks{display:none}.glx figure,.glx .note,.glx h2{break-inside:avoid}}
+</style><style>
+#tv27 #walk .glx .viewers a{background:#e3eff6;color:#0b283f}
+#tv27 #walk .glx .viewers a[aria-current=true]{color:#fff;background:#15505c}
+#tv27 #walk .glx figure,#tv27 #walk .glx .note{background:#102942;color:#e3f0fc;border-color:#476b84}
+#tv27 #walk .glx figcaption,#tv27 #walk .glx .note li{color:#e3f0fc;font:16px/1.55 system-ui,sans-serif;margin:0 0 8px}
+#tv27 #walk .glx .note li{margin:0 0 14px}
+#tv27 #walk .glx a{color:#92f8d9}
 </style></head><body>
 <main id="tv27">
 <a href="../tradingview.html">G-Labs / TradingView</a>
 <h1>BTMM State Engine Pro</h1>
-<p>TradingView chart and multi-pair scanner &nbsp; · &nbsp; January 2027 release preview</p>
-<aside><strong>Check your edition first.</strong> These instructions describe the new TradingView studies in testing. Your current invite may still show the earlier controls. The older manual is preserved below. For a MetaTrader licence, use the <a href="BTMM_State_Engine_Welcome_Pack.html">MT4 and MT5 manual</a>.</aside>
-<nav><a href="#start">Setup</a><a href="#count">H1 cycle</a><a href="#choose">Scanner</a><a href="#triggers">M15 signals</a><a href="#check">Replay</a><a href="#notifications">Alerts</a><a href="#settings">Settings</a></nav>
+<p>TradingView chart and multi-pair scanner &nbsp; · &nbsp; January 2027 edition</p>
+<aside><strong>Check your edition first.</strong> These instructions cover BTMM State Engine Pro [G-Labs] and BTMM Multi-Pair Scanner Pro [G-Labs]. A public invite-only listing still requires access. Your current invite may still show the earlier controls. The older manual is preserved below. For a MetaTrader licence, use the <a href="BTMM_State_Engine_Welcome_Pack.html">MT4 and MT5 manual</a>.</aside>
+<nav><a href="#walk">Chart examples</a> <a href="#start">Setup</a><a href="#count">H1 cycle</a><a href="#choose">Scanner</a><a href="#triggers">M15 signals</a><a href="#check">Replay</a><a href="#notifications">Alerts</a><a href="#settings">Settings</a></nav>
+<section id="walk"><h2>Compare the actual chart and scanner</h2><p>Historical examples from TradingView, captured on 1 January 2027. Switch views below, then select the chart to open the original at full size. On a phone, turn sideways and zoom in.</p><div class="glx"><div data-compare><div class="viewers" role="group" aria-label="BTMM State Engine Pro views"><a href="suite/state-pair.png" data-view="BTMM State Engine Pro on OANDA GBP/JPY, Chart + scanner" data-note="The GBP/JPY row and the chart both show Level 2 down from a peak formation high. The last close is outside the session. The dashed levels belong to an earlier M15 setup." aria-current="true">Chart + scanner</a><a href="suite/state.png" data-view="BTMM State Engine Pro on OANDA GBP/JPY, M15 chart" data-note="The 30 December 14:30 reference is 206.455. Read the stop at 206.712, TP1 at 205.500 and TP2 at 204.545. The picture establishes no execution." aria-current="false">M15 chart</a><a href="suite/hourly.png" data-view="BTMM State Engine Pro on OANDA GBP/JPY, H1 cycle" data-note="Hourly view. Follow the M sweep at the top through the change to Level 1 and then Level 2." aria-current="false">H1 cycle</a></div><figure><a href="suite/state-pair.png" target="_blank" rel="noopener" title="Open the full chart in another tab"><img loading="lazy" width="1825" height="952" src="suite/state-pair.png" alt="BTMM State Engine Pro on OANDA GBP/JPY, Chart + scanner"></a><figcaption aria-live="polite">The GBP/JPY row and the chart both show Level 2 down from a peak formation high. The last close is outside the session. The dashed levels belong to an earlier M15 setup.</figcaption></figure></div><div class="note"><strong>Try this on GBP/JPY</strong><ol><li>Set Pair 1 to OANDA:GBPJPY in the first bank. Select the same instrument on a regular candlestick chart. In the H1 view, find the M sweep, then follow the shift down to Level 2.</li><li>Switch to M15. The first row shows L2 down and PFH. Compare the last close on the chart with the time on the older entry label. Outside means the session window is shut. A blank signal cell gives you no current entry.</li><li>Find the sell reference at 206.455. The later candles shown stay above 205.500 before rising through 206.712. Neither target is demonstrated. This is a reading of displayed prices. It cannot establish intrabar order execution, spread or a broker fill.</li><li>If the scanner overlaps TP2, move the price history left to create space on the right. Make sure the entire price scale from SL to TP2 remains visible.</li></ol></div><h3>More TradingView guides</h3><div class="glinks"><a href="BTMM_State_Engine_Pro_TV_Welcome_Pack.html">BTMM State Engine Pro</a><a href="Magic_Lines_TradingView.html">Magic Lines</a><a href="Market_Maker_TradingView.html">Market Maker</a><a href="Connix_TradingView.html">Connix Smart Trading</a></div></div></section>
 <section id="start"><h2>01 &nbsp; Set up a matching pair of studies</h2>
 <ol><li>Sign in to the TradingView account that has access. In Indicators, open Invite-only and add the State Engine chart study and the multi-pair scanner. Use ordinary time candles. A missing script can mean the update has not reached your account yet.</li>
 <li>Pick a symbol and a provider. EURUSD from one provider can have different highs from another. Match the exact feed in the scanner’s symbol picker. Start with one bank of eight and the Compact view.</li>
@@ -1875,4 +1893,13 @@ body{margin:0;background:#081827}#archive{max-width:1180px;margin:auto;backgroun
 </div>
 </div>
 
-</details></body></html>
+</details><script>
+document.querySelectorAll('.glx [data-compare]').forEach(function(g){
+ const v=g.querySelectorAll('[data-view]'),a=g.querySelector('figure a'),p=g.querySelector('figure img'),c=g.querySelector('figcaption');
+ v.forEach(function(el){el.addEventListener('click',function(ev){
+ if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+ ev.preventDefault();v.forEach(function(o){o.setAttribute('aria-current',o===el?'true':'false')});
+ a.href=el.href;p.src=el.href;p.alt=el.dataset.view;c.textContent=el.dataset.note;
+ })});
+});
+</script></body></html>

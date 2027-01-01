@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced Market Maker MT5 &mdash; User Guide</title>
+<title>Advanced Market Maker Dashboard · MT4 &amp; MT5 &mdash; User Guide</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -259,12 +259,17 @@
     .hero h1 { font-size: 1.7rem; }
   }
 </style>
-</head>
+<link rel="canonical" href="https://www.g-labs.software/guides/Advanced_Market_Maker_MT5_UserGuide.html"><style>
+.newread{border:1px solid #47627a;background:#0b2036;border-radius:16px;color:#dbeaf9;padding:clamp(15px,3vw,30px);margin:0 0 32px;text-align:left;line-height:1.62;overflow-wrap:anywhere}
+.newread h2,.newread h3,.newread p,.newread li,.newread b,.newread strong{color:inherit}.newread h2{margin:0 0 .5em;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;padding:0;border:0}.newread h3{font-size:1.14rem;margin:16px 0 5px}.newread p{margin:8px 0}.newread a{color:#7ce6d8;text-decoration:underline;text-underline-offset:3px}.newread .kicker{font:700 13px/1.5 monospace;letter-spacing:.08em;color:#85f2d6;margin-bottom:8px}.newread .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px;margin:17px 0}.newread .steps span{background:#123753;padding:14px;border-radius:9px;font-size:.92rem}.newread .steps b{color:#8df0df;display:block;font-size:1.02rem;margin:0 0 5px}.newread .safe{border-left:3px solid #e9b968;padding-left:14px;margin-top:14px}.newread a:hover{color:white}
+.content,.wrapper,.container{min-width:0} .content table,.container table{max-width:100%}
+@media(max-width:820px){.content,.container{width:100%;padding:18px 15px;overflow-wrap:anywhere}.content table,.container table{display:block;overflow-x:auto;width:100%}.content pre,.container pre{max-width:100%;overflow-x:auto}.wrapper{max-width:100%}.content code,.container code{white-space:normal;overflow-wrap:anywhere}}
+</style></head>
 <body>
 
 <!-- ==================== HERO ==================== -->
 <div class="hero">
-  <h1>Advanced Market Maker MT5</h1>
+  <h1>Advanced Market Maker Dashboard · MT4 &amp; MT5</h1>
   <div class="subtitle">G-Labs &mdash; Multi-Symbol ADR Dashboard &amp; Trading Toolkit</div>
   <div class="subtitle" style="font-size:0.85rem;">
     <a href="https://www.g-labs.software" target="_blank">www.g-labs.software</a>
@@ -337,12 +342,15 @@
 </nav>
 
 <!-- ==================== MAIN CONTENT ==================== -->
-<main class="content">
+<main class="content"><section class="newread" id="edition"><div class="kicker">MT4 &amp; MT5 &nbsp; / &nbsp; MARKET v1.3</div><h2>Read one dashboard row from left to right</h2><p>Check your edition on MQL5 before following a screenshot or loading a saved profile. <a href="https://www.mql5.com/en/market/product/171037">MT4 listing</a> · <a href="https://www.mql5.com/en/market/product/160951">MT5 listing</a></p><div class="steps"><span><b>01 &nbsp; Symbol</b>Check the exact feed in Market Watch. Allow history to load on each selected interval.</span><span><b>02 &nbsp; H1 context</b>Read the trend and formation together. Check how far price has moved in relation to ADR.</span><span><b>03 &nbsp; M15 detail</b>Open the same symbol on M15. Compare the relevant breaker rectangle with the candles around its boundary.</span><span><b>04 &nbsp; Cross-check</b>Compare H4 structure, divergence and TDI. Record which facts agree and which are still developing.</span></div><h3>MAX and RT answer different questions</h3><p>MAX records the furthest displacement in the cycle. RT measures the current displacement. When both use the same ADR baseline and direction, a smaller RT means some of the move has retraced. For example, 1.40 and 1.05 differ by 0.35 ADR. Those are illustrative readings, not trade results.</p>
+<h3>Broker suffixes and missing rows</h3><p>On the listed edition, use the exact names in <code>SymbolStr1</code> and <code>SymbolStr2</code>. If Market Watch shows EURUSD.a and GBPUSD.a, try <code>EURUSD.a,GBPUSD.a</code> in a small test list. Check both instruments before adding the others. A blank or skipped row is insufficient evidence of a market closure.</p>
+<h3>What to check when the dashboard looks too wide</h3><p>Maximise the chart and reduce the cell width in small steps if that setting is available. Give the symbol column enough room for suffixes. Check the final row and both breaker columns. Use a smaller watchlist if the panel still covers the price action.</p>
+<p class="safe"><b>Check the product name.</b> This is the MetaTrader Advanced Market Maker Dashboard. The <a href="Market_Maker_TradingView.html">TradingView Market Maker</a> uses a different panel and calculation timing. A highlighted cell is a prompt to inspect price. It cannot guarantee a result.</p><p><a href="#installation">Install</a> · <a href="#first-run">First run</a> · <a href="#panel">Panel key</a> · <a href="../mql5.html">Product catalogue</a></p></section>
 
 <!-- ========== OVERVIEW ========== -->
 <h2 id="overview">Overview</h2>
 <p>
-  <strong>Advanced Market Maker MT5</strong> is a comprehensive multi-symbol chart indicator for MetaTrader 5.
+  <strong>Advanced Market Maker Dashboard · MT4 &amp; MT5</strong> is a comprehensive multi-symbol chart indicator for MetaTrader 4 and 5.
   It monitors up to 28+ forex pairs simultaneously from a single chart, presenting a real-time dashboard with
   ADR analysis, trend detection, order-block breaker identification, TDI SharkFin signals, RSI divergence, stop-hunt
   detection, and more. The panel footer includes a <strong>Currency Strength</strong> strip that ranks the eight major currencies
@@ -367,10 +375,10 @@
 <!-- ========== INSTALLATION ========== -->
 <h2 id="installation">Installation</h2>
 <ol>
-  <li>Copy <code>Advanced_Market_Maker_MT5.mq5</code> into your <code>MQL5\Indicators\</code> folder.</li>
-  <li>The indicator ships with a compiled TDI resource (<code>Traders_Dynamic_Index.ex5</code>). This file is embedded &mdash; no separate install is needed.</li>
-  <li>Open MetaTrader 5, press <strong>Ctrl+N</strong> to open the Navigator, expand <em>Indicators</em>, and drag <strong>Advanced Market Maker MT5</strong> onto any chart.</li>
-  <li>In the properties dialog, check <em>"Allow DLL imports"</em> is off (not needed) and click <strong>OK</strong>.</li>
+  <li>Use the matching MT4 or MT5 terminal. Sign in to the MQL5.community account that owns the licence and locate the product in Market purchases.</li>
+  <li>Choose Install or Update. Market supplies the compiled indicator. No editable source file is needed.</li>
+  <li>Open Navigator with Ctrl+N. Under Indicators, locate the Market copy and attach it to a standard demo chart. Start with one or two symbols.</li>
+  <li>Check the selected timeframes, exact broker names and alert preferences. The dashboard is an indicator. It does not require automated trading for chart analysis.</li>
 </ol>
 
 <!-- ========== FIRST RUN ========== -->
@@ -378,7 +386,7 @@
 <p>
   On the first attach the indicator will build the dashboard panel and calculate data for every symbol listed in the
   <code>SymbolStr1</code> / <code>SymbolStr2</code> inputs. This may take a few seconds while it downloads
-  history for each pair and timeframe. The panel refreshes every 500 ms via an internal timer.
+  history for each pair and timeframe. The detailed examples below follow the MT5 layout. MT4 lists settings differently. Use the labels in your installed edition.
 </p>
 <div class="box box-warn">
   <strong>Symbol Names</strong>
@@ -775,7 +783,7 @@
 <p>
   The <strong>Traders Dynamic Index</strong> is a composite indicator built on top of RSI. Rather than
   using the raw TDI indicator, this Market Maker builds TDI internally from first principles using
-  MT5 native handles. It produces five derived lines from the base RSI:
+  its own calculations (MT5 uses native handles). It produces five derived lines from the base RSI:
 </p>
 
 <table>
@@ -1150,12 +1158,12 @@
 
 <h4>Push notifications not arriving</h4>
 <p>
-  Ensure push notifications are configured in MetaTrader 5 under <em>Tools &rarr; Options &rarr; Notifications</em>
+  Ensure push notifications are configured in your terminal under <em>Tools &rarr; Options &rarr; Notifications</em>
   with your MetaQuotes ID. The indicator uses <code>SendNotification()</code> which requires this setup.
 </p>
 
 <div style="margin-top:60px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:0.82rem; text-align:center;">
-  Advanced Market Maker MT5 v1.3 &mdash; Copyright &copy; 2026 G-Labs &mdash;
+  Advanced Market Maker Dashboard · MT4 &amp; MT5 v1.3 &mdash; Copyright &copy; 2026 G-Labs &mdash;
   <a href="https://www.g-labs.software" target="_blank">www.g-labs.software</a>
 </div>
 
