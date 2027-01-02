@@ -160,6 +160,13 @@
             h1 { font-size: 2.2rem; }
         }
     </style>
+<style>
+        .tour-copy{max-width:790px;margin:4px auto 20px;padding:0 18px;line-height:1.65;color:#394d61;text-align:left}
+        .tour-copy summary{cursor:pointer;text-align:center;color:#1e4bd1;font-weight:600}
+        .tour-copy p{margin:14px 0}
+        .tour-copy summary:focus-visible{outline:2px solid #2962ff;outline-offset:4px}
+        video::cue{background-color:rgba(7,19,36,.95);color:white}
+    </style>
 </head>
 <body>
     <header>
@@ -190,14 +197,19 @@
     </section>
 
     <section style="text-align: center; margin-bottom: 80px;">
-        <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 15px;">Professional Coding Services</h2>
-        <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">See examples of our custom development work in MQL4, MQL5, and Pine Script.</p>
+        <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 15px;">Tell Me How Your Strategy Works</h2>
+        <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">Garry explains what to include in your quote request and shows how a small change to a price alert affects the way we code it.</p>
         
         <div style="max-width: 1000px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
             <div style="position: relative; padding-bottom: 56.25%; height: 0;">
-                <video controls playsinline preload="none" poster="assets/videos/garry-custom.jpg" aria-label="Garry Goodchild presents G-Labs Software" style="position:absolute;inset:0;width:100%;height:100%;background:#081622"><source src="assets/videos/garry-custom.mp4" type="video/mp4"><track default kind="captions" srclang="en" label="English" src="assets/videos/garry-custom.vtt"><a href="assets/videos/garry-custom.mp4">Open video</a></video>
+                <video controls playsinline preload="none" poster="assets/videos/welcome-custom-2027.jpg" aria-label="How to request a custom build with Garry Goodchild" style="position:absolute;inset:0;width:100%;height:100%;background:#081622"><source src="assets/videos/welcome-custom-2027.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/videos/welcome-custom-2027.vtt"><a href="assets/videos/welcome-custom-2027.mp4">Open video</a></video>
             </div>
-        </div><p style="color:#536577;font-size:.91rem;padding:12px 0">Presented by Garry Goodchild’s AI avatar. Analysis tools only. Trading involves risk.</p>
+        </div><p style="color:#536577;font-size:.91rem;padding:12px 0">Presented by Garry Goodchild’s AI avatar. Trading involves risk.</p>
+            <details class="tour-copy"><summary>Read the video transcript</summary>
+                <p>Have you got a trading idea you’d like us to build? I’m Garry, and this is our custom development service. We write indicators and automated trading systems for MetaTrader 4 and MetaTrader 5, and custom scripts for TradingView. When you request a quote, start with your platform.</p>
+                <p>Then tell me exactly what should happen. For example, do you want an alert as soon as price touches a line, or only when a candle closes beyond it? That one detail changes how we write and test your code. Include an example of when the rule should stay quiet, too.</p>
+                <p>Fill in the project description and select Get My Quote. We’ll review your rules and agree the scope and price with you before we start.</p>
+            </details>
     </section>
 
     <div class="container">

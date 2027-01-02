@@ -66,10 +66,10 @@
       "@type": "VideoObject",
       "name": "Meet the Developer Behind G-Labs Software",
       "description": "Garry Goodchild introduces G-Labs trading tools for market structure, multi-pair scanning, risk management and custom strategies on TradingView, MT4 and MT5.",
-      "thumbnailUrl": ["https://www.g-labs.software/assets/videos/garry-home.jpg"],
-      "uploadDate": "2027-01-01",
-      "duration": "PT27S",
-      "contentUrl": "https://www.g-labs.software/assets/videos/garry-home.mp4",
+      "thumbnailUrl": ["https://www.g-labs.software/assets/videos/welcome-home-2027.jpg"],
+      "uploadDate": "2027-01-02T00:00:00+00:00",
+      "duration": "PT40.68S",
+      "contentUrl": "https://www.g-labs.software/assets/videos/welcome-home-2027.mp4",
       "inLanguage": "en-GB",
       "isFamilyFriendly": true,
       "publisher": {
@@ -231,6 +231,12 @@
         }
         .intro-play:hover .intro-play-icon,
         .intro-play:focus-visible .intro-play-icon { transform: scale(1.06); background: #1e4bd1; }
+        @media (max-width:740px) {
+            .intro-play-icon{scale:.72}
+        }
+        @media (max-width:460px) {
+            .intro-play-icon{scale:.56}
+        }
         .intro-player picture { display: block; }
         .intro-player.is-playing picture,
         .intro-player.is-playing .intro-poster,
@@ -451,6 +457,13 @@
             .proof-actions .btn { display: block; width: 100%; text-align: center; box-sizing: border-box; }
         }
     </style>
+<style>
+        .tour-copy{max-width:790px;margin:4px auto 20px;padding:0 18px;line-height:1.65;color:#394d61;text-align:left}
+        .tour-copy summary{cursor:pointer;text-align:center;color:#1e4bd1;font-weight:600}
+        .tour-copy p{margin:14px 0}
+        .tour-copy summary:focus-visible{outline:2px solid #2962ff;outline-offset:4px}
+        video::cue{background-color:rgba(7,19,36,.95);color:white}
+    </style>
 </head>
 <body>
     <header>
@@ -492,7 +505,7 @@
                     <img src="assets/images/tradingview.svg" alt="TradingView Logo" style="width: 64px; height: 64px; display: block; margin: 0 auto;">
                 </div>
                 <h2>TradingView</h2>
-                <p>Web-based indicators for crypto & forex. Works on any browser.</p>
+                <p>Explore the charts, scanners and guides in our upcoming TradingView suite.</p>
                 <a href="tradingview.html" class="btn">View Products</a>
             </div>
             <div class="card" onclick="window.location.href='mql5.html'">
@@ -500,7 +513,7 @@
                     <img src="assets/images/mql5.svg" alt="MetaTrader 4/5 Logo" style="width: 160px; height: 64px; display: block; margin: 0 auto;">
                 </div>
                 <h2>MetaTrader 4/5</h2>
-                <p>Desktop algorithms for Prop Firm traders. Low latency, high precision.</p>
+                <p>Compare indicators, scanners and Trade Manager for MT4 and MT5.</p>
                 <a href="mql5.html" class="btn outline">View Products</a>
             </div>
             <div class="card" onclick="window.location.href='custom_development.html'">
@@ -508,7 +521,7 @@
                     <img src="assets/images/code.svg" alt="Custom Development" style="width: 64px; height: 64px; display: block; margin: 0 auto;">
                 </div>
                 <h2>Custom Dev</h2>
-                <p>We code MQL4, MQL5, and Pine Script for MetaTrader 4/5 and TradingView. Turn your strategy into a Robot (EA) or Indicator.</p>
+                <p>Ask us to build an indicator, alert or automated strategy around your trading rules.</p>
                 <a href="custom_development.html" class="btn outline">Get a Quote</a>
             </div>
             <div class="card" onclick="window.open('https://crypto-dashboard-9kt5.onrender.com/', '_blank')">
@@ -524,29 +537,34 @@
 
     <section class="intro-film" id="intro" aria-labelledby="intro-heading">
         <div class="container">
-            <div class="intro-kicker">27-second introduction</div>
+            <div class="intro-kicker">Website tour &middot; 41 seconds</div>
             <h2 id="intro-heading">Meet the Developer Behind G-Labs Software</h2>
-            <p class="intro-lead">Which chart would you open first? Watch Garry compare two currency pairs and explain where position sizing and custom development fit in.</p>
+            <p class="intro-lead">I’m Garry Goodchild. Let me show you where to find the tools for your platform, read the guides and ask us to code your own trading idea.</p>
             <div class="intro-player" id="intro-player">
                 <picture>
 
-                    <img class="intro-poster" src="assets/videos/garry-home.jpg" alt="Garry’s G-Labs introduction and chart example" width="1920" height="1080" loading="lazy" decoding="async">
+                    <img class="intro-poster" src="assets/videos/welcome-home-2027.jpg" alt="Garry introduces the trading tools and custom software services at G-Labs" width="1920" height="1080" loading="lazy" decoding="async">
                 </picture>
                 <button class="intro-play" id="intro-play" type="button" aria-label="Play the G-Labs introduction video">
                     <span class="intro-play-icon" aria-hidden="true"></span>
                 </button>
-                <video id="intro-video" controls playsinline preload="none" aria-label="Garry introduces G-Labs Software. English captions are included in the picture.">
-                    <track label="English" srclang="en" kind="captions" default src="assets/videos/garry-home.vtt">
+                <video id="intro-video" controls playsinline preload="none" aria-label="Garry introduces G-Labs Software. English captions available.">
+                    <track label="English" srclang="en" kind="captions" src="assets/videos/welcome-home-2027.vtt">
                 </video>
                 <noscript>
-                    <video controls playsinline preload="metadata" poster="assets/videos/garry-home.jpg">
-                        <source src="assets/videos/garry-home.mp4" type="video/mp4">
+                    <style>#intro-player .intro-play,#intro-player picture{display:none}#intro-player noscript video{display:block}</style>
+                    <video controls playsinline preload="metadata" poster="assets/videos/welcome-home-2027.jpg">
+                        <source src="assets/videos/welcome-home-2027.mp4" type="video/mp4">
+                        <track label="English" srclang="en" kind="captions" src="assets/videos/welcome-home-2027.vtt">
                     </video>
                 </noscript>
             </div>
             <p class="intro-meta">Presented by Garry’s AI avatar. Analysis tools only. No promise of trading results.</p>
-            <details class="intro-transcript">
-                <summary>Read the video transcript</summary><p>Which chart would you open first? Here, the pound was only six pips from the level we were watching. Our scanner puts the pairs in one place. I&#x27;m Garry from G-Labs. We build the tools you&#x27;re looking at here. Let me show you one way to get started. For market structure, mark the swing and see where price sits inside it. Trade Manager helps you check position size against your stop. We also build custom indicators and MetaTrader robots. Read the buyer reviews, then choose TradingView or Meta Trader. Trading involves risk.</p></details>
+            <details class="intro-transcript"><summary>Read the video transcript</summary>
+                <p>Hello, I’m Garry. Welcome to G-Labs. We build trading software, and we also code your own ideas. If you’re new here, let me show you around.</p>
+                <p>Choose TradingView to explore our charts and scanners. If you use MetaTrader, you’ll find our indicators and Trade Manager under the version you trade on. We build tools for the Beat the Market Maker Method and Smart Money Concepts. Our scanners help you compare several pairs before you open a chart.</p>
+                <p>In Trader Hub, you’ll find market news, the economic calendar and a position size calculator. Downloads is where we keep the illustrated guides. And if you’ve got your own strategy, choose Custom Development and tell me how it works. Have a read through our customer reviews below, then pick the platform you use.</p>
+            </details>
         </div>
     </section>
 
@@ -638,13 +656,18 @@
 
     <div class="container">
         <section style="text-align: center; margin-bottom: 80px;">
-            <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 15px;">Turn Your Strategy into an Automated System</h2>
-            <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">Stop staring at charts all day. Hire our professional team to code your manual trading strategy in MQL4, MQL5, or Pine Script for MetaTrader 4, MetaTrader 5, and TradingView.</p>
+            <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 15px;">Have a Strategy You Want Us to Build?</h2>
+            <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px; line-height: 1.6;">Show us how you trade. We can build a MetaTrader indicator or Expert Advisor, or code a TradingView script in Pine Script.</p>
             <div style="max-width: 1000px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
                 <div style="position: relative; padding-bottom: 56.25%; height: 0;">
-                    <video controls playsinline preload="none" poster="assets/videos/garry-custom.jpg" aria-label="Garry Goodchild presents G-Labs Software" style="position:absolute;inset:0;width:100%;height:100%;background:#081622"><source src="assets/videos/garry-custom.mp4" type="video/mp4"><track default kind="captions" srclang="en" label="English" src="assets/videos/garry-custom.vtt"><a href="assets/videos/garry-custom.mp4">Open video</a></video>
+                    <video controls playsinline preload="none" poster="assets/videos/welcome-custom-2027.jpg" aria-label="How to request a custom build with Garry Goodchild" style="position:absolute;inset:0;width:100%;height:100%;background:#081622"><source src="assets/videos/welcome-custom-2027.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/videos/welcome-custom-2027.vtt"><a href="assets/videos/welcome-custom-2027.mp4">Open video</a></video>
                 </div>
-            </div><p style="color:#536577;font-size:.91rem;padding:12px 0">Presented by Garry Goodchild’s AI avatar. Analysis tools only. Trading involves risk.</p>
+            </div><p style="color:#536577;font-size:.91rem;padding:12px 0">Presented by Garry Goodchild’s AI avatar. Trading involves risk.</p>
+            <details class="tour-copy"><summary>Read the video transcript</summary>
+                <p>Have you got a trading idea you’d like us to build? I’m Garry, and this is our custom development service. We write indicators and automated trading systems for MetaTrader 4 and MetaTrader 5, and custom scripts for TradingView. When you request a quote, start with your platform.</p>
+                <p>Then tell me exactly what should happen. For example, do you want an alert as soon as price touches a line, or only when a candle closes beyond it? That one detail changes how we write and test your code. Include an example of when the rule should stay quiet, too.</p>
+                <p>Fill in the project description and select Get My Quote. We’ll review your rules and agree the scope and price with you before we start.</p>
+            </details>
         </section>
     </div>
 
@@ -839,14 +862,14 @@
     }
 
     function filmName() {
-        return "garry_home_27s";
+        return "garry_website_tour_2027";
     }
 
     function showFallback() {
         if (player.querySelector(".direct-film")) return;
         var direct = document.createElement("a");
         direct.className = "direct-film";
-        direct.href = "assets/videos/garry-home.mp4";
+        direct.href = "assets/videos/welcome-home-2027.mp4";
         direct.textContent = "Open the introduction video";
         direct.style.cssText = "position:absolute;inset:0;display:grid;place-items:center;background:#081622;color:white;z-index:5";
         player.appendChild(direct);
@@ -857,8 +880,8 @@
         if (started) return;
         started = true;
         applyLayout();
-        video.poster = isPortrait() ? "assets/videos/garry-home.jpg" : "assets/videos/garry-home.jpg";
-        video.src = isPortrait() ? "assets/videos/garry-home.mp4" : "assets/videos/garry-home.mp4";
+        video.poster = "assets/videos/welcome-home-2027.jpg";
+        video.src = "assets/videos/welcome-home-2027.mp4";
         video.preload = "metadata";
         player.classList.add("is-playing");
         track("intro_video_play", { video_variant: filmName() });
