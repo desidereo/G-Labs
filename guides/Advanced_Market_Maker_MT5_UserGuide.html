@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced Market Maker Dashboard · MT4 &amp; MT5 &mdash; User Guide</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Market Maker Dashboard · MT4 &amp; MT5 — User Guide</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -259,128 +260,170 @@
     .hero h1 { font-size: 1.7rem; }
   }
 </style>
-<link rel="canonical" href="https://www.g-labs.software/guides/Advanced_Market_Maker_MT5_UserGuide.html"><style>
+<link href="https://www.g-labs.software/guides/Advanced_Market_Maker_MT5_UserGuide.html" rel="canonical"/><style>
 .newread{border:1px solid #47627a;background:#0b2036;border-radius:16px;color:#dbeaf9;padding:clamp(15px,3vw,30px);margin:0 0 32px;text-align:left;line-height:1.62;overflow-wrap:anywhere}
 .newread h2,.newread h3,.newread p,.newread li,.newread b,.newread strong{color:inherit}.newread h2{margin:0 0 .5em;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;padding:0;border:0}.newread h3{font-size:1.14rem;margin:16px 0 5px}.newread p{margin:8px 0}.newread a{color:#7ce6d8;text-decoration:underline;text-underline-offset:3px}.newread .kicker{font:700 13px/1.5 monospace;letter-spacing:.08em;color:#85f2d6;margin-bottom:8px}.newread .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px;margin:17px 0}.newread .steps span{background:#123753;padding:14px;border-radius:9px;font-size:.92rem}.newread .steps b{color:#8df0df;display:block;font-size:1.02rem;margin:0 0 5px}.newread .safe{border-left:3px solid #e9b968;padding-left:14px;margin-top:14px}.newread a:hover{color:white}
 .content,.wrapper,.container{min-width:0} .content table,.container table{max-width:100%}
 @media(max-width:820px){.content,.container{width:100%;padding:18px 15px;overflow-wrap:anywhere}.content table,.container table{display:block;overflow-x:auto;width:100%}.content pre,.container pre{max-width:100%;overflow-x:auto}.wrapper{max-width:100%}.content code,.container code{white-space:normal;overflow-wrap:anywhere}}
-</style></head>
+</style><style>
+#fieldbook{--ink:#152c44;--line:#cbd9df;--mint:#00695e;--paper:#f4f8fa;--navy:#0a2239;font:normal 17px/1.63 'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-align:left;color:var(--ink);background:white;border:1px solid var(--line);border-radius:16px;max-width:1120px;min-width:0;overflow-wrap:anywhere;margin:26px auto 44px;padding:0;box-shadow:0 8px 26px #113e6010;isolation:isolate}
+#fieldbook *{box-sizing:border-box;scroll-margin-top:108px;min-width:0}
+#fieldbook :is(h2,h3,h4,p,ol,ul,li,table,details,summary,strong,b,span,small,tbody,tr,th,td,figure,div,form,label,output){background:none;box-shadow:none;position:static;margin:0;padding:0;border:0;line-height:inherit;color:inherit;font-family:inherit;text-transform:none;letter-spacing:normal;float:none;white-space:normal;width:auto;text-align:left}
+#fieldbook :is(h2,h3,h4,summary)::before,#fieldbook :is(h2,h3,h4,summary)::after{content:none}
+#fieldbook .af-head{background:var(--navy);color:white;border-radius:14px 14px 0 0;padding:clamp(19px,4.5vw,44px)}
+#fieldbook .af-tag{font-size:13px;color:#77e5cb;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#fieldbook h2{font-size:clamp(26px,3vw,40px);line-height:1.15;font-weight:730;margin:12px 0;color:white}
+#fieldbook .af-head p{color:#e0edf4;font-size:17px}
+#fieldbook .af-links{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+#fieldbook .af-links a{color:white;font-size:15px;border-radius:6px;border:1px solid #7396aa;display:block;padding:6px 11px;text-decoration:none;font-weight:550}
+#fieldbook .af-links a:hover,#fieldbook .af-links a:focus{color:#072737;background:#94f0d4}
+#fieldbook .af-part{padding:clamp(18px,4vw,38px);border-bottom:1px solid var(--line)}
+#fieldbook .af-part:last-child{border-bottom:0}
+#fieldbook .af-part .af-tag{color:var(--mint)}
+#fieldbook h3{font-size:clamp(23px,2.25vw,30px);font-weight:720;line-height:1.23;color:#0a2c43;margin:6px 0 18px}
+#fieldbook h4{font-size:19px;line-height:1.35;font-weight:700;margin:18px 0 6px;color:#00695e}
+#fieldbook p,#fieldbook li{font-size:17px;line-height:1.61;margin:8px 0 13px;padding:0;max-width:83ch}
+#fieldbook ol,#fieldbook ul{display:block;padding-left:22px;list-style-position:outside}
+#fieldbook ol{list-style-type:decimal}
+#fieldbook li{display:list-item;padding-left:6px}
+#fieldbook li::marker{font-weight:bold;color:var(--mint)}
+#fieldbook .af-part a{color:#00598f;text-decoration:underline;text-underline-offset:3px}
+#fieldbook .af-scroll{overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;width:100%;max-width:100%}
+#fieldbook table{display:table;table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px}
+#fieldbook tr{display:table-row}
+#fieldbook :is(th,td){display:table-cell;padding:11px 13px;vertical-align:top;border-bottom:1px solid #dce6eb;font-size:15px;line-height:1.45}
+#fieldbook tr:nth-child(even){background:#f4f8fa}
+#fieldbook tr[hidden]{display:none}
+#fieldbook th{color:white;background:#103650;font-weight:650}
+#fieldbook td:first-child,#fieldbook th:first-child{width:24%;font-weight:640}
+#fieldbook .af-index :is(td,th):first-child{width:46%}
+#fieldbook .af-index .af-scroll{max-height:575px}
+#fieldbook .af-index th{position:sticky;top:0}
+#fieldbook small{font-size:13px;color:#4d6074;display:block;font-family:Consolas,monospace}
+#fieldbook details{margin:15px 0 0;background:#f3f8f9;padding:16px;border-radius:10px;border-left:4px solid #078474}
+#fieldbook summary{font-size:17px;cursor:pointer;display:list-item;font-weight:650;color:#074c4b}
+#fieldbook td details{padding:2px;font-size:13px;margin:0}
+#fieldbook td summary{font-size:14px}
+#fieldbook input,#fieldbook select{appearance:auto;display:block;background:white;border-radius:7px;padding:10px;color:#122b45;font:inherit;border:1px solid #8cabbc;width:100%;max-width:100%;margin:5px 0 8px}
+#fieldbook .af-test{background:#eff6f7;padding:18px;margin:18px 0;border-radius:12px}
+#fieldbook .af-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:14px}
+#fieldbook label{font-size:14px;font-weight:650}
+#fieldbook output{display:block;color:#064e50;font-weight:650;padding:10px 0}
+#fieldbook .af-diagram{display:block;width:100%;height:auto;background:#0a2136;margin:24px 0 8px;border-radius:12px}
+#fieldbook .af-diagram text{font-family:'Segoe UI',Arial,sans-serif;font-weight:650}
+#fieldbook .af-example{font-size:14px;color:#456175;line-height:1.45}
+#fieldbook .af-top{display:block;margin-top:17px;font-size:14px}
+@media(max-width:600px){#fieldbook .af-part{padding:16px}#fieldbook :is(th,td){font-size:13px;padding:9px 6px}#fieldbook .af-index{padding:7px}#fieldbook .af-index :is(td,th):first-child{width:41%}#fieldbook .af-index small{font-size:11px}#fieldbook .af-index .af-scroll{max-height:415px}#fieldbook p,#fieldbook li{font-size:16px}}
+@media print{#fieldbook .af-scroll,#fieldbook .af-index .af-scroll{overflow:visible;max-height:none}#fieldbook .af-head,#fieldbook th{print-color-adjust:exact}#fieldbook .af-test,#fieldbook tr{break-inside:avoid}}
+</style><style>#fieldbook{display:block;grid-column:1/-1}#fieldbook .af-part{content-visibility:visible}#fieldbook .af-head a{color:white}#fieldbook [hidden]{display:none!important}#fieldbook svg{display:block;width:100%;height:auto}#fieldbook input{font-family:inherit}#af-continue{height:1px}#fieldbook .af-tag{line-height:1.45}#fieldbook .af-links a:hover{color:white;background:#00695e}.af-entry{box-sizing:border-box;margin:16px auto;padding:14px 20px;background:#e4f7f2;border-left:4px solid #087769;display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;border-radius:5px;font:600 16px/1.5 system-ui;color:#163750;grid-column:1/-1}.af-entry a,.af-entry a:visited,#se202 .af-entry a{color:#005a55;text-decoration:underline;text-underline-offset:3px}#fieldbook .af-top{color:#00695e}#fieldbook th,#fieldbook td{text-align:left}#fieldbook .af-index td small{display:block}</style></head>
 <body>
-
 <!-- ==================== HERO ==================== -->
 <div class="hero">
-  <h1>Advanced Market Maker Dashboard · MT4 &amp; MT5</h1>
-  <div class="subtitle">G-Labs &mdash; Multi-Symbol ADR Dashboard &amp; Trading Toolkit</div>
-  <div class="subtitle" style="font-size:0.85rem;">
-    <a href="https://www.g-labs.software" target="_blank">www.g-labs.software</a>
-  </div>
-  <span class="version">v 1.3</span>
+<h1>Advanced Market Maker Dashboard · MT4 &amp; MT5</h1>
+<div class="subtitle">G-Labs — Multi-Symbol ADR Dashboard &amp; Trading Toolkit</div>
+<div class="subtitle" style="font-size:0.85rem;">
+<a href="https://www.g-labs.software" target="_blank">www.g-labs.software</a>
 </div>
-
+<span class="version">v 1.3</span>
+</div>
 <div class="wrapper">
-
 <!-- ==================== SIDEBAR ==================== -->
 <nav class="sidebar">
-  <div class="nav-group">
-    <div class="nav-title">Getting Started</div>
-    <a href="#overview">Overview</a>
-    <a href="#installation">Installation</a>
-    <a href="#first-run">First Run</a>
-  </div>
-  <div class="nav-group">
-    <div class="nav-title">Dashboard Panel</div>
-    <a href="#panel">Panel Layout</a>
-    <a href="#col-symbol">SYMBOL</a>
-    <a href="#col-trend">TREND</a>
-    <a href="#col-pf">PF (Price Formation)</a>
-    <a href="#col-max">MAX</a>
-    <a href="#col-rt">RT (Real-Time)</a>
-    <a href="#col-idc">IDC &amp; IDC RT</a>
-    <a href="#col-50m15">50-M15</a>
-    <a href="#col-dc">DC (Daily Candle)</a>
-    <a href="#col-adr">ADR</a>
-    <a href="#col-sh">S-H (Stop Hunt)</a>
-    <a href="#col-dr">DR (Daily Range)</a>
-    <a href="#col-div">DIV (Divergence)</a>
-    <a href="#col-br">BR (Breakers)</a>
-    <a href="#col-yhl">YHL</a>
-    <a href="#col-tdi">TDI</a>
-    <a href="#col-cs">Currency Strength</a>
-  </div>
-  <div class="nav-group">
-    <div class="nav-title">Chart Overlays</div>
-    <a href="#atr-bands">ATR Bands</a>
-    <a href="#adr-lines">ADR Level Lines</a>
-    <a href="#adr-boxes">ADR Boxes (1 / 3)</a>
-    <a href="#breaker-chart">Breaker Blocks on Chart</a>
-    <a href="#divergence-chart">Divergence Lines</a>
-    <a href="#candle-timer">Candle Timer</a>
-  </div>
-  <div class="nav-group">
-    <div class="nav-title">Deep Dive</div>
-    <a href="#tdi-deep">TDI &mdash; How It Works</a>
-    <a href="#trend-filter">Trend Filter</a>
-  </div>
-  <div class="nav-group">
-    <div class="nav-title">Configuration</div>
-    <a href="#params-general">General Parameters</a>
-    <a href="#params-ma">Moving Average &amp; Timeframes</a>
-    <a href="#params-div">RSI Divergence</a>
-    <a href="#params-stophunt">Stop Hunt &amp; Daily Range</a>
-    <a href="#params-breaker">Breaker Blocks</a>
-    <a href="#params-alerts">Alerts &amp; Notifications</a>
-    <a href="#params-bands">ATR Bands</a>
-    <a href="#params-tdi">TDI Parameters</a>
-    <a href="#params-visual">Visual &amp; Panel</a>
-  </div>
-  <div class="nav-group">
-    <div class="nav-title">Reference</div>
-    <a href="#panel-buttons">Panel Buttons</a>
-    <a href="#color-key">Color Key</a>
-    <a href="#faq">FAQ &amp; Troubleshooting</a>
-  </div>
+<div class="nav-group">
+<div class="nav-title">Getting Started</div>
+<a href="#overview">Overview</a>
+<a href="#installation">Installation</a>
+<a href="#first-run">First Run</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Dashboard Panel</div>
+<a href="#panel">Panel Layout</a>
+<a href="#col-symbol">SYMBOL</a>
+<a href="#col-trend">TREND</a>
+<a href="#col-pf">PF (Price Formation)</a>
+<a href="#col-max">MAX</a>
+<a href="#col-rt">RT (Real-Time)</a>
+<a href="#col-idc">IDC &amp; IDC RT</a>
+<a href="#col-50m15">50-M15</a>
+<a href="#col-dc">DC (Daily Candle)</a>
+<a href="#col-adr">ADR</a>
+<a href="#col-sh">S-H (Stop Hunt)</a>
+<a href="#col-dr">DR (Daily Range)</a>
+<a href="#col-div">DIV (Divergence)</a>
+<a href="#col-br">BR (Breakers)</a>
+<a href="#col-yhl">YHL</a>
+<a href="#col-tdi">TDI</a>
+<a href="#col-cs">Currency Strength</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Chart Overlays</div>
+<a href="#atr-bands">ATR Bands</a>
+<a href="#adr-lines">ADR Level Lines</a>
+<a href="#adr-boxes">ADR Boxes (1 / 3)</a>
+<a href="#breaker-chart">Breaker Blocks on Chart</a>
+<a href="#divergence-chart">Divergence Lines</a>
+<a href="#candle-timer">Candle Timer</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Deep Dive</div>
+<a href="#tdi-deep">TDI — How It Works</a>
+<a href="#trend-filter">Trend Filter</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Configuration</div>
+<a href="#params-general">General Parameters</a>
+<a href="#params-ma">Moving Average &amp; Timeframes</a>
+<a href="#params-div">RSI Divergence</a>
+<a href="#params-stophunt">Stop Hunt &amp; Daily Range</a>
+<a href="#params-breaker">Breaker Blocks</a>
+<a href="#params-alerts">Alerts &amp; Notifications</a>
+<a href="#params-bands">ATR Bands</a>
+<a href="#params-tdi">TDI Parameters</a>
+<a href="#params-visual">Visual &amp; Panel</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Reference</div>
+<a href="#panel-buttons">Panel Buttons</a>
+<a href="#color-key">Color Key</a>
+<a href="#faq">FAQ &amp; Troubleshooting</a>
+</div>
 </nav>
-
 <!-- ==================== MAIN CONTENT ==================== -->
-<main class="content"><section class="newread" id="edition"><div class="kicker">MT4 &amp; MT5 &nbsp; / &nbsp; MARKET v1.3</div><h2>Read one dashboard row from left to right</h2><p>Check your edition on MQL5 before following a screenshot or loading a saved profile. <a href="https://www.mql5.com/en/market/product/171037">MT4 listing</a> · <a href="https://www.mql5.com/en/market/product/160951">MT5 listing</a></p><div class="steps"><span><b>01 &nbsp; Symbol</b>Check the exact feed in Market Watch. Allow history to load on each selected interval.</span><span><b>02 &nbsp; H1 context</b>Read the trend and formation together. Check how far price has moved in relation to ADR.</span><span><b>03 &nbsp; M15 detail</b>Open the same symbol on M15. Compare the relevant breaker rectangle with the candles around its boundary.</span><span><b>04 &nbsp; Cross-check</b>Compare H4 structure, divergence and TDI. Record which facts agree and which are still developing.</span></div><h3>MAX and RT answer different questions</h3><p>MAX records the furthest displacement in the cycle. RT measures the current displacement. When both use the same ADR baseline and direction, a smaller RT means some of the move has retraced. For example, 1.40 and 1.05 differ by 0.35 ADR. Those are illustrative readings, not trade results.</p>
+<main class="content"><div class="af-entry"><a href="#fieldbook">Resize the panel ↓</a><a href="#gl-2">Broker suffix</a><a href="#settings-lookup">Look up a setting</a><a href="#af-continue">Jump to the reference</a></div><section class="newread" id="edition"><div class="kicker">MT4 &amp; MT5   /   MARKET v1.3</div><h2>Read one dashboard row from left to right</h2><p>Check your edition on MQL5 before following a screenshot or loading a saved profile. <a href="https://www.mql5.com/en/market/product/171037">MT4 listing</a> · <a href="https://www.mql5.com/en/market/product/160951">MT5 listing</a></p><div class="steps"><span><b>01   Symbol</b>Check the exact feed in Market Watch. Allow history to load on each selected interval.</span><span><b>02   H1 context</b>Read the trend and formation together. Check how far price has moved in relation to ADR.</span><span><b>03   M15 detail</b>Open the same symbol on M15. Compare the relevant breaker rectangle with the candles around its boundary.</span><span><b>04   Cross-check</b>Compare H4 structure, divergence and TDI. Record which facts agree and which are still developing.</span></div><h3>MAX and RT answer different questions</h3><p>MAX records the furthest displacement in the cycle. RT measures the current displacement. When both use the same ADR baseline and direction, a smaller RT means some of the move has retraced. For example, 1.40 and 1.05 differ by 0.35 ADR. Those are illustrative readings, not trade results.</p>
 <h3>Broker suffixes and missing rows</h3><p>On the listed edition, use the exact names in <code>SymbolStr1</code> and <code>SymbolStr2</code>. If Market Watch shows EURUSD.a and GBPUSD.a, try <code>EURUSD.a,GBPUSD.a</code> in a small test list. Check both instruments before adding the others. A blank or skipped row is insufficient evidence of a market closure.</p>
 <h3>What to check when the dashboard looks too wide</h3><p>Maximise the chart and reduce the cell width in small steps if that setting is available. Give the symbol column enough room for suffixes. Check the final row and both breaker columns. Use a smaller watchlist if the panel still covers the price action.</p>
-<p class="safe"><b>Check the product name.</b> This is the MetaTrader Advanced Market Maker Dashboard. The <a href="Market_Maker_TradingView.html">TradingView Market Maker</a> uses a different panel and calculation timing. A highlighted cell is a prompt to inspect price. It cannot guarantee a result.</p><p><a href="#installation">Install</a> · <a href="#first-run">First run</a> · <a href="#panel">Panel key</a> · <a href="../mql5.html">Product catalogue</a></p></section>
-
+<p class="safe"><b>Check the product name.</b> This is the MetaTrader Advanced Market Maker Dashboard. The <a href="Market_Maker_TradingView.html">TradingView Market Maker</a> uses a different panel and calculation timing. A highlighted cell is a prompt to inspect price. It cannot guarantee a result.</p><p><a href="#installation">Install</a> · <a href="#first-run">First run</a> · <a href="#panel">Panel key</a> · <a href="../mql5.html">Product catalogue</a></p></section><section id="fieldbook"><div class="af-head"><div class="af-tag">G-LABS   /   PRACTICAL WORKSHOP</div><h2>Read the whole dashboard from one symbol</h2><p>Use the row to find the chart, then check the moving averages, distance, structure and timing on that symbol. Use the control index to distinguish the 1.32 local reference from the 1.33 preview. Market shows 1.3.</p><div class="af-links"><a href="#gl-1">Resize</a><a href="#gl-2">Broker symbols</a><a href="#gl-3">Read a row</a><a href="#gl-4">Chart checks</a><a href="#settings-lookup">Find a setting</a><a href="#af-continue">Full reference ↓</a></div></div><div class="af-part" id="gl-1"><div class="af-tag">01   /   Resize</div><h3>Make a wide scanner readable on a laptop</h3><p>The Market page was labelled 1.3 at the edition check. Compare the actual Inputs on your chart. The numbered 1.32 reference and 1.33 preview describe local builds. A Market label alone does not identify the exact source. Follow the branch whose controls you have.</p><ol><li>Save a preset. Start on an empty demo chart with the instrument names visible. Give the terminal enough height to show its time axis. Set a corner and small X and Y offsets before reducing text.</li><li>For the existing layout, use Cells Width Scale % for a uniform width adjustment, H for one row’s height and Cells Width for individual column widths. Save the original comma-separated list first. Keep its order and count. Increase the first width if suffixes are clipped.</li><li>In the 1.33 preview, turn Auto DPI and Fit chart on. Start with 100% overall and 0 preferred points. If only the row labels collide, restore automatic font sizing. If there are too few rows, first maximise the available chart or slightly reduce overall size.</li><li>Use the gold arrows for rows. Use the blue arrows for columns. Keep the symbol column in sight while paging sideways. MIN collapses the scanner and MAX restores it. Leave room for the ADR controls and the strength strip.</li><li>Inspect the first, middle and final pages. An instrument off the current page can remain in the calculation list. A skipped symbol needs a separate check. Verify it in the title or tooltip and read the Experts log for details.</li></ol><svg aria-label="A chart can lose usable space even at the same Windows scale. Include open side panels and the lowest control in your fit check." class="af-diagram" role="img" viewbox="0 0 800 322"><rect fill="#91caff" fill-opacity=".12" height="217" rx="5" stroke="#91caff" stroke-width="2" width="307" x="30" y="69"></rect><rect fill="#6cead1" fill-opacity=".12" height="181" rx="5" stroke="#6cead1" stroke-width="2" width="153" x="47" y="85"></rect><rect fill="#ffcf76" fill-opacity=".12" height="178" rx="5" stroke="#ffcf76" stroke-width="2" width="106" x="211" y="86"></rect><text fill="#6cead1" font-size="25" x="32" y="47">Room for both</text><text fill="#6cead1" font-size="25" x="85" y="186">Main</text><text fill="#ffcf76" font-size="25" x="238" y="186">FX</text><rect fill="#91caff" fill-opacity=".12" height="148" rx="5" stroke="#91caff" stroke-width="2" width="324" x="435" y="107"></rect><rect fill="#6cead1" fill-opacity=".12" height="121" rx="5" stroke="#6cead1" stroke-width="2" width="159" x="449" y="120"></rect><rect fill="#ffcf76" fill-opacity=".12" height="121" rx="5" stroke="#ffcf76" stroke-width="2" width="120" x="619" y="120"></rect><text fill="#ffcf76" font-size="25" x="435" y="47">Less height</text><text fill="#6cead1" font-size="25" x="481" y="188">Main</text><text fill="#ffcf76" font-size="25" x="661" y="188">FX</text><text fill="white" font-size="25" x="434" y="293">Check the bottom row</text></svg><p class="af-example">A chart can lose usable space even at the same Windows scale. Include open side panels and the lowest control in your fit check.</p><details><summary>Why does shrinking the chart change the number of columns?</summary><p>With fit enabled, the available space must accommodate the table and separate controls. The scanner changes the visible page. Compare the same row after paging before assuming a setting or indicator has disappeared.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-2"><div class="af-tag">02   /   Broker symbols</div><h3>Set up automatic suffix detection</h3><p>For the established build, enter the broker’s exact names in the two comma-separated symbol inputs. The <b>1.33 preview</b> can resolve recognised FX roots. An object prefix such as AMD identifies chart objects. It is unrelated to the broker’s spelling.</p><h4>In the 1.33 preview</h4><ol><li>Copy one name from Market Watch, including its punctuation. For EURUSD.raw the recognised pair is EURUSD and the suffix is .raw. Check case as well as punctuation.</li><li>Leave Quote suffix blank first. The lookup prefers the current chart’s recognised suffix, then a bare symbol, then a single recognised alternative. Equal competing choices can be skipped. Quote lookups may add instruments to Market Watch.</li><li>If two valid feeds exist and you want one in particular, set Quote suffix to the complete ending, for example .raw. A manual suffix is binding for ordinary FX lookup. An unavailable .raw feed should be investigated rather than silently replaced with a different contract.</li><li>After a catalogue or account change, refresh Market Watch and reinitialise on a clean demo chart. Verify one pair that matches the chart’s family and one that does not. Inspect the log if the reading is absent.</li></ol><div class="af-scroll"><table><thead><tr><th>Available quotes</th><th>What you choose</th><th>Expected lookup</th></tr></thead><tbody><tr><td>EURUSD.raw, EURUSD</td><td>GBPUSD.raw chart, blank suffix</td><td>EURUSD.raw has the matching family.</td></tr><tr><td>EURUSD, EURUSD.pro</td><td>Plain chart, blank suffix</td><td>The bare EURUSD is preferred.</td></tr><tr><td>EURUSD.raw, EURUSD.pro</td><td>No family match and no bare quote</td><td>A tie should leave the result unresolved.</td></tr><tr><td>EURUSD.pro only</td><td>Manual .raw</td><td>No matching .raw feed. Correct the setting or check the broker catalogue.</td></tr></tbody></table></div><h4>Moving a saved list to a new broker</h4><p>The candidate can replace a uniform old suffix only if every listed symbol is unavailable, all are recognised FX roots with the same valid suffix and there are at least two different roots. For example, EURUSD.old and GBPUSD.old could qualify if both old names are gone. One surviving name, a mixed suffix, a metal or a one-symbol list means you should check the exact spelling yourself. Duplicates can resolve to one row.</p><p>Non-FX instruments use literal names, with a matching suffix tried where supported. Never assume that GOLD and XAUUSD identify the same contract. Recheck the exact chart after clicking any newly resolved row.</p><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-3"><div class="af-tag">03   /   Read a row</div><h3>Follow the move from its origin to the latest quote</h3><ol><li>Start with the symbol. If Change Symbol is enabled, click the row. Match its exact name to the chart and verify both configured intervals. The reference defaults are H1 and M15, with 13 and 50 exponential averages on closes.</li><li>Read the direction and the price formation together. Trace back to the moving-average change and find the reference extreme. APL and APH are the low and high references in this method. State Engine uses its own Asian-room count and separate PFH and PFL logic.</li><li>Read MAX and RT as two different distances. MAX helps you inspect how far price stretched. RT shows how much of the move is still present. Compare IDC and IDC RT on the intraday interval. These readings can contract while the higher-timeframe anchor holds.</li><li>Inspect the 50-M15 relationship and daily candle column. Open the actual price bars. A touch of an average and the direction of the daily candle answer different questions.</li><li>Check the chart’s ADR projection and boxes against the same day. Do not add the MAX and RT distances or treat the space to an ADR line as a profit target.</li></ol><svg aria-label="Distances from the same anchor. The furthest move and the distance still left on the chart can be different." class="af-diagram" role="img" viewbox="0 0 800 322"><polyline fill="none" points="36,252 104,202 159,221 246,123 294,150 359,57 402,136 474,104 541,150 590,123" stroke="#91caff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></polyline><polyline fill="none" points="38,252 737,252" stroke="#ffcf76" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><polyline fill="none" points="359,57 749,57" stroke="#6cead1" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><polyline fill="none" points="590,123 751,123" stroke="#ff907c" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><text fill="#ffcf76" font-size="25" x="37" y="295">Origin</text><text fill="#6cead1" font-size="25" x="372" y="43">Maximum</text><text fill="#ff907c" font-size="25" x="600" y="164">Current</text></svg><p class="af-example">Distances from the same anchor. The furthest move and the distance still left on the chart can be different.</p><div class="af-test" data-test="am"><b>Compare two distances</b><p>Use hypothetical distances in pips measured from one anchor. Keep ADR fixed while reducing current progress. A move back past the anchor may give a negative signed distance in this exercise. Compare your own panel’s unit and sign convention.</p><div class="af-row"><label>Furthest move<input max="50000" min="0" required="" step="any" type="number" value="86"/></label><label>Daily average<input max="50000" min="0.1" required="" step="any" type="number" value="40"/></label><label>Current move<input max="50000" min="-50000" required="" step="any" type="number" value="62.8"/></label></div><output aria-live="polite"></output><small>Practice only. No orders, saved settings or live quotes.</small></div><h4>Check the thresholds separately</h4><p>In the inspected local editions the ADR lookback starts at 15. The default MAX multiple is 3.0 and the RT multiple is 2.5. With a hypothetical ADR of 40 pips those distances are 120 and 100 pips. A maximum of 124 and a current move of 82 can put one beyond its threshold while the other remains below its own. A colour identifies a condition, not a reversal.</p><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-4"><div class="af-tag">04   /   Chart checks</div><h3>Separate a breaker, a divergence and a range event</h3><div class="af-scroll"><table><thead><tr><th>Layer</th><th>What to locate</th><th>What can invalidate the reading</th></tr></thead><tbody><tr><td>Breaker 1 and 2</td><td>Inspect each enabled source interval. The local defaults are M15 and H4. Match its rectangle to the originating price bars.</td><td>A lower-timeframe reaction can occur inside the higher-timeframe zone. Verify which interval generated the object or message.</td></tr><tr><td>RSI divergence</td><td>Match both price swings to the RSI swings on the configured interval. Check the ADR multiplier.</td><td>Changing the chart interval alone need not change the source of the divergence.</td></tr><tr><td>Stop hunt</td><td>Identify the original rectangle, its allowed size and the excursion distance.</td><td>Recheck Max Range and both distance inputs. A break without the configured context is only a break.</td></tr><tr><td>TDI and trend</td><td>Read the RSI smoothing, signal and volatility bands on their own interval. Check the master trend filter before its sub-options.</td><td>A visible band does not prove the trend filter is engaged. Changing a line colour does not change the filter.</td></tr><tr><td>ATR bands</td><td>Follow the selected moving average and the ATR period and multiplier.</td><td>ATR bands expand with volatility. They do not measure a fixed fraction of the day’s range.</td></tr><tr><td>Notifications</td><td>Inspect the general, stop-hunt, formation and breaker routes individually.</td><td>The push route needs a configured terminal. An on-chart object alone cannot confirm delivery.</td></tr></tbody></table></div><details><summary>What should I record for a missing alert?</summary><p>Write down the exact symbol, platform, build, broker time, chart interval, source interval, selected event, filter settings and the time the relevant candle completed. Check Experts and the terminal notification log. A historical drawing by itself cannot establish that a live alert was sent.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part"><details class="af-index" id="settings-lookup"><summary>Find a setting   ·   91 entries</summary><p>Use a word you can see in Inputs, or search by its short name. Defaults apply to a fresh instance. A saved template, the chart buttons and broker data can change what you see. A preview label identifies a later build. Check your version first.</p><input aria-label="Search settings and defaults" placeholder="Search settings and defaults" type="search"/><output aria-live="polite"></output><div class="af-scroll"><table><thead><tr><th>Control</th><th>Default</th><th>Applies to</th></tr></thead><tbody><tr><td><strong>Symbols Separated by Comma</strong><small>SymbolStr1</small></td><td><details><summary>Expand list</summary>AUDCAD, AUDCHF, AUDJPY, AUDNZD, AUDUSD, CADCHF, CADJPY, CHFJPY, EURAUD, EURCAD, EURCHF, EURGBP, EURJPY, EURNZD</details></td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Symbols Separated by Comma</strong><small>SymbolStr2</small></td><td><details><summary>Expand list</summary>EURUSD, GBPAUD, GBPCAD, GBPCHF, GBPJPY, GBPNZD, GBPUSD, NZDCAD, NZDCHF, NZDJPY, NZDUSD, USDCAD, USDCHF, USDJPY</details></td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>ADR Period</strong><small>AdrPeriod</small></td><td>15</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>ADR MAX Multiplier</strong><small>AdrMultiplier</small></td><td>3.0</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>ADR RT Multiplier</strong><small>AdrMultiplierRT</small></td><td>2.5</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>DC Percentage</strong><small>ClosePercent</small></td><td>75</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Time Frame 1</strong><small>TimeFrame</small></td><td>H1</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Time Frame 2</strong><small>TimeFrame2</small></td><td>M15</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>MA Method</strong><small>MaMethod</small></td><td>EMA</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>MA Mode</strong><small>MaMode</small></td><td>CLOSE</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>MA Shift</strong><small>MaShift</small></td><td>0</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Fast MA Period</strong><small>FastMaPeriod</small></td><td>13</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Slow MA Period</strong><small>SlowMaPeriod</small></td><td>50</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>PFH/L Push Notification</strong><small>SendPushPf</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>PFH/L History Bars</strong><small>PFH_LHistory</small></td><td>1000</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show RSI Divergence</strong><small>ShowDivergence</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>ADR Divergence Multiplier</strong><small>AdrMultiplierDiv</small></td><td>2.7</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>RSI TimeFrame Divergence</strong><small>RsiTimeFrameDiv</small></td><td>H1</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>RSI Period Divergence</strong><small>RsiPeriodDiv</small></td><td>13</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>RSI Appled Price</strong><small>RsiPrice</small></td><td>CLOSE</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Daily Range</strong><small>ShowDailyRange</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Max Rectangle Range</strong><small>MaxRange</small></td><td>50</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Min Distance From Rectangle</strong><small>MinDistance</small></td><td>10</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Max Distance From Rectangle</strong><small>MaxDistance</small></td><td>50</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Breaker Alert</strong><small>SendBreakerAlert</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Send Breaker Push Notifications</strong><small>SendBreakerNotif</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Breaker History Bars</strong><small>BreakerHistory</small></td><td>1000</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show History Breakers</strong><small>ShowAllBreakers</small></td><td>Off</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Breaker 1</strong><small>ShowBreaker1</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Default Source Color</strong><small>Breakerclr1</small></td><td>Black</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Breaker TimeFrame 1</strong><small>BreakerTF1</small></td><td>M15</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Breaker Buy Color 1</strong><small>BuyBreakerClr1</small></td><td>GreenColor</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Breaker Sell Color 1</strong><small>SellBreakerClr1</small></td><td>RedColor</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Breaker 2</strong><small>ShowBreaker2</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Breaker TimeFrame 2</strong><small>BreakerTF2</small></td><td>H4</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Breaker Buy Color 2</strong><small>BuyBreakerClr2</small></td><td>DarkGreenColor</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Breaker Sell Color 2</strong><small>SellBreakerClr2</small></td><td>DarkRedColor</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Screen Alert</strong><small>ShowAlert</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Send Push Notification</strong><small>SendNotif</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Sharkfin Screen Alert</strong><small>ShowShAlert</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Send Sharkfin Push Notification</strong><small>SendShNotif</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show ADR Lines</strong><small>ShowLines</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Panel X</strong><small>X</small></td><td>0</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Panel Y</strong><small>Y</small></td><td>30</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Cells Width (comma list)</strong><small>WidthStr</small></td><td>70, 30, 50, 40, 40, 40, 50, 55, 35, 45, 35, 45, 35, 55, 55, 35, 35</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Cells Width Scale % (50-200 • 100=default)</strong><small>WidthScalePct</small></td><td>100</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Cells Height</strong><small>H</small></td><td>22</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Change Symbols by Click</strong><small>ChangeSymbol</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>LookBack Days</strong><small>LookBackDays</small></td><td>5</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>ADR Box Panel Corner</strong><small>Corner</small></td><td>CORNER_RIGHT_UPPER</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>1 ADR Box</strong><small>Adr1BoxColor</small></td><td>DodgerBlue</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>3 ADR Box</strong><small>Adr3BoxColor</small></td><td>Crimson</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Enable Chart On Foreground</strong><small>ChartOnForeground</small></td><td>Off</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Look Back (0 = Disabled)</strong><small>LookBack</small></td><td>500</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Use Bands</strong><small>ShowBands</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Moving Average Type</strong><small>Method</small></td><td>LWMA</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Length of Moving Average</strong><small>Lenght</small></td><td>61</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Price to use</strong><small>Source</small></td><td>CLOSE</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>ATR band period</strong><small>ATRPeriodBack</small></td><td>110</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>ATR band Multiplier</strong><small>ATRMultiplier</small></td><td>2.8</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Prefix</strong><small>Prefix</small></td><td>AMD</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Use Trend Filter</strong><small>TrendFilter</small></td><td>Off</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>#1 (PFL + APL + Up) | (PFH + APH + Down)</strong><small>TrendFilter1</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>#2 (PFL + Up) (PFH + Down)</strong><small>TrendFilter2</small></td><td>Off</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>#3 (APL + Up) (APH + Down)</strong><small>TrendFilter3</small></td><td>On</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>TDI Time Frame</strong><small>TimeFrameTDI</small></td><td>M15</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>RSI period</strong><small>InpPeriodRSI</small></td><td>13</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>RSI applied price</strong><small>InpAppliedPriceRSI</small></td><td>CLOSE</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Volatility band period</strong><small>InpPeriodVolBand</small></td><td>34</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>RSI smoothing period</strong><small>InpPeriodSmRSI</small></td><td>2</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>RSI smoothing method</strong><small>InpMethodSmRSI</small></td><td>SMA</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Signal smoothing period</strong><small>InpPeriodSmSig</small></td><td>7</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Signal smoothing method</strong><small>InpMethodSmSig</small></td><td>SMA</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Overbought</strong><small>InpOverbought</small></td><td>68</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Oversold</strong><small>InpOversold</small></td><td>32</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Market Base line</strong><small>InpShowBase</small></td><td>INPUT_NO</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Show Volatility band lines</strong><small>InpShowVBL</small></td><td>INPUT_NO</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Color upper line</strong><small>colorUpperBands</small></td><td>Blue</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Style upper line</strong><small>upperStype</small></td><td>STYLE_DOT</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Width upper line</strong><small>upperWidth</small></td><td>1</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Color middle line</strong><small>colorMiddleBands</small></td><td>Aqua</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Style middle line</strong><small>middleStype</small></td><td>STYLE_SOLID</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Width upper line</strong><small>middleWidth</small></td><td>1</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Color lower line</strong><small>colorLowerBands</small></td><td>Blue</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Style lower line</strong><small>lowerStype</small></td><td>STYLE_DOT</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Width lower line</strong><small>lowerWidth</small></td><td>1</td><td>MT4 + MT5 · 1.32 reference / MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Quote suffix (blank = automatic, e.g. .raw)</strong><small>InpSymbolSuffix</small></td><td>Blank</td><td>MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Scale to Windows DPI</strong><small>InpUIAutoDPI</small></td><td>On</td><td>MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Overall size % (50-200)</strong><small>InpUIGlobalScalePct</small></td><td>100</td><td>MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Preferred points (0 = automatic)</strong><small>InpUIFontSize</small></td><td>0</td><td>MT4 + MT5 · 1.33 preview</td></tr><tr><td><strong>Fit chart and page the scanner</strong><small>InpFitChart</small></td><td>On</td><td>MT4 + MT5 · 1.33 preview</td></tr></tbody></table></div></details></div></section><div id="af-continue"></div>
 <!-- ========== OVERVIEW ========== -->
 <h2 id="overview">Overview</h2>
 <p>
-  <strong>Advanced Market Maker Dashboard · MT4 &amp; MT5</strong> is a comprehensive multi-symbol chart indicator for MetaTrader 4 and 5.
+<strong>Advanced Market Maker Dashboard · MT4 &amp; MT5</strong> is a comprehensive multi-symbol chart indicator for MetaTrader 4 and 5.
   It monitors up to 28+ forex pairs simultaneously from a single chart, presenting a real-time dashboard with
   ADR analysis, trend detection, order-block breaker identification, TDI SharkFin signals, RSI divergence, stop-hunt
   detection, and more. The panel footer includes a <strong>Currency Strength</strong> strip that ranks the eight major currencies
-  (USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF) using H1 trend across the watched pairs &mdash; see <a href="#col-cs">Currency Strength</a> for how scores and colors work.
+  (USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF) using H1 trend across the watched pairs — see <a href="#col-cs">Currency Strength</a> for how scores and colors work.
 </p>
 <p>The indicator consists of two main visual components:</p>
 <ol>
-  <li><strong>Dashboard Panel</strong> &mdash; A multi-column, multi-row grid pinned to the chart showing live data for every watched symbol, with the currency strength row beneath the symbol grid.</li>
-  <li><strong>Chart Overlays</strong> &mdash; ATR-based bands, ADR level lines, breaker-block rectangles, divergence trendlines, and a candle countdown timer drawn on the active chart symbol.</li>
+<li><strong>Dashboard Panel</strong> — A multi-column, multi-row grid pinned to the chart showing live data for every watched symbol, with the currency strength row beneath the symbol grid.</li>
+<li><strong>Chart Overlays</strong> — ATR-based bands, ADR level lines, breaker-block rectangles, divergence trendlines, and a candle countdown timer drawn on the active chart symbol.</li>
 </ol>
-
 <div class="box box-info">
-  <strong>Key Capabilities</strong>
-  Multi-symbol ADR monitoring &bull; Dual-timeframe MA trend &amp; crossover detection &bull;
-  Price Formation (PFH/PFL) labeling &bull; Order-block breaker detection on two timeframes &bull;
-  TDI SharkFin signals with trend-filter confluence &bull; RSI divergence (regular &amp; hidden) &bull;
-  Stop-hunt detection &bull; Yesterday H/L proximity alerts &bull; Daily candle confirmation &bull;
-  ATR channel bands &bull; Currency strength (8 majors, H1-based, panel footer) &bull;
-  Push notifications &amp; screen alerts &bull; Click-to-switch symbols.
+<strong>Key Capabilities</strong>
+  Multi-symbol ADR monitoring • Dual-timeframe MA trend &amp; crossover detection •
+  Price Formation (PFH/PFL) labeling • Order-block breaker detection on two timeframes •
+  TDI SharkFin signals with trend-filter confluence • RSI divergence (regular &amp; hidden) •
+  Stop-hunt detection • Yesterday H/L proximity alerts • Daily candle confirmation •
+  ATR channel bands • Currency strength (8 majors, H1-based, panel footer) •
+  Push notifications &amp; screen alerts • Click-to-switch symbols.
 </div>
-
 <!-- ========== INSTALLATION ========== -->
 <h2 id="installation">Installation</h2>
 <ol>
-  <li>Use the matching MT4 or MT5 terminal. Sign in to the MQL5.community account that owns the licence and locate the product in Market purchases.</li>
-  <li>Choose Install or Update. Market supplies the compiled indicator. No editable source file is needed.</li>
-  <li>Open Navigator with Ctrl+N. Under Indicators, locate the Market copy and attach it to a standard demo chart. Start with one or two symbols.</li>
-  <li>Check the selected timeframes, exact broker names and alert preferences. The dashboard is an indicator. It does not require automated trading for chart analysis.</li>
+<li>Use the matching MT4 or MT5 terminal. Sign in to the MQL5.community account that owns the licence and locate the product in Market purchases.</li>
+<li>Choose Install or Update. Market supplies the compiled indicator. No editable source file is needed.</li>
+<li>Open Navigator with Ctrl+N. Under Indicators, locate the Market copy and attach it to a standard demo chart. Start with one or two symbols.</li>
+<li>Check the selected timeframes, exact broker names and alert preferences. The dashboard is an indicator. It does not require automated trading for chart analysis.</li>
 </ol>
-
 <!-- ========== FIRST RUN ========== -->
 <h2 id="first-run">First Run</h2>
 <p>
@@ -389,11 +432,10 @@
   history for each pair and timeframe. The detailed examples below follow the MT5 layout. MT4 lists settings differently. Use the labels in your installed edition.
 </p>
 <div class="box box-warn">
-  <strong>Symbol Names</strong>
+<strong>Symbol Names</strong>
   Make sure the symbol names in <code>SymbolStr1</code> / <code>SymbolStr2</code> match your broker's naming
   convention exactly (e.g., <code>EURUSD</code> vs <code>EURUSD.i</code>). Unrecognized names are silently skipped.
 </div>
-
 <!-- ============================================================ -->
 <!--                     DASHBOARD PANEL                          -->
 <!-- ============================================================ -->
@@ -402,111 +444,103 @@
   The panel is displayed on the chart as a grid of interactive buttons. The header row shows column labels;
   each subsequent row represents one watched symbol. Below is a simplified mockup showing the 17 columns:
 </p>
-
 <div class="panel-mock">
-  <!-- Header -->
-  <div class="cell cell-header">SYMBOL</div>
-  <div class="cell cell-header" style="font-family:Wingdings;">&#x00E9;&#x00EA;</div>
-  <div class="cell cell-header">PF</div>
-  <div class="cell cell-header">MAX</div>
-  <div class="cell cell-header">RT</div>
-  <div class="cell cell-header">IDC</div>
-  <div class="cell cell-header">IDC RT</div>
-  <div class="cell cell-header">50-M15</div>
-  <div class="cell cell-header">DC</div>
-  <div class="cell cell-header">ADR</div>
-  <div class="cell cell-header">S-H</div>
-  <div class="cell cell-header">DR</div>
-  <div class="cell cell-header">DIV</div>
-  <div class="cell cell-header">BR M15</div>
-  <div class="cell cell-header">BR H4</div>
-  <div class="cell cell-header">YHL</div>
-  <div class="cell cell-header">TDI</div>
-
-  <!-- Row 1 (active) -->
-  <div class="cell cell-sym active">EURUSD</div>
-  <div class="cell cell-trend" style="color:#1c8a59;">&#9650;</div>
-  <div class="cell cell-green">2 PFL</div>
-  <div class="cell cell-blue">3.12</div>
-  <div class="cell cell-dblue">2.87</div>
-  <div class="cell cell-green">APL</div>
-  <div class="cell cell-dblue">1.45</div>
-  <div class="cell cell-green">T</div>
-  <div class="cell cell-green">UP</div>
-  <div class="cell cell-bg">87</div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-green">92</div>
-  <div class="cell cell-green">RD</div>
-  <div class="cell cell-green">M15</div>
-  <div class="cell cell-dgreen">H4</div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-green">UP</div>
-
-  <!-- Row 2 -->
-  <div class="cell cell-sym">GBPUSD</div>
-  <div class="cell cell-trend" style="color:#cc2323;">&#9660;</div>
-  <div class="cell cell-red">1 PFH</div>
-  <div class="cell cell-bg">2.10</div>
-  <div class="cell cell-bg">1.95</div>
-  <div class="cell cell-red">APH</div>
-  <div class="cell cell-dblue">0.88</div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-red">DN</div>
-  <div class="cell cell-bg">110</div>
-  <div class="cell cell-red">12</div>
-  <div class="cell cell-red">115</div>
-  <div class="cell cell-red">RD</div>
-  <div class="cell cell-red">M15</div>
-  <div class="cell cell-dred">H4</div>
-  <div class="cell cell-red">H</div>
-  <div class="cell cell-red">DN</div>
-
-  <!-- Row 3 -->
-  <div class="cell cell-sym">USDJPY</div>
-  <div class="cell cell-trend" style="color:#1c8a59;">&#9650;</div>
-  <div class="cell" style="background:#c0c0c0;color:#000;">N.C.P</div>
-  <div class="cell cell-bg">0.85</div>
-  <div class="cell cell-bg">0.72</div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg">65</div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg">58</div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg"></div>
-  <div class="cell cell-bg"></div>
+<!-- Header -->
+<div class="cell cell-header">SYMBOL</div>
+<div class="cell cell-header" style="font-family:Wingdings;">éê</div>
+<div class="cell cell-header">PF</div>
+<div class="cell cell-header">MAX</div>
+<div class="cell cell-header">RT</div>
+<div class="cell cell-header">IDC</div>
+<div class="cell cell-header">IDC RT</div>
+<div class="cell cell-header">50-M15</div>
+<div class="cell cell-header">DC</div>
+<div class="cell cell-header">ADR</div>
+<div class="cell cell-header">S-H</div>
+<div class="cell cell-header">DR</div>
+<div class="cell cell-header">DIV</div>
+<div class="cell cell-header">BR M15</div>
+<div class="cell cell-header">BR H4</div>
+<div class="cell cell-header">YHL</div>
+<div class="cell cell-header">TDI</div>
+<!-- Row 1 (active) -->
+<div class="cell cell-sym active">EURUSD</div>
+<div class="cell cell-trend" style="color:#1c8a59;">▲</div>
+<div class="cell cell-green">2 PFL</div>
+<div class="cell cell-blue">3.12</div>
+<div class="cell cell-dblue">2.87</div>
+<div class="cell cell-green">APL</div>
+<div class="cell cell-dblue">1.45</div>
+<div class="cell cell-green">T</div>
+<div class="cell cell-green">UP</div>
+<div class="cell cell-bg">87</div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-green">92</div>
+<div class="cell cell-green">RD</div>
+<div class="cell cell-green">M15</div>
+<div class="cell cell-dgreen">H4</div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-green">UP</div>
+<!-- Row 2 -->
+<div class="cell cell-sym">GBPUSD</div>
+<div class="cell cell-trend" style="color:#cc2323;">▼</div>
+<div class="cell cell-red">1 PFH</div>
+<div class="cell cell-bg">2.10</div>
+<div class="cell cell-bg">1.95</div>
+<div class="cell cell-red">APH</div>
+<div class="cell cell-dblue">0.88</div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-red">DN</div>
+<div class="cell cell-bg">110</div>
+<div class="cell cell-red">12</div>
+<div class="cell cell-red">115</div>
+<div class="cell cell-red">RD</div>
+<div class="cell cell-red">M15</div>
+<div class="cell cell-dred">H4</div>
+<div class="cell cell-red">H</div>
+<div class="cell cell-red">DN</div>
+<!-- Row 3 -->
+<div class="cell cell-sym">USDJPY</div>
+<div class="cell cell-trend" style="color:#1c8a59;">▲</div>
+<div class="cell" style="background:#c0c0c0;color:#000;">N.C.P</div>
+<div class="cell cell-bg">0.85</div>
+<div class="cell cell-bg">0.72</div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg">65</div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg">58</div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg"></div>
+<div class="cell cell-bg"></div>
 </div>
-
 <!-- Currency Strength mockup -->
 <div style="display:flex;gap:1px;background:#000;border:1px solid #000;border-radius:0 0 6px 6px;overflow:auto;margin:-10px 0 24px;font-size:0.72rem;font-family:'Verdana',sans-serif;">
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#404040;color:#ffd700;font-weight:bold;white-space:nowrap;">CURRENCY STRENGTH</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#404040;color:#ffd700;font-weight:bold;white-space:nowrap;">CURRENCY STRENGTH</div>
 </div>
 <div style="display:flex;gap:1px;background:#000;border:1px solid #000;border-radius:0 0 6px 6px;overflow:auto;margin:-18px 0 24px;font-size:0.72rem;font-family:'Verdana',sans-serif;">
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#1c8a59;color:#fff;white-space:nowrap;">AUD 0.8</div>
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#1c8a59;color:#fff;white-space:nowrap;">NZD 0.6</div>
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#15661d;color:#fff;white-space:nowrap;">EUR 0.3</div>
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#3f4d5a;color:#fff;white-space:nowrap;">GBP 0.1</div>
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#3f4d5a;color:#fff;white-space:nowrap;">CHF -0.1</div>
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#911313;color:#fff;white-space:nowrap;">CAD -0.3</div>
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#cc2323;color:#fff;white-space:nowrap;">USD -0.6</div>
-  <div style="flex:1;padding:4px 2px;text-align:center;background:#cc2323;color:#fff;white-space:nowrap;">JPY -0.7</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#1c8a59;color:#fff;white-space:nowrap;">AUD 0.8</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#1c8a59;color:#fff;white-space:nowrap;">NZD 0.6</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#15661d;color:#fff;white-space:nowrap;">EUR 0.3</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#3f4d5a;color:#fff;white-space:nowrap;">GBP 0.1</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#3f4d5a;color:#fff;white-space:nowrap;">CHF -0.1</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#911313;color:#fff;white-space:nowrap;">CAD -0.3</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#cc2323;color:#fff;white-space:nowrap;">USD -0.6</div>
+<div style="flex:1;padding:4px 2px;text-align:center;background:#cc2323;color:#fff;white-space:nowrap;">JPY -0.7</div>
 </div>
-
 <p style="color:var(--muted);font-size:0.82rem;">
   The above is a simplified representation. Actual colors, widths and values update in real time on your chart.
 </p>
-
 <!-- ---------- SYMBOL ---------- -->
 <h3 id="col-symbol">SYMBOL Column</h3>
 <p>
   Displays the pair name. <strong>Click any symbol row</strong> to instantly switch the chart to that pair
   (if <code>ChangeSymbol = true</code>). The currently active chart symbol is highlighted in gold.
 </p>
-
 <!-- ---------- TREND ---------- -->
 <h3 id="col-trend">TREND Column</h3>
 <p>
@@ -514,44 +548,40 @@
   of a <em>Fast MA</em> (default 13 EMA) and a <em>Slow MA</em> (default 50 EMA):
 </p>
 <ul>
-  <li><strong style="color:var(--green);">&#9650; Green arrow</strong> &mdash; Fast MA crossed above Slow MA (bullish).</li>
-  <li><strong style="color:var(--red);">&#9660; Red arrow</strong> &mdash; Fast MA crossed below Slow MA (bearish).</li>
+<li><strong style="color:var(--green);">▲ Green arrow</strong> — Fast MA crossed above Slow MA (bullish).</li>
+<li><strong style="color:var(--red);">▼ Red arrow</strong> — Fast MA crossed below Slow MA (bearish).</li>
 </ul>
-
 <!-- ---------- PF ---------- -->
-<h3 id="col-pf">PF &mdash; Price Formation</h3>
+<h3 id="col-pf">PF — Price Formation</h3>
 <p>
-  Once the total move from the MA-crossover swing point exceeds 1&times;ADR, the indicator labels the
+  Once the total move from the MA-crossover swing point exceeds 1×ADR, the indicator labels the
   swing origin as a <em>Price Formation</em> and counts how many daily bars ago it occurred:
 </p>
 <ul>
-  <li><strong style="color:var(--green);">N PFL</strong> &mdash; Price Formation Low (bullish). <code>N</code> = number of daily bars since the swing low.</li>
-  <li><strong style="color:var(--red);">N PFH</strong> &mdash; Price Formation High (bearish). <code>N</code> = number of daily bars since the swing high.</li>
-  <li><strong style="color:#c0c0c0;">N.C.P</strong> (grey) &mdash; "No Confirmed PF" &mdash; the move hasn't reached 1&times;ADR yet.</li>
+<li><strong style="color:var(--green);">N PFL</strong> — Price Formation Low (bullish). <code>N</code> = number of daily bars since the swing low.</li>
+<li><strong style="color:var(--red);">N PFH</strong> — Price Formation High (bearish). <code>N</code> = number of daily bars since the swing high.</li>
+<li><strong style="color:#c0c0c0;">N.C.P</strong> (grey) — "No Confirmed PF" — the move hasn't reached 1×ADR yet.</li>
 </ul>
 <p>When PF = 1 or 2 days, the cell uses a brighter color (recent formation).</p>
-
 <!-- ---------- MAX ---------- -->
 <h3 id="col-max">MAX Column</h3>
 <p>
   The peak move (from swing low to swing high within the current trend leg), expressed as a multiple of ADR.
-  For example, <code>3.12</code> means the swing move reached 3.12&times; the average daily range.
+  For example, <code>3.12</code> means the swing move reached 3.12× the average daily range.
 </p>
 <ul>
-  <li><strong style="color:#376b87;">Blue background</strong> &mdash; MAX &ge; <code>AdrMultiplier</code> (default 3.0). This triggers the ADR-reached alert.</li>
-  <li><strong>Default background</strong> &mdash; Below the threshold.</li>
+<li><strong style="color:#376b87;">Blue background</strong> — MAX ≥ <code>AdrMultiplier</code> (default 3.0). This triggers the ADR-reached alert.</li>
+<li><strong>Default background</strong> — Below the threshold.</li>
 </ul>
-
 <!-- ---------- RT ---------- -->
-<h3 id="col-rt">RT &mdash; Real-Time ADR Multiple</h3>
+<h3 id="col-rt">RT — Real-Time ADR Multiple</h3>
 <p>
   The <em>live</em> distance from the swing point to the current bid, expressed as an ADR multiple.
   Unlike MAX (which shows the peak), RT updates tick by tick as price moves.
 </p>
 <ul>
-  <li><strong style="color:#005987;">Dark blue background</strong> &mdash; The peak move exceeded <code>AdrMultiplierRT</code> (default 2.5).</li>
+<li><strong style="color:#005987;">Dark blue background</strong> — The peak move exceeded <code>AdrMultiplierRT</code> (default 2.5).</li>
 </ul>
-
 <!-- ---------- IDC ---------- -->
 <h3 id="col-idc">IDC &amp; IDC RT</h3>
 <p>
@@ -559,115 +589,105 @@
   but on <strong>Time Frame 2</strong> (default M15):
 </p>
 <ul>
-  <li><strong style="color:var(--green);">APL</strong> &mdash; Active Pivot Low (M15 trend is up with move &gt; &frac13; ADR).</li>
-  <li><strong style="color:var(--red);">APH</strong> &mdash; Active Pivot High (M15 trend is down with move &gt; &frac13; ADR).</li>
+<li><strong style="color:var(--green);">APL</strong> — Active Pivot Low (M15 trend is up with move &gt; ⅓ ADR).</li>
+<li><strong style="color:var(--red);">APH</strong> — Active Pivot High (M15 trend is down with move &gt; ⅓ ADR).</li>
 </ul>
 <p><strong>IDC RT</strong> shows the real-time ADR multiple for that secondary-timeframe leg.</p>
-
 <!-- ---------- 50-M15 ---------- -->
-<h3 id="col-50m15">50-M15 &mdash; MA Touch</h3>
+<h3 id="col-50m15">50-M15 — MA Touch</h3>
 <p>
   Displays <strong style="color:var(--green);">T</strong> when the current M15 candle touches or crosses the
   Slow MA (50 EMA by default) on the M15 timeframe. Empty otherwise. This is a "touch" event useful for pullback entries.
 </p>
-
 <!-- ---------- DC ---------- -->
-<h3 id="col-dc">DC &mdash; Daily Candle</h3>
+<h3 id="col-dc">DC — Daily Candle</h3>
 <p>
   Evaluates <em>yesterday's</em> completed daily candle against the <code>ClosePercent</code> threshold (default 75%):
 </p>
 <ul>
-  <li><strong style="color:var(--green);">UP</strong> (green) &mdash; Yesterday closed bullish in the top 25% of its range, <em>and</em> the H1 trend is also bullish (confluence).</li>
-  <li><strong style="color:var(--red);">DN</strong> (red) &mdash; Yesterday closed bearish in the bottom 25% of its range, <em>and</em> the H1 trend is also bearish.</li>
-  <li><strong>UP/DN in grey</strong> &mdash; The daily candle direction opposes the H1 trend (counter-trend signal).</li>
+<li><strong style="color:var(--green);">UP</strong> (green) — Yesterday closed bullish in the top 25% of its range, <em>and</em> the H1 trend is also bullish (confluence).</li>
+<li><strong style="color:var(--red);">DN</strong> (red) — Yesterday closed bearish in the bottom 25% of its range, <em>and</em> the H1 trend is also bearish.</li>
+<li><strong>UP/DN in grey</strong> — The daily candle direction opposes the H1 trend (counter-trend signal).</li>
 </ul>
-
 <!-- ---------- ADR ---------- -->
 <h3 id="col-adr">ADR Column</h3>
 <p>
   The <em>Average Daily Range</em> in pips, calculated over the last <code>AdrPeriod</code> days (default 15).
   This is the core measurement used by almost every other column.
 </p>
-
 <!-- ---------- S-H ---------- -->
-<h3 id="col-sh">S-H &mdash; Stop Hunt</h3>
+<h3 id="col-sh">S-H — Stop Hunt</h3>
 <p>
   Detects potential stop-hunt scenarios. The indicator builds a range from the first 8 hours of the trading day
-  using M15 bars. If the daily high or low breaches that range by <code>MinDistance</code>&ndash;<code>MaxDistance</code>
+  using M15 bars. If the daily high or low breaches that range by <code>MinDistance</code>–<code>MaxDistance</code>
   pips (and the range is &lt; <code>MaxRange</code> pips), the cell displays the pip distance and highlights:
 </p>
 <ul>
-  <li><strong style="color:var(--green);">Green + number</strong> &mdash; Stop-hunt <em>low</em> detected (bullish implication in an uptrend).</li>
-  <li><strong style="color:var(--red);">Red + number</strong> &mdash; Stop-hunt <em>high</em> detected (bearish implication in a downtrend).</li>
+<li><strong style="color:var(--green);">Green + number</strong> — Stop-hunt <em>low</em> detected (bullish implication in an uptrend).</li>
+<li><strong style="color:var(--red);">Red + number</strong> — Stop-hunt <em>high</em> detected (bearish implication in a downtrend).</li>
 </ul>
-
 <!-- ---------- DR ---------- -->
-<h3 id="col-dr">DR &mdash; Daily Range</h3>
+<h3 id="col-dr">DR — Daily Range</h3>
 <p>
-  Today's intraday range (High &minus; Low) in pips. The background color changes when the range reaches 1&times;ADR:
+  Today's intraday range (High − Low) in pips. The background color changes when the range reaches 1×ADR:
 </p>
 <ul>
-  <li><strong style="color:var(--green);">Green</strong> &mdash; ADR reached and the low occurred <em>before</em> the high (bullish day structure).</li>
-  <li><strong style="color:var(--red);">Red</strong> &mdash; ADR reached and the high occurred <em>before</em> the low (bearish day structure).</li>
+<li><strong style="color:var(--green);">Green</strong> — ADR reached and the low occurred <em>before</em> the high (bullish day structure).</li>
+<li><strong style="color:var(--red);">Red</strong> — ADR reached and the high occurred <em>before</em> the low (bearish day structure).</li>
 </ul>
-
 <!-- ---------- DIV ---------- -->
-<h3 id="col-div">DIV &mdash; RSI Divergence</h3>
+<h3 id="col-div">DIV — RSI Divergence</h3>
 <p>
   Scans for RSI divergence on the configured <code>RsiTimeFrameDiv</code> (default H1) when the real-time
   ADR multiple exceeds <code>AdrMultiplierDiv</code> (default 2.7):
 </p>
 <ul>
-  <li><strong style="color:var(--green);">RD</strong> (green) &mdash; Regular <em>bullish</em> divergence (price making lower lows, RSI making higher lows).</li>
-  <li><strong style="color:var(--green);">HD</strong> (green) &mdash; Hidden <em>bullish</em> divergence.</li>
-  <li><strong style="color:var(--red);">RD</strong> (red) &mdash; Regular <em>bearish</em> divergence (price making higher highs, RSI making lower highs).</li>
-  <li><strong style="color:var(--red);">HD</strong> (red) &mdash; Hidden <em>bearish</em> divergence.</li>
+<li><strong style="color:var(--green);">RD</strong> (green) — Regular <em>bullish</em> divergence (price making lower lows, RSI making higher lows).</li>
+<li><strong style="color:var(--green);">HD</strong> (green) — Hidden <em>bullish</em> divergence.</li>
+<li><strong style="color:var(--red);">RD</strong> (red) — Regular <em>bearish</em> divergence (price making higher highs, RSI making lower highs).</li>
+<li><strong style="color:var(--red);">HD</strong> (red) — Hidden <em>bearish</em> divergence.</li>
 </ul>
-
 <!-- ---------- BR ---------- -->
-<h3 id="col-br">BR &mdash; Breaker Blocks</h3>
+<h3 id="col-br">BR — Breaker Blocks</h3>
 <p>
   Two columns show order-block breaker status on two independent timeframes
   (<code>BreakerTF1</code> default M15, <code>BreakerTF2</code> default H4).
   When a candle breaks through a prior swing structure, the source candle's range becomes the breaker zone:
 </p>
 <ul>
-  <li><strong style="color:var(--green);">Green</strong> &mdash; Buy breaker (broken above a sell-side structure).</li>
-  <li><strong style="color:var(--red);">Red</strong> &mdash; Sell breaker (broken below a buy-side structure).</li>
-  <li><strong style="color:#3b6796;">Blue text with TF label</strong> &mdash; Price is retesting the breaker zone (high-probability entry area).</li>
+<li><strong style="color:var(--green);">Green</strong> — Buy breaker (broken above a sell-side structure).</li>
+<li><strong style="color:var(--red);">Red</strong> — Sell breaker (broken below a buy-side structure).</li>
+<li><strong style="color:#3b6796;">Blue text with TF label</strong> — Price is retesting the breaker zone (high-probability entry area).</li>
 </ul>
 <p>
   The breaker columns are toggle-able: click the header button to show/hide breaker data.
   When hidden, the header turns grey.
 </p>
-
 <!-- ---------- YHL ---------- -->
-<h3 id="col-yhl">YHL &mdash; Yesterday High/Low</h3>
+<h3 id="col-yhl">YHL — Yesterday High/Low</h3>
 <p>
   Signals when the <em>current</em> M15 candle is touching yesterday's high or low:
 </p>
 <ul>
-  <li><strong style="color:var(--red);">H</strong> &mdash; Price is at yesterday's high.</li>
-  <li><strong style="color:var(--green);">L</strong> &mdash; Price is at yesterday's low.</li>
+<li><strong style="color:var(--red);">H</strong> — Price is at yesterday's high.</li>
+<li><strong style="color:var(--green);">L</strong> — Price is at yesterday's low.</li>
 </ul>
-
 <!-- ---------- TDI ---------- -->
-<h3 id="col-tdi">TDI Column &mdash; SharkFin Signals</h3>
+<h3 id="col-tdi">TDI Column — SharkFin Signals</h3>
 <p>
   Displays <strong>TDI SharkFin</strong> reversal signals based on the Traders Dynamic Index sub-indicator
   running on the configured <code>TimeFrameTDI</code> (default M15). See the
   <a href="#tdi-deep">TDI Deep Dive</a> section below for a complete explanation.
 </p>
 <ul>
-  <li><strong style="color:var(--green);">UP</strong> (green) &mdash; Bullish SharkFin: RSI recovered from below the lower volatility band.</li>
-  <li><strong style="color:var(--red);">DN</strong> (red) &mdash; Bearish SharkFin: RSI dropped from above the upper volatility band through the lower band.</li>
-  <li><strong>Empty</strong> &mdash; No active SharkFin condition.</li>
+<li><strong style="color:var(--green);">UP</strong> (green) — Bullish SharkFin: RSI recovered from below the lower volatility band.</li>
+<li><strong style="color:var(--red);">DN</strong> (red) — Bearish SharkFin: RSI dropped from above the upper volatility band through the lower band.</li>
+<li><strong>Empty</strong> — No active SharkFin condition.</li>
 </ul>
 <p>
   When the <a href="#trend-filter">Trend Filter</a> is enabled, TDI signals are only displayed if they align
   with the PF and/or IDC direction (confluence filtering).
 </p>
-
 <!-- ---------- CURRENCY STRENGTH ---------- -->
 <h3 id="col-cs">Currency Strength Row</h3>
 <p>
@@ -675,49 +695,44 @@
   (USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF) <strong>sorted from strongest to weakest</strong>, left to right.
   This updates every 500ms alongside the rest of the panel.
 </p>
-
 <h4>How the score is calculated</h4>
 <p>
   The strength score is derived from the H1 trend direction (the same MA crossover that drives the
   <a href="#col-trend">TREND</a> column arrow) across all watched pairs:
 </p>
 <ul>
-  <li>For each pair, if the trend is <strong>UP</strong>: the <em>base</em> currency (first 3 letters) gets <code>+1</code> and the <em>quote</em> currency (last 3 letters) gets <code>-1</code>.</li>
-  <li>For each pair, if the trend is <strong>DOWN</strong>: the <em>base</em> gets <code>-1</code> and the <em>quote</em> gets <code>+1</code>.</li>
-  <li>The raw score is divided by the number of pairs containing that currency, producing a normalized value between <code>-1.0</code> (weakest) and <code>+1.0</code> (strongest).</li>
+<li>For each pair, if the trend is <strong>UP</strong>: the <em>base</em> currency (first 3 letters) gets <code>+1</code> and the <em>quote</em> currency (last 3 letters) gets <code>-1</code>.</li>
+<li>For each pair, if the trend is <strong>DOWN</strong>: the <em>base</em> gets <code>-1</code> and the <em>quote</em> gets <code>+1</code>.</li>
+<li>The raw score is divided by the number of pairs containing that currency, producing a normalized value between <code>-1.0</code> (weakest) and <code>+1.0</code> (strongest).</li>
 </ul>
 <p>
   For example, if EUR appears in 7 pairs and 6 of them show a bullish EUR trend, the EUR score would be
   approximately <code>+0.7</code>.
 </p>
-
 <h4>Reading the row</h4>
 <p>
   Each cell displays the currency code and its numeric score (e.g., <code>GBP 0.7</code> or <code>JPY -0.4</code>).
   The cells are re-sorted on every update, so the <strong>leftmost cell is always the strongest currency</strong>
   and the <strong>rightmost is always the weakest</strong>.
 </p>
-
 <h4>Color coding</h4>
 <table>
-  <thead><tr><th>Score Range</th><th>Background</th><th>Meaning</th></tr></thead>
-  <tbody>
-    <tr><td>&gt; 0.5</td><td><span style="display:inline-block;width:14px;height:14px;background:#1c8a59;border-radius:3px;vertical-align:middle;"></span> Green</td><td>Strong currency &mdash; bullish across most pairs</td></tr>
-    <tr><td>&gt; 0.2</td><td><span style="display:inline-block;width:14px;height:14px;background:#15661d;border-radius:3px;vertical-align:middle;"></span> Dark Green</td><td>Moderately strong</td></tr>
-    <tr><td>-0.2 to 0.2</td><td><span style="display:inline-block;width:14px;height:14px;background:#3f4d5a;border-radius:3px;vertical-align:middle;"></span> Grey</td><td>Neutral &mdash; mixed signals</td></tr>
-    <tr><td>&lt; -0.2</td><td><span style="display:inline-block;width:14px;height:14px;background:#911313;border-radius:3px;vertical-align:middle;"></span> Dark Red</td><td>Moderately weak</td></tr>
-    <tr><td>&lt; -0.5</td><td><span style="display:inline-block;width:14px;height:14px;background:#cc2323;border-radius:3px;vertical-align:middle;"></span> Red</td><td>Weak currency &mdash; bearish across most pairs</td></tr>
-  </tbody>
+<thead><tr><th>Score Range</th><th>Background</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>&gt; 0.5</td><td><span style="display:inline-block;width:14px;height:14px;background:#1c8a59;border-radius:3px;vertical-align:middle;"></span> Green</td><td>Strong currency — bullish across most pairs</td></tr>
+<tr><td>&gt; 0.2</td><td><span style="display:inline-block;width:14px;height:14px;background:#15661d;border-radius:3px;vertical-align:middle;"></span> Dark Green</td><td>Moderately strong</td></tr>
+<tr><td>-0.2 to 0.2</td><td><span style="display:inline-block;width:14px;height:14px;background:#3f4d5a;border-radius:3px;vertical-align:middle;"></span> Grey</td><td>Neutral — mixed signals</td></tr>
+<tr><td>&lt; -0.2</td><td><span style="display:inline-block;width:14px;height:14px;background:#911313;border-radius:3px;vertical-align:middle;"></span> Dark Red</td><td>Moderately weak</td></tr>
+<tr><td>&lt; -0.5</td><td><span style="display:inline-block;width:14px;height:14px;background:#cc2323;border-radius:3px;vertical-align:middle;"></span> Red</td><td>Weak currency — bearish across most pairs</td></tr>
+</tbody>
 </table>
-
 <div class="box box-tip">
-  <strong>How to use it</strong>
+<strong>How to use it</strong>
   Pair the strongest currency (far left) against the weakest (far right) for the highest-conviction setups.
-  For example, if the row reads <code>AUD 0.8 | ... | JPY -0.6</code>, check AUDJPY first &mdash; it has
+  For example, if the row reads <code>AUD 0.8 | ... | JPY -0.6</code>, check AUDJPY first — it has
   the strongest directional tailwind. Avoid trading pairs where both currencies have similar scores (grey-grey),
   as those pairs are likely choppy and directionless.
 </div>
-
 <!-- ============================================================ -->
 <!--                     CHART OVERLAYS                           -->
 <!-- ============================================================ -->
@@ -726,199 +741,182 @@
   Three lines are plotted on the chart for the <em>active symbol only</em>:
 </p>
 <ul>
-  <li><strong>Upper Band</strong> = LWMA(<code>Length</code>) + ATR(<code>ATRPeriodBack</code>) &times; <code>ATRMultiplier</code></li>
-  <li><strong>Middle Line</strong> = LWMA of price (also the 50 EMA buffer for reference).</li>
-  <li><strong>Lower Band</strong> = LWMA(<code>Length</code>) &minus; ATR(<code>ATRPeriodBack</code>) &times; <code>ATRMultiplier</code></li>
+<li><strong>Upper Band</strong> = LWMA(<code>Length</code>) + ATR(<code>ATRPeriodBack</code>) × <code>ATRMultiplier</code></li>
+<li><strong>Middle Line</strong> = LWMA of price (also the 50 EMA buffer for reference).</li>
+<li><strong>Lower Band</strong> = LWMA(<code>Length</code>) − ATR(<code>ATRPeriodBack</code>) × <code>ATRMultiplier</code></li>
 </ul>
 <p>
   Use the <strong>"H Bands / S Bands"</strong> button (bottom-right panel) to show or hide the bands at runtime
   without removing the indicator.
 </p>
-
 <h2 id="adr-lines">ADR Level Lines</h2>
 <p>
-  When a PF is confirmed for the current chart symbol, horizontal dotted lines are drawn at 1&times;ADR, 2&times;ADR,
-  and 3&times;ADR from the PF swing point. On H4, lines extend up to 9&times;ADR. These serve as target/exhaustion levels.
+  When a PF is confirmed for the current chart symbol, horizontal dotted lines are drawn at 1×ADR, 2×ADR,
+  and 3×ADR from the PF swing point. On H4, lines extend up to 9×ADR. These serve as target/exhaustion levels.
 </p>
 <ul>
-  <li><strong style="color:var(--green);">Green dotted</strong> &mdash; From a PFL (upside targets).</li>
-  <li><strong style="color:var(--red);">Red dotted</strong> &mdash; From a PFH (downside targets).</li>
+<li><strong style="color:var(--green);">Green dotted</strong> — From a PFL (upside targets).</li>
+<li><strong style="color:var(--red);">Red dotted</strong> — From a PFH (downside targets).</li>
 </ul>
-
 <h2 id="adr-boxes">ADR Boxes (1 ADR / 3 ADR)</h2>
 <p>
   The bottom-right button panel provides <strong>1 ADR</strong> and <strong>3 ADR</strong> buttons.
-  Clicking them drops a draggable rectangle onto the chart sized to exactly 1&times; or 3&times; ADR.
+  Clicking them drops a draggable rectangle onto the chart sized to exactly 1× or 3× ADR.
   Use these for quick visual measurement. The <strong>r</strong> button removes the last placed box.
 </p>
-
 <h2 id="breaker-chart">Breaker Blocks on Chart</h2>
 <p>
   On the active chart symbol, the indicator draws rectangles for the most recent Source zone and Breaker zone
   on each configured timeframe. Tooltips describe whether it's a Buy/Sell Source or Breaker.
   A horizontal Fibonacci-style level line marks the key breaker price.
 </p>
-
 <h2 id="divergence-chart">RSI Divergence Lines on Chart</h2>
 <p>
   When divergence is detected on the active symbol, a trendline is drawn connecting the two relevant swing points:
 </p>
 <ul>
-  <li><strong>Solid line</strong> &mdash; Regular divergence.</li>
-  <li><strong>Dotted line</strong> &mdash; Hidden divergence.</li>
+<li><strong>Solid line</strong> — Regular divergence.</li>
+<li><strong>Dotted line</strong> — Hidden divergence.</li>
 </ul>
-
 <h2 id="candle-timer">Candle Countdown Timer</h2>
 <p>
   A yellow text object near the current candle displays the time remaining until the next bar opens in
   <code>HH:MM:SS</code> format. It updates on every timer tick (500 ms).
 </p>
-
 <!-- ============================================================ -->
 <!--                     TDI DEEP DIVE                            -->
 <!-- ============================================================ -->
-<h2 id="tdi-deep">TDI &mdash; How It Works (Deep Dive)</h2>
-
+<h2 id="tdi-deep">TDI — How It Works (Deep Dive)</h2>
 <h3>What Is the TDI?</h3>
 <p>
   The <strong>Traders Dynamic Index</strong> is a composite indicator built on top of RSI. Rather than
   using the raw TDI indicator, this Market Maker builds TDI internally from first principles using
   its own calculations (MT5 uses native handles). It produces five derived lines from the base RSI:
 </p>
-
 <table>
-  <thead>
-    <tr><th>Line</th><th>Calculation</th><th>Default</th><th>Purpose</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Green Line</strong> (Price Line)</td>
-      <td>MA of RSI, fast smoothing</td>
-      <td>SMA period 2 of RSI(13)</td>
-      <td>Shows instant RSI momentum</td>
-    </tr>
-    <tr>
-      <td><strong>Signal Line</strong></td>
-      <td>MA of RSI, slow smoothing</td>
-      <td>SMA period 7 of RSI(13)</td>
-      <td>Lagging reference (not directly used by SharkFin logic)</td>
-    </tr>
-    <tr>
-      <td><strong>Upper Volatility Band</strong></td>
-      <td>SMA(RSI, 34) + 1.6185 &times; StdDev(RSI, 34)</td>
-      <td>&mdash;</td>
-      <td>Dynamic overbought zone</td>
-    </tr>
-    <tr>
-      <td><strong>Lower Volatility Band</strong></td>
-      <td>SMA(RSI, 34) &minus; 1.6185 &times; StdDev(RSI, 34)</td>
-      <td>&mdash;</td>
-      <td>Dynamic oversold zone</td>
-    </tr>
-    <tr>
-      <td><strong>Market Base Line</strong> (Mid)</td>
-      <td>(Upper + Lower) / 2</td>
-      <td>&mdash;</td>
-      <td>Neutral center of volatility bands</td>
-    </tr>
-  </tbody>
+<thead>
+<tr><th>Line</th><th>Calculation</th><th>Default</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Green Line</strong> (Price Line)</td>
+<td>MA of RSI, fast smoothing</td>
+<td>SMA period 2 of RSI(13)</td>
+<td>Shows instant RSI momentum</td>
+</tr>
+<tr>
+<td><strong>Signal Line</strong></td>
+<td>MA of RSI, slow smoothing</td>
+<td>SMA period 7 of RSI(13)</td>
+<td>Lagging reference (not directly used by SharkFin logic)</td>
+</tr>
+<tr>
+<td><strong>Upper Volatility Band</strong></td>
+<td>SMA(RSI, 34) + 1.6185 × StdDev(RSI, 34)</td>
+<td>—</td>
+<td>Dynamic overbought zone</td>
+</tr>
+<tr>
+<td><strong>Lower Volatility Band</strong></td>
+<td>SMA(RSI, 34) − 1.6185 × StdDev(RSI, 34)</td>
+<td>—</td>
+<td>Dynamic oversold zone</td>
+</tr>
+<tr>
+<td><strong>Market Base Line</strong> (Mid)</td>
+<td>(Upper + Lower) / 2</td>
+<td>—</td>
+<td>Neutral center of volatility bands</td>
+</tr>
+</tbody>
 </table>
-
 <p>
   The 1.6185 multiplier on the standard deviation creates a channel that adapts to RSI volatility.
   When RSI is compressed, the bands tighten; when RSI swings widely, the bands expand.
 </p>
-
 <h3>SharkFin Signal Detection</h3>
 <p>
   The indicator doesn't simply show trend direction. It detects a very specific pattern called a <strong>"SharkFin"</strong>
-  &mdash; a rapid RSI cross of the volatility band boundary that signals an extreme momentum shift.
+  — a rapid RSI cross of the volatility band boundary that signals an extreme momentum shift.
   The TDI column is recalculated every time a new bar forms on the <code>TimeFrameTDI</code> (default M15).
 </p>
-
 <h4 style="color:var(--green);">SharkFin UP (Bullish Recovery)</h4>
 <div class="flow">
-  <div class="flow-step">Bar 1: Green Line <strong>&gt;</strong> Lower Band</div>
-  <span class="flow-arrow">&rarr;</span>
-  <div class="flow-step">Bar 2: Green Line <strong>&le;</strong> Lower Band</div>
-  <span class="flow-arrow">&rarr;</span>
-  <div class="flow-step">Bars 3&ndash;4: Green Line was <strong>&lt;</strong> Market Base Line (Mid)</div>
-  <span class="flow-arrow">=</span>
-  <div class="flow-step flow-yes" style="font-weight:bold;">UP signal confirmed</div>
+<div class="flow-step">Bar 1: Green Line <strong>&gt;</strong> Lower Band</div>
+<span class="flow-arrow">→</span>
+<div class="flow-step">Bar 2: Green Line <strong>≤</strong> Lower Band</div>
+<span class="flow-arrow">→</span>
+<div class="flow-step">Bars 3–4: Green Line was <strong>&lt;</strong> Market Base Line (Mid)</div>
+<span class="flow-arrow">=</span>
+<div class="flow-step flow-yes" style="font-weight:bold;">UP signal confirmed</div>
 </div>
 <p><strong>In plain English:</strong></p>
 <ol>
-  <li>The smoothed RSI (Green Line) was <em>below the Market Base Line</em> a few bars back, indicating a weak/oversold state.</li>
-  <li>It then <em>dipped below the Lower Volatility Band</em> (extreme oversold).</li>
-  <li>On the most recent completed bar, it <em>recovered back above the Lower Band</em>.</li>
+<li>The smoothed RSI (Green Line) was <em>below the Market Base Line</em> a few bars back, indicating a weak/oversold state.</li>
+<li>It then <em>dipped below the Lower Volatility Band</em> (extreme oversold).</li>
+<li>On the most recent completed bar, it <em>recovered back above the Lower Band</em>.</li>
 </ol>
 <p>
   This "dip-and-recover" is the SharkFin shape. It suggests that selling pressure was exhausted and momentum
-  is starting to reverse upward. The extra lookback check (bars 3&ndash;4 below the midline) filters out
+  is starting to reverse upward. The extra lookback check (bars 3–4 below the midline) filters out
   false signals that occur when RSI was already strong.
 </p>
-
 <div class="box box-warn">
-  <strong>Invalidation</strong>
-  If looking back at bars 3&ndash;4 the Green Line was already above the Lower Band (i.e., RSI never truly came from a weak position),
+<strong>Invalidation</strong>
+  If looking back at bars 3–4 the Green Line was already above the Lower Band (i.e., RSI never truly came from a weak position),
   the signal is discarded (<code>res = -1</code>). The indicator requires that the RSI was genuinely oversold, not merely fluctuating
   near the band edge.
 </div>
-
 <h4 style="color:var(--red);">SharkFin DN (Bearish Crash)</h4>
 <div class="flow">
-  <div class="flow-step">Bar 1: Green Line <strong>&le;</strong> Lower Band</div>
-  <span class="flow-arrow">&rarr;</span>
-  <div class="flow-step">Bar 2: Green Line <strong>&ge;</strong> Lower Band</div>
-  <span class="flow-arrow">&rarr;</span>
-  <div class="flow-step">Bars 3&ndash;4: Green Line was <strong>&gt;</strong> Upper Band</div>
-  <span class="flow-arrow">=</span>
-  <div class="flow-step flow-no" style="font-weight:bold;">DN signal confirmed</div>
+<div class="flow-step">Bar 1: Green Line <strong>≤</strong> Lower Band</div>
+<span class="flow-arrow">→</span>
+<div class="flow-step">Bar 2: Green Line <strong>≥</strong> Lower Band</div>
+<span class="flow-arrow">→</span>
+<div class="flow-step">Bars 3–4: Green Line was <strong>&gt;</strong> Upper Band</div>
+<span class="flow-arrow">=</span>
+<div class="flow-step flow-no" style="font-weight:bold;">DN signal confirmed</div>
 </div>
 <p><strong>In plain English:</strong></p>
 <ol>
-  <li>The smoothed RSI was <em>above the Upper Volatility Band</em> a few bars back (overbought/extreme strength).</li>
-  <li>It was still above the Lower Band on bar 2.</li>
-  <li>On bar 1, it has <em>crashed below the Lower Band</em> (from overbought all the way to oversold in a few bars).</li>
+<li>The smoothed RSI was <em>above the Upper Volatility Band</em> a few bars back (overbought/extreme strength).</li>
+<li>It was still above the Lower Band on bar 2.</li>
+<li>On bar 1, it has <em>crashed below the Lower Band</em> (from overbought all the way to oversold in a few bars).</li>
 </ol>
 <p>
-  This represents a dramatic momentum collapse &mdash; price went from extreme strength to extreme weakness
+  This represents a dramatic momentum collapse — price went from extreme strength to extreme weakness
   very quickly. The "sharkfin" shape in this case is the sharp peak followed by the cliff drop.
   This often signals the start of a strong bearish leg.
 </p>
-
 <div class="box box-info">
-  <strong>Why check the Upper Band?</strong>
-  The bars 3&ndash;4 lookback verifies the RSI came from overbought territory (above the upper band).
-  A simple drop below the lower band could just be normal oscillation &mdash; but a drop from <em>above the upper band
-  to below the lower band</em> in 3&ndash;4 bars is exceptional and much more significant.
+<strong>Why check the Upper Band?</strong>
+  The bars 3–4 lookback verifies the RSI came from overbought territory (above the upper band).
+  A simple drop below the lower band could just be normal oscillation — but a drop from <em>above the upper band
+  to below the lower band</em> in 3–4 bars is exceptional and much more significant.
 </div>
-
 <h3>Signal Lifecycle</h3>
 <ol>
-  <li>The TDI is only recalculated when a <strong>new bar</strong> forms on <code>TimeFrameTDI</code> (tracked via <code>_LastTime[]</code>). This prevents mid-bar noise.</li>
-  <li>Once a signal fires ("UP" or "DN"), it is <strong>displayed in the panel cell</strong> and <strong>persists</strong> until the next TDI recalculation produces a different result or an empty state.</li>
-  <li>If the <a href="#trend-filter">Trend Filter</a> is active, the signal is only shown when confluence conditions are met.</li>
-  <li>Alerts (screen + push) fire exactly once per new signal when <code>zz != -1</code> (the signal just formed on this calculation cycle, not carried over).</li>
+<li>The TDI is only recalculated when a <strong>new bar</strong> forms on <code>TimeFrameTDI</code> (tracked via <code>_LastTime[]</code>). This prevents mid-bar noise.</li>
+<li>Once a signal fires ("UP" or "DN"), it is <strong>displayed in the panel cell</strong> and <strong>persists</strong> until the next TDI recalculation produces a different result or an empty state.</li>
+<li>If the <a href="#trend-filter">Trend Filter</a> is active, the signal is only shown when confluence conditions are met.</li>
+<li>Alerts (screen + push) fire exactly once per new signal when <code>zz != -1</code> (the signal just formed on this calculation cycle, not carried over).</li>
 </ol>
-
 <h3>TDI Configuration Parameters</h3>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>TimeFrameTDI</td><td>M15</td><td>Timeframe on which TDI is calculated</td></tr>
-    <tr><td>InpPeriodRSI</td><td>13</td><td>Base RSI period</td></tr>
-    <tr><td>InpAppliedPriceRSI</td><td>Close</td><td>Price used for RSI</td></tr>
-    <tr><td>InpPeriodVolBand</td><td>34</td><td>Period for the SMA and StdDev of RSI (volatility bands)</td></tr>
-    <tr><td>InpPeriodSmRSI</td><td>2</td><td>Fast smoothing of RSI (Green Line)</td></tr>
-    <tr><td>InpMethodSmRSI</td><td>SMA</td><td>Smoothing method for Green Line</td></tr>
-    <tr><td>InpPeriodSmSig</td><td>7</td><td>Slow smoothing of RSI (Signal Line)</td></tr>
-    <tr><td>InpMethodSmSig</td><td>SMA</td><td>Smoothing method for Signal Line</td></tr>
-    <tr><td>InpOverbought</td><td>68</td><td>Static overbought reference level (for TDI chart overlay, not SharkFin logic)</td></tr>
-    <tr><td>InpOversold</td><td>32</td><td>Static oversold reference level</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>TimeFrameTDI</td><td>M15</td><td>Timeframe on which TDI is calculated</td></tr>
+<tr><td>InpPeriodRSI</td><td>13</td><td>Base RSI period</td></tr>
+<tr><td>InpAppliedPriceRSI</td><td>Close</td><td>Price used for RSI</td></tr>
+<tr><td>InpPeriodVolBand</td><td>34</td><td>Period for the SMA and StdDev of RSI (volatility bands)</td></tr>
+<tr><td>InpPeriodSmRSI</td><td>2</td><td>Fast smoothing of RSI (Green Line)</td></tr>
+<tr><td>InpMethodSmRSI</td><td>SMA</td><td>Smoothing method for Green Line</td></tr>
+<tr><td>InpPeriodSmSig</td><td>7</td><td>Slow smoothing of RSI (Signal Line)</td></tr>
+<tr><td>InpMethodSmSig</td><td>SMA</td><td>Smoothing method for Signal Line</td></tr>
+<tr><td>InpOverbought</td><td>68</td><td>Static overbought reference level (for TDI chart overlay, not SharkFin logic)</td></tr>
+<tr><td>InpOversold</td><td>32</td><td>Static oversold reference level</td></tr>
+</tbody>
 </table>
-
 <!-- ============================================================ -->
 <!--                     TREND FILTER                             -->
 <!-- ============================================================ -->
@@ -928,247 +926,234 @@
   <code>TrendFilter = true</code>, a TDI signal must align with other dashboard columns to be displayed.
   Three sub-filters can be independently enabled:
 </p>
-
 <table>
-  <thead><tr><th>Filter</th><th>Default</th><th>UP signal requires</th><th>DN signal requires</th></tr></thead>
-  <tbody>
-    <tr>
-      <td><code>TrendFilter1</code></td>
-      <td>true</td>
-      <td>PFL + APL + TDI UP</td>
-      <td>PFH + APH + TDI DN</td>
-    </tr>
-    <tr>
-      <td><code>TrendFilter2</code></td>
-      <td>false</td>
-      <td>PFL + TDI UP</td>
-      <td>PFH + TDI DN</td>
-    </tr>
-    <tr>
-      <td><code>TrendFilter3</code></td>
-      <td>true</td>
-      <td>APL + TDI UP</td>
-      <td>APH + TDI DN</td>
-    </tr>
-  </tbody>
+<thead><tr><th>Filter</th><th>Default</th><th>UP signal requires</th><th>DN signal requires</th></tr></thead>
+<tbody>
+<tr>
+<td><code>TrendFilter1</code></td>
+<td>true</td>
+<td>PFL + APL + TDI UP</td>
+<td>PFH + APH + TDI DN</td>
+</tr>
+<tr>
+<td><code>TrendFilter2</code></td>
+<td>false</td>
+<td>PFL + TDI UP</td>
+<td>PFH + TDI DN</td>
+</tr>
+<tr>
+<td><code>TrendFilter3</code></td>
+<td>true</td>
+<td>APL + TDI UP</td>
+<td>APH + TDI DN</td>
+</tr>
+</tbody>
 </table>
-
 <p>
   If <strong>any</strong> of the enabled filters passes, the signal is shown. If <strong>all</strong> three
   sub-filters are disabled, TDI signals pass through unfiltered regardless of the master <code>TrendFilter</code> setting.
 </p>
-
 <div class="box box-tip">
-  <strong>Recommended Setup</strong>
+<strong>Recommended Setup</strong>
   The defaults (<code>TrendFilter1 = true</code>, <code>TrendFilter3 = true</code>) provide strong confluence:
   a TDI SharkFin UP only appears when the H1 trend already has a confirmed PFL <em>and/or</em> the M15 timeframe
   shows an APL. This dramatically reduces noise and focuses attention on high-probability setups.
 </div>
-
 <!-- ============================================================ -->
 <!--                     CONFIGURATION                            -->
 <!-- ============================================================ -->
-<h2 id="params-general">Configuration &mdash; General Parameters</h2>
+<h2 id="params-general">Configuration — General Parameters</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>SymbolStr1</td><td>14 pairs (AUD..EUR)</td><td>First set of symbols, comma-separated</td></tr>
-    <tr><td>SymbolStr2</td><td>14 pairs (EUR..JPY)</td><td>Second set of symbols, comma-separated</td></tr>
-    <tr><td>AdrPeriod</td><td>15</td><td>Number of daily bars used to calculate ADR</td></tr>
-    <tr><td>AdrMultiplier</td><td>3.0</td><td>ADR multiple that triggers the MAX alert</td></tr>
-    <tr><td>AdrMultiplierRT</td><td>2.5</td><td>ADR multiple that highlights the RT column</td></tr>
-    <tr><td>ClosePercent</td><td>75</td><td>Daily candle close threshold (%) for DC column</td></tr>
-    <tr><td>LookBackDays</td><td>5</td><td>Lookback window for certain day-level checks</td></tr>
-    <tr><td>Prefix</td><td>"AMD"</td><td>Text prefix added to alert messages</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>SymbolStr1</td><td>14 pairs (AUD..EUR)</td><td>First set of symbols, comma-separated</td></tr>
+<tr><td>SymbolStr2</td><td>14 pairs (EUR..JPY)</td><td>Second set of symbols, comma-separated</td></tr>
+<tr><td>AdrPeriod</td><td>15</td><td>Number of daily bars used to calculate ADR</td></tr>
+<tr><td>AdrMultiplier</td><td>3.0</td><td>ADR multiple that triggers the MAX alert</td></tr>
+<tr><td>AdrMultiplierRT</td><td>2.5</td><td>ADR multiple that highlights the RT column</td></tr>
+<tr><td>ClosePercent</td><td>75</td><td>Daily candle close threshold (%) for DC column</td></tr>
+<tr><td>LookBackDays</td><td>5</td><td>Lookback window for certain day-level checks</td></tr>
+<tr><td>Prefix</td><td>"AMD"</td><td>Text prefix added to alert messages</td></tr>
+</tbody>
 </table>
-
 <h2 id="params-ma">Moving Average &amp; Timeframes</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>TimeFrame</td><td>H1</td><td>Primary timeframe for trend &amp; PF</td></tr>
-    <tr><td>TimeFrame2</td><td>M15</td><td>Secondary timeframe for IDC (APH/APL) &amp; 50-M15</td></tr>
-    <tr><td>MaMethod</td><td>EMA</td><td>Moving average method</td></tr>
-    <tr><td>MaMode</td><td>Close</td><td>Applied price</td></tr>
-    <tr><td>MaShift</td><td>0</td><td>MA shift</td></tr>
-    <tr><td>FastMaPeriod</td><td>13</td><td>Fast MA period</td></tr>
-    <tr><td>SlowMaPeriod</td><td>50</td><td>Slow MA period</td></tr>
-    <tr><td>SendPushPf</td><td>true</td><td>Send push notification when a new PF forms</td></tr>
-    <tr><td>PFH_LHistory</td><td>1000</td><td>How many bars back to scan for historical PFH/PFL labels</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>TimeFrame</td><td>H1</td><td>Primary timeframe for trend &amp; PF</td></tr>
+<tr><td>TimeFrame2</td><td>M15</td><td>Secondary timeframe for IDC (APH/APL) &amp; 50-M15</td></tr>
+<tr><td>MaMethod</td><td>EMA</td><td>Moving average method</td></tr>
+<tr><td>MaMode</td><td>Close</td><td>Applied price</td></tr>
+<tr><td>MaShift</td><td>0</td><td>MA shift</td></tr>
+<tr><td>FastMaPeriod</td><td>13</td><td>Fast MA period</td></tr>
+<tr><td>SlowMaPeriod</td><td>50</td><td>Slow MA period</td></tr>
+<tr><td>SendPushPf</td><td>true</td><td>Send push notification when a new PF forms</td></tr>
+<tr><td>PFH_LHistory</td><td>1000</td><td>How many bars back to scan for historical PFH/PFL labels</td></tr>
+</tbody>
 </table>
-
 <h2 id="params-div">RSI Divergence Parameters</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>ShowDivergence</td><td>true</td><td>Enable divergence scanning</td></tr>
-    <tr><td>AdrMultiplierDiv</td><td>2.7</td><td>Minimum RT ADR multiple before divergence is checked</td></tr>
-    <tr><td>RsiTimeFrameDiv</td><td>H1</td><td>Timeframe for RSI divergence</td></tr>
-    <tr><td>RsiPeriodDiv</td><td>13</td><td>RSI period for divergence</td></tr>
-    <tr><td>RsiPrice</td><td>Close</td><td>Applied price for RSI</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>ShowDivergence</td><td>true</td><td>Enable divergence scanning</td></tr>
+<tr><td>AdrMultiplierDiv</td><td>2.7</td><td>Minimum RT ADR multiple before divergence is checked</td></tr>
+<tr><td>RsiTimeFrameDiv</td><td>H1</td><td>Timeframe for RSI divergence</td></tr>
+<tr><td>RsiPeriodDiv</td><td>13</td><td>RSI period for divergence</td></tr>
+<tr><td>RsiPrice</td><td>Close</td><td>Applied price for RSI</td></tr>
+</tbody>
 </table>
-
 <h2 id="params-stophunt">Stop Hunt &amp; Daily Range</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>ShowDailyRange</td><td>true</td><td>Enable the DR column</td></tr>
-    <tr><td>MaxRange</td><td>50</td><td>Max initial-range width (pips) to qualify as a stop-hunt setup</td></tr>
-    <tr><td>MinDistance</td><td>10</td><td>Minimum pip penetration beyond the range</td></tr>
-    <tr><td>MaxDistance</td><td>50</td><td>Maximum pip penetration beyond the range</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>ShowDailyRange</td><td>true</td><td>Enable the DR column</td></tr>
+<tr><td>MaxRange</td><td>50</td><td>Max initial-range width (pips) to qualify as a stop-hunt setup</td></tr>
+<tr><td>MinDistance</td><td>10</td><td>Minimum pip penetration beyond the range</td></tr>
+<tr><td>MaxDistance</td><td>50</td><td>Maximum pip penetration beyond the range</td></tr>
+</tbody>
 </table>
-
 <h2 id="params-breaker">Breaker Block Parameters</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>SendBreakerAlert</td><td>true</td><td>Show screen alerts for breaker events</td></tr>
-    <tr><td>SendBreakerNotif</td><td>true</td><td>Send push notifications for breaker events</td></tr>
-    <tr><td>BreakerHistory</td><td>1000</td><td>How many bars back to scan for breakers</td></tr>
-    <tr><td>ShowAllBreakers</td><td>false</td><td>If true, keep all historical breaker rectangles on chart</td></tr>
-    <tr><td>ShowBreaker1</td><td>true</td><td>Enable Breaker 1</td></tr>
-    <tr><td>BreakerTF1</td><td>M15</td><td>Timeframe for Breaker 1</td></tr>
-    <tr><td>BuyBreakerClr1</td><td>Green</td><td>Color for buy breakers (TF1)</td></tr>
-    <tr><td>SellBreakerClr1</td><td>Red</td><td>Color for sell breakers (TF1)</td></tr>
-    <tr><td>ShowBreaker2</td><td>true</td><td>Enable Breaker 2</td></tr>
-    <tr><td>BreakerTF2</td><td>H4</td><td>Timeframe for Breaker 2</td></tr>
-    <tr><td>BuyBreakerClr2</td><td>Dark Green</td><td>Color for buy breakers (TF2)</td></tr>
-    <tr><td>SellBreakerClr2</td><td>Dark Red</td><td>Color for sell breakers (TF2)</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>SendBreakerAlert</td><td>true</td><td>Show screen alerts for breaker events</td></tr>
+<tr><td>SendBreakerNotif</td><td>true</td><td>Send push notifications for breaker events</td></tr>
+<tr><td>BreakerHistory</td><td>1000</td><td>How many bars back to scan for breakers</td></tr>
+<tr><td>ShowAllBreakers</td><td>false</td><td>If true, keep all historical breaker rectangles on chart</td></tr>
+<tr><td>ShowBreaker1</td><td>true</td><td>Enable Breaker 1</td></tr>
+<tr><td>BreakerTF1</td><td>M15</td><td>Timeframe for Breaker 1</td></tr>
+<tr><td>BuyBreakerClr1</td><td>Green</td><td>Color for buy breakers (TF1)</td></tr>
+<tr><td>SellBreakerClr1</td><td>Red</td><td>Color for sell breakers (TF1)</td></tr>
+<tr><td>ShowBreaker2</td><td>true</td><td>Enable Breaker 2</td></tr>
+<tr><td>BreakerTF2</td><td>H4</td><td>Timeframe for Breaker 2</td></tr>
+<tr><td>BuyBreakerClr2</td><td>Dark Green</td><td>Color for buy breakers (TF2)</td></tr>
+<tr><td>SellBreakerClr2</td><td>Dark Red</td><td>Color for sell breakers (TF2)</td></tr>
+</tbody>
 </table>
-
 <h2 id="params-alerts">Alerts &amp; Notifications</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>ShowAlert</td><td>true</td><td>Screen alert when a pair reaches ADR MAX</td></tr>
-    <tr><td>SendNotif</td><td>true</td><td>Push notification for ADR MAX</td></tr>
-    <tr><td>ShowShAlert</td><td>true</td><td>Screen alert for TDI SharkFin signals</td></tr>
-    <tr><td>SendShNotif</td><td>true</td><td>Push notification for TDI SharkFin signals</td></tr>
-    <tr><td>ShowLines</td><td>true</td><td>Draw ADR level lines on chart</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>ShowAlert</td><td>true</td><td>Screen alert when a pair reaches ADR MAX</td></tr>
+<tr><td>SendNotif</td><td>true</td><td>Push notification for ADR MAX</td></tr>
+<tr><td>ShowShAlert</td><td>true</td><td>Screen alert for TDI SharkFin signals</td></tr>
+<tr><td>SendShNotif</td><td>true</td><td>Push notification for TDI SharkFin signals</td></tr>
+<tr><td>ShowLines</td><td>true</td><td>Draw ADR level lines on chart</td></tr>
+</tbody>
 </table>
-
 <h2 id="params-bands">ATR Bands Parameters</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>LookBack</td><td>500</td><td>Maximum bars for band calculation (0 = disabled)</td></tr>
-    <tr><td>ShowBands</td><td>true</td><td>Draw ATR bands on startup</td></tr>
-    <tr><td>Method</td><td>LWMA</td><td>Moving average type for the band center</td></tr>
-    <tr><td>Lenght</td><td>61</td><td>Period for the center MA</td></tr>
-    <tr><td>Source</td><td>Close</td><td>Price type for the center MA</td></tr>
-    <tr><td>ATRPeriodBack</td><td>110</td><td>ATR period</td></tr>
-    <tr><td>ATRMultiplier</td><td>2.8</td><td>ATR multiplier for band width</td></tr>
-    <tr><td>colorUpperBands</td><td>Blue</td><td>Upper band color</td></tr>
-    <tr><td>colorMiddleBands</td><td>Aqua</td><td>Middle line color</td></tr>
-    <tr><td>colorLowerBands</td><td>Blue</td><td>Lower band color</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>LookBack</td><td>500</td><td>Maximum bars for band calculation (0 = disabled)</td></tr>
+<tr><td>ShowBands</td><td>true</td><td>Draw ATR bands on startup</td></tr>
+<tr><td>Method</td><td>LWMA</td><td>Moving average type for the band center</td></tr>
+<tr><td>Lenght</td><td>61</td><td>Period for the center MA</td></tr>
+<tr><td>Source</td><td>Close</td><td>Price type for the center MA</td></tr>
+<tr><td>ATRPeriodBack</td><td>110</td><td>ATR period</td></tr>
+<tr><td>ATRMultiplier</td><td>2.8</td><td>ATR multiplier for band width</td></tr>
+<tr><td>colorUpperBands</td><td>Blue</td><td>Upper band color</td></tr>
+<tr><td>colorMiddleBands</td><td>Aqua</td><td>Middle line color</td></tr>
+<tr><td>colorLowerBands</td><td>Blue</td><td>Lower band color</td></tr>
+</tbody>
 </table>
-
 <h2 id="params-tdi">TDI Parameters</h2>
 <p>See the <a href="#tdi-deep">TDI Deep Dive</a> section for the full parameter table and explanation.</p>
-
 <h2 id="params-visual">Visual &amp; Panel Parameters</h2>
 <table class="param-table">
-  <thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td>X</td><td>0</td><td>Panel X offset from left edge</td></tr>
-    <tr><td>Y</td><td>30</td><td>Panel Y offset from top edge</td></tr>
-    <tr><td>H</td><td>22</td><td>Cell height in pixels</td></tr>
-    <tr><td>ChangeSymbol</td><td>true</td><td>Allow clicking symbol names to switch chart</td></tr>
-    <tr><td>Corner</td><td>Right Upper</td><td>Corner anchor for the ADR box panel</td></tr>
-    <tr><td>Adr1BoxColor</td><td>DodgerBlue</td><td>Color of 1-ADR measurement boxes</td></tr>
-    <tr><td>Adr3BoxColor</td><td>Crimson</td><td>Color of 3-ADR measurement boxes</td></tr>
-    <tr><td>ChartOnForeground</td><td>false</td><td>Set chart foreground mode</td></tr>
-  </tbody>
+<thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>X</td><td>0</td><td>Panel X offset from left edge</td></tr>
+<tr><td>Y</td><td>30</td><td>Panel Y offset from top edge</td></tr>
+<tr><td>H</td><td>22</td><td>Cell height in pixels</td></tr>
+<tr><td>ChangeSymbol</td><td>true</td><td>Allow clicking symbol names to switch chart</td></tr>
+<tr><td>Corner</td><td>Right Upper</td><td>Corner anchor for the ADR box panel</td></tr>
+<tr><td>Adr1BoxColor</td><td>DodgerBlue</td><td>Color of 1-ADR measurement boxes</td></tr>
+<tr><td>Adr3BoxColor</td><td>Crimson</td><td>Color of 3-ADR measurement boxes</td></tr>
+<tr><td>ChartOnForeground</td><td>false</td><td>Set chart foreground mode</td></tr>
+</tbody>
 </table>
-
 <!-- ============================================================ -->
 <!--                     REFERENCE                                -->
 <!-- ============================================================ -->
 <h2 id="panel-buttons">Panel Buttons Reference</h2>
 <table>
-  <thead><tr><th>Button</th><th>Location</th><th>Action</th></tr></thead>
-  <tbody>
-    <tr><td><strong>MIN / MAX</strong></td><td>Top-left of panel</td><td>Minimize or restore the entire dashboard</td></tr>
-    <tr><td><strong>1 ADR</strong></td><td>Bottom-right panel</td><td>Place a 1&times;ADR rectangle on the chart</td></tr>
-    <tr><td><strong>3 ADR</strong></td><td>Bottom-right panel</td><td>Place a 3&times;ADR rectangle on the chart</td></tr>
-    <tr><td><strong>r</strong> (red X)</td><td>Next to 1/3 ADR</td><td>Remove the last placed ADR box</td></tr>
-    <tr><td><strong>H Bands / S Bands</strong></td><td>Bottom-right panel</td><td>Toggle ATR bands visibility</td></tr>
-    <tr><td><strong>H old PFHL / S old PFHL</strong></td><td>Bottom-right panel</td><td>Toggle historical PFH/PFL labels on chart</td></tr>
-    <tr><td><strong>BR M15 / BR H4</strong> (header)</td><td>Panel header row</td><td>Toggle breaker column visibility</td></tr>
-    <tr><td><strong>Symbol name</strong></td><td>Each row</td><td>Switch chart to that symbol</td></tr>
-  </tbody>
+<thead><tr><th>Button</th><th>Location</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><strong>MIN / MAX</strong></td><td>Top-left of panel</td><td>Minimize or restore the entire dashboard</td></tr>
+<tr><td><strong>1 ADR</strong></td><td>Bottom-right panel</td><td>Place a 1×ADR rectangle on the chart</td></tr>
+<tr><td><strong>3 ADR</strong></td><td>Bottom-right panel</td><td>Place a 3×ADR rectangle on the chart</td></tr>
+<tr><td><strong>r</strong> (red X)</td><td>Next to 1/3 ADR</td><td>Remove the last placed ADR box</td></tr>
+<tr><td><strong>H Bands / S Bands</strong></td><td>Bottom-right panel</td><td>Toggle ATR bands visibility</td></tr>
+<tr><td><strong>H old PFHL / S old PFHL</strong></td><td>Bottom-right panel</td><td>Toggle historical PFH/PFL labels on chart</td></tr>
+<tr><td><strong>BR M15 / BR H4</strong> (header)</td><td>Panel header row</td><td>Toggle breaker column visibility</td></tr>
+<tr><td><strong>Symbol name</strong></td><td>Each row</td><td>Switch chart to that symbol</td></tr>
+</tbody>
 </table>
-
 <h2 id="color-key">Color Key</h2>
 <table>
-  <thead><tr><th>Color</th><th>Meaning</th></tr></thead>
-  <tbody>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#1c8a59;border-radius:3px;vertical-align:middle;"></span> Green</td><td>Bullish signal, buy-side event</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#15661d;border-radius:3px;vertical-align:middle;"></span> Dark Green</td><td>Strong/historical bullish (PF &gt; 2 days, H4 buy breaker)</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#cc2323;border-radius:3px;vertical-align:middle;"></span> Red</td><td>Bearish signal, sell-side event</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#911313;border-radius:3px;vertical-align:middle;"></span> Dark Red</td><td>Strong/historical bearish (PF &gt; 2 days, H4 sell breaker)</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#376b87;border-radius:3px;vertical-align:middle;"></span> Blue</td><td>ADR MAX threshold reached</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#005987;border-radius:3px;vertical-align:middle;"></span> Dark Blue</td><td>ADR RT threshold reached, IDC RT value</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#3f4d5a;border-radius:3px;vertical-align:middle;"></span> Grey</td><td>Default / neutral / no signal</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#ffd700;border-radius:3px;vertical-align:middle;"></span> Gold</td><td>Active symbol highlight, header buttons</td></tr>
-    <tr><td><span style="display:inline-block;width:16px;height:16px;background:#c0c0c0;border-radius:3px;vertical-align:middle;"></span> Silver</td><td>N.C.P / counter-trend daily candle</td></tr>
-  </tbody>
+<thead><tr><th>Color</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#1c8a59;border-radius:3px;vertical-align:middle;"></span> Green</td><td>Bullish signal, buy-side event</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#15661d;border-radius:3px;vertical-align:middle;"></span> Dark Green</td><td>Strong/historical bullish (PF &gt; 2 days, H4 buy breaker)</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#cc2323;border-radius:3px;vertical-align:middle;"></span> Red</td><td>Bearish signal, sell-side event</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#911313;border-radius:3px;vertical-align:middle;"></span> Dark Red</td><td>Strong/historical bearish (PF &gt; 2 days, H4 sell breaker)</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#376b87;border-radius:3px;vertical-align:middle;"></span> Blue</td><td>ADR MAX threshold reached</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#005987;border-radius:3px;vertical-align:middle;"></span> Dark Blue</td><td>ADR RT threshold reached, IDC RT value</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#3f4d5a;border-radius:3px;vertical-align:middle;"></span> Grey</td><td>Default / neutral / no signal</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#ffd700;border-radius:3px;vertical-align:middle;"></span> Gold</td><td>Active symbol highlight, header buttons</td></tr>
+<tr><td><span style="display:inline-block;width:16px;height:16px;background:#c0c0c0;border-radius:3px;vertical-align:middle;"></span> Silver</td><td>N.C.P / counter-trend daily candle</td></tr>
+</tbody>
 </table>
-
 <h2 id="faq">FAQ &amp; Troubleshooting</h2>
-
 <h4>The panel is empty or some symbols are missing</h4>
-<p>
-  Verify that the symbol names in <code>SymbolStr1</code> / <code>SymbolStr2</code> exactly match your broker's
-  naming convention. Some brokers use suffixes like <code>.i</code>, <code>.m</code>, or <code>_</code>.
-  Only symbols available in your Market Watch will be loaded.
-</p>
-
+<p>In the earlier layout use exact broker names in SymbolStr1 and SymbolStr2. If your build offers Quote suffix, see the automatic resolution exercise above. Verify the actual feed in Market Watch.</p>
 <h4>The indicator takes a long time to load</h4>
 <p>
   On first attach, it must download H1, M15, H4, and D1 history for every symbol. Reduce the symbol count
   or lower <code>BreakerHistory</code> / <code>PFH_LHistory</code> to speed things up.
 </p>
-
 <h4>TDI column is always empty</h4>
 <p>
   Check that the <code>TimeFrameTDI</code> data is available for all symbols. If you have Trend Filter enabled
   and the conditions aren't met, signals will be suppressed. Try setting <code>TrendFilter = false</code> temporarily to confirm TDI is generating signals.
 </p>
-
 <h4>Breaker columns show nothing</h4>
 <p>
   Breaker columns are toggleable. Click the <strong>BR</strong> header button to activate them. The header
   background changes from grey (off) to gold (on).
 </p>
-
 <h4>ADR boxes don't appear</h4>
 <p>
   The boxes are placed at the current price level and may be off-screen if the chart is zoomed to a different
   time range. Scroll to the current bar or use the bottom-right panel's <strong>r</strong> button to clear
   and re-place them.
 </p>
-
 <h4>Push notifications not arriving</h4>
 <p>
-  Ensure push notifications are configured in your terminal under <em>Tools &rarr; Options &rarr; Notifications</em>
+  Ensure push notifications are configured in your terminal under <em>Tools → Options → Notifications</em>
   with your MetaQuotes ID. The indicator uses <code>SendNotification()</code> which requires this setup.
 </p>
-
 <div style="margin-top:60px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:0.82rem; text-align:center;">
-  Advanced Market Maker Dashboard · MT4 &amp; MT5 v1.3 &mdash; Copyright &copy; 2026 G-Labs &mdash;
+  Advanced Market Maker Dashboard · MT4 &amp; MT5 v1.3 — Copyright © 2026 G-Labs —
   <a href="https://www.g-labs.software" target="_blank">www.g-labs.software</a>
 </div>
-
 </main>
 </div>
-
-</body>
+<script>
+(()=>{const g=document.querySelector('#fieldbook');if(!g)return;
+const t=g.querySelector('.af-index input'),rows=[...g.querySelectorAll('.af-index tbody tr')];function filter(){let n=0;for(let r of rows){r.hidden=!t.value.trim().toLowerCase().split(/\s+/).every(w=>r.textContent.toLowerCase().includes(w));if(!r.hidden)n++}g.querySelector('.af-index output').textContent=n? n+' matching settings':'No matches. Try a shorter word or check the edition.'}
+t.oninput=filter;filter();
+function open(){if(location.hash==='#settings-lookup')g.querySelector('.af-index').open=true}window.addEventListener('hashchange',open);open();
+g.querySelectorAll('.af-test').forEach(card=>{
+let out=card.querySelector('output'),ins=[...card.querySelectorAll('input,select')],run=()=>{if(ins.some(x=>x.value===''||!x.validity.valid)){out.textContent='Complete each box using the range shown.';return}
+let [a,b,c,d]=ins.map(e=>Number(e.value)),f=n=>Number(n).toFixed(5),pct=n=>Number(n).toFixed(1)+'%',s='';
+switch(card.dataset.test){
+case 'tm':s='Preferred size before fitting or rounding is '+pct(a*b*c/10000)+' wide and '+pct(a*b*d/10000)+' high, relative to the design. If controls overlap, lower the global scale first.';break;
+case 'se':s=a<=b?'The high must exceed the low.': 'Midpoint '+((a+b)/2).toFixed(6)+'   •   Width '+((a-b)*10000).toFixed(1)+' pips. From the marker, TP1 '+f(c+d*(a-b))+'   •   TP2 '+f(c+d*2*(a-b))+'.';break;
+case 'am':s=b>0?'Maximum '+(a/b).toFixed(2)+' ADR   •   Current '+(c/b).toFixed(2)+' ADR   •   Given back '+((a-c)/b).toFixed(2)+' ADR.':'';if(c>a)s='The current move cannot exceed the maximum measured over the same window.';break;
+case 'ml':s='SL '+f(a-d*b/10000)+'   •   ML1 '+f(a+d*b*c/10000)+'   •   ML2 '+f(a+d*2*b*c/10000)+'   •   ML3 '+f(a+d*3*b*c/10000)+'.';break;
+case 'co':s=a<=b?'Choose a swing high above the low.':c>a?'Above the selected high. Check the study’s break label and bar time.':c<b?'Below the selected low. Check the study’s break label and bar time.':'Inside or at the edge of the example range. A wick or touch alone does not answer this close-based exercise.';break;}
+out.textContent=s};ins.forEach(e=>e.oninput=run);run()})
+})();</script><script>function openGuideLookup(){if(location.hash==='#settings-lookup'){const d=document.getElementById('settings-lookup');d.open=true;d.scrollIntoView()}}window.addEventListener('hashchange',openGuideLookup);window.addEventListener('load',openGuideLookup)</script></body>
 </html>

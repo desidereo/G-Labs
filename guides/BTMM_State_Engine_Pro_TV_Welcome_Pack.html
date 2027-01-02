@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>BTMM State Engine Pro — TradingView Welcome Pack</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -664,1235 +665,1194 @@ body{margin:0;background:#081827}#archive{max-width:1180px;margin:auto;backgroun
 #tv27 #walk .glx figcaption,#tv27 #walk .glx .note li{color:#e3f0fc;font:16px/1.55 system-ui,sans-serif;margin:0 0 8px}
 #tv27 #walk .glx .note li{margin:0 0 14px}
 #tv27 #walk .glx a{color:#92f8d9}
-</style></head><body>
+</style><style>
+#fieldbook{--ink:#152c44;--line:#cbd9df;--mint:#00695e;--paper:#f4f8fa;--navy:#0a2239;font:normal 17px/1.63 'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-align:left;color:var(--ink);background:white;border:1px solid var(--line);border-radius:16px;max-width:1120px;min-width:0;overflow-wrap:anywhere;margin:26px auto 44px;padding:0;box-shadow:0 8px 26px #113e6010;isolation:isolate}
+#fieldbook *{box-sizing:border-box;scroll-margin-top:108px;min-width:0}
+#fieldbook :is(h2,h3,h4,p,ol,ul,li,table,details,summary,strong,b,span,small,tbody,tr,th,td,figure,div,form,label,output){background:none;box-shadow:none;position:static;margin:0;padding:0;border:0;line-height:inherit;color:inherit;font-family:inherit;text-transform:none;letter-spacing:normal;float:none;white-space:normal;width:auto;text-align:left}
+#fieldbook :is(h2,h3,h4,summary)::before,#fieldbook :is(h2,h3,h4,summary)::after{content:none}
+#fieldbook .af-head{background:var(--navy);color:white;border-radius:14px 14px 0 0;padding:clamp(19px,4.5vw,44px)}
+#fieldbook .af-tag{font-size:13px;color:#77e5cb;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#fieldbook h2{font-size:clamp(26px,3vw,40px);line-height:1.15;font-weight:730;margin:12px 0;color:white}
+#fieldbook .af-head p{color:#e0edf4;font-size:17px}
+#fieldbook .af-links{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+#fieldbook .af-links a{color:white;font-size:15px;border-radius:6px;border:1px solid #7396aa;display:block;padding:6px 11px;text-decoration:none;font-weight:550}
+#fieldbook .af-links a:hover,#fieldbook .af-links a:focus{color:#072737;background:#94f0d4}
+#fieldbook .af-part{padding:clamp(18px,4vw,38px);border-bottom:1px solid var(--line)}
+#fieldbook .af-part:last-child{border-bottom:0}
+#fieldbook .af-part .af-tag{color:var(--mint)}
+#fieldbook h3{font-size:clamp(23px,2.25vw,30px);font-weight:720;line-height:1.23;color:#0a2c43;margin:6px 0 18px}
+#fieldbook h4{font-size:19px;line-height:1.35;font-weight:700;margin:18px 0 6px;color:#00695e}
+#fieldbook p,#fieldbook li{font-size:17px;line-height:1.61;margin:8px 0 13px;padding:0;max-width:83ch}
+#fieldbook ol,#fieldbook ul{display:block;padding-left:22px;list-style-position:outside}
+#fieldbook ol{list-style-type:decimal}
+#fieldbook li{display:list-item;padding-left:6px}
+#fieldbook li::marker{font-weight:bold;color:var(--mint)}
+#fieldbook .af-part a{color:#00598f;text-decoration:underline;text-underline-offset:3px}
+#fieldbook .af-scroll{overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;width:100%;max-width:100%}
+#fieldbook table{display:table;table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px}
+#fieldbook tr{display:table-row}
+#fieldbook :is(th,td){display:table-cell;padding:11px 13px;vertical-align:top;border-bottom:1px solid #dce6eb;font-size:15px;line-height:1.45}
+#fieldbook tr:nth-child(even){background:#f4f8fa}
+#fieldbook tr[hidden]{display:none}
+#fieldbook th{color:white;background:#103650;font-weight:650}
+#fieldbook td:first-child,#fieldbook th:first-child{width:24%;font-weight:640}
+#fieldbook .af-index :is(td,th):first-child{width:46%}
+#fieldbook .af-index .af-scroll{max-height:575px}
+#fieldbook .af-index th{position:sticky;top:0}
+#fieldbook small{font-size:13px;color:#4d6074;display:block;font-family:Consolas,monospace}
+#fieldbook details{margin:15px 0 0;background:#f3f8f9;padding:16px;border-radius:10px;border-left:4px solid #078474}
+#fieldbook summary{font-size:17px;cursor:pointer;display:list-item;font-weight:650;color:#074c4b}
+#fieldbook td details{padding:2px;font-size:13px;margin:0}
+#fieldbook td summary{font-size:14px}
+#fieldbook input,#fieldbook select{appearance:auto;display:block;background:white;border-radius:7px;padding:10px;color:#122b45;font:inherit;border:1px solid #8cabbc;width:100%;max-width:100%;margin:5px 0 8px}
+#fieldbook .af-test{background:#eff6f7;padding:18px;margin:18px 0;border-radius:12px}
+#fieldbook .af-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:14px}
+#fieldbook label{font-size:14px;font-weight:650}
+#fieldbook output{display:block;color:#064e50;font-weight:650;padding:10px 0}
+#fieldbook .af-diagram{display:block;width:100%;height:auto;background:#0a2136;margin:24px 0 8px;border-radius:12px}
+#fieldbook .af-diagram text{font-family:'Segoe UI',Arial,sans-serif;font-weight:650}
+#fieldbook .af-example{font-size:14px;color:#456175;line-height:1.45}
+#fieldbook .af-top{display:block;margin-top:17px;font-size:14px}
+@media(max-width:600px){#fieldbook .af-part{padding:16px}#fieldbook :is(th,td){font-size:13px;padding:9px 6px}#fieldbook .af-index{padding:7px}#fieldbook .af-index :is(td,th):first-child{width:41%}#fieldbook .af-index small{font-size:11px}#fieldbook .af-index .af-scroll{max-height:415px}#fieldbook p,#fieldbook li{font-size:16px}}
+@media print{#fieldbook .af-scroll,#fieldbook .af-index .af-scroll{overflow:visible;max-height:none}#fieldbook .af-head,#fieldbook th{print-color-adjust:exact}#fieldbook .af-test,#fieldbook tr{break-inside:avoid}}
+</style><style>#fieldbook{display:block;grid-column:1/-1}#fieldbook .af-part{content-visibility:visible}#fieldbook .af-head a{color:white}#fieldbook [hidden]{display:none!important}#fieldbook svg{display:block;width:100%;height:auto}#fieldbook input{font-family:inherit}#af-continue{height:1px}#fieldbook .af-tag{line-height:1.45}#fieldbook .af-links a:hover{color:white;background:#00695e}.af-entry{box-sizing:border-box;margin:16px auto;padding:14px 20px;background:#e4f7f2;border-left:4px solid #087769;display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;border-radius:5px;font:600 16px/1.5 system-ui;color:#163750;grid-column:1/-1}.af-entry a,.af-entry a:visited,#se202 .af-entry a{color:#005a55;text-decoration:underline;text-underline-offset:3px}#fieldbook .af-top{color:#00695e}#fieldbook th,#fieldbook td{text-align:left}#fieldbook .af-index td small{display:block}</style></head><body>
 <main id="tv27">
 <a href="../tradingview.html">G-Labs / TradingView</a>
 <h1>BTMM State Engine Pro</h1>
-<p>TradingView chart and multi-pair scanner &nbsp; · &nbsp; January 2027 edition</p>
+<p>TradingView chart and multi-pair scanner   ·   January 2027 edition</p>
 <aside><strong>Check your edition first.</strong> These instructions cover BTMM State Engine Pro [G-Labs] and BTMM Multi-Pair Scanner Pro [G-Labs]. A public invite-only listing still requires access. Your current invite may still show the earlier controls. The older manual is preserved below. For a MetaTrader licence, use the <a href="BTMM_State_Engine_Welcome_Pack.html">MT4 and MT5 manual</a>.</aside>
-<nav><a href="#walk">Chart examples</a> <a href="#start">Setup</a><a href="#count">H1 cycle</a><a href="#choose">Scanner</a><a href="#triggers">M15 signals</a><a href="#check">Replay</a><a href="#notifications">Alerts</a><a href="#settings">Settings</a></nav>
-<section id="walk"><h2>Compare the actual chart and scanner</h2><p>Historical examples from TradingView, captured on 1 January 2027. Switch views below, then select the chart to open the original at full size. On a phone, turn sideways and zoom in.</p><div class="glx"><div data-compare><div class="viewers" role="group" aria-label="BTMM State Engine Pro views"><a href="suite/state-pair.png" data-view="BTMM State Engine Pro on OANDA GBP/JPY, Chart + scanner" data-note="The GBP/JPY row and the chart both show Level 2 down from a peak formation high. The last close is outside the session. The dashed levels belong to an earlier M15 setup." aria-current="true">Chart + scanner</a><a href="suite/state.png" data-view="BTMM State Engine Pro on OANDA GBP/JPY, M15 chart" data-note="The 30 December 14:30 reference is 206.455. Read the stop at 206.712, TP1 at 205.500 and TP2 at 204.545. The picture establishes no execution." aria-current="false">M15 chart</a><a href="suite/hourly.png" data-view="BTMM State Engine Pro on OANDA GBP/JPY, H1 cycle" data-note="Hourly view. Follow the M sweep at the top through the change to Level 1 and then Level 2." aria-current="false">H1 cycle</a></div><figure><a href="suite/state-pair.png" target="_blank" rel="noopener" title="Open the full chart in another tab"><img loading="lazy" width="1825" height="952" src="suite/state-pair.png" alt="BTMM State Engine Pro on OANDA GBP/JPY, Chart + scanner"></a><figcaption aria-live="polite">The GBP/JPY row and the chart both show Level 2 down from a peak formation high. The last close is outside the session. The dashed levels belong to an earlier M15 setup.</figcaption></figure></div><div class="note"><strong>Try this on GBP/JPY</strong><ol><li>Set Pair 1 to OANDA:GBPJPY in the first bank. Select the same instrument on a regular candlestick chart. In the H1 view, find the M sweep, then follow the shift down to Level 2.</li><li>Switch to M15. The first row shows L2 down and PFH. Compare the last close on the chart with the time on the older entry label. Outside means the session window is shut. A blank signal cell gives you no current entry.</li><li>Find the sell reference at 206.455. The later candles shown stay above 205.500 before rising through 206.712. Neither target is demonstrated. This is a reading of displayed prices. It cannot establish intrabar order execution, spread or a broker fill.</li><li>If the scanner overlaps TP2, move the price history left to create space on the right. Make sure the entire price scale from SL to TP2 remains visible.</li></ol></div><h3>More TradingView guides</h3><div class="glinks"><a href="BTMM_State_Engine_Pro_TV_Welcome_Pack.html">BTMM State Engine Pro</a><a href="Magic_Lines_TradingView.html">Magic Lines</a><a href="Market_Maker_TradingView.html">Market Maker</a><a href="Connix_TradingView.html">Connix Smart Trading</a></div></div></section>
-<section id="start"><h2>01 &nbsp; Set up a matching pair of studies</h2>
+<div class="af-entry"><a href="#fieldbook">Start the practical lessons ↓</a><a href="#settings-lookup">Look up a setting</a><a href="#af-continue">Jump to the reference</a></div><nav><a href="#walk">Chart examples</a> <a href="#start">Setup</a><a href="#count">H1 cycle</a><a href="#choose">Scanner</a><a href="#triggers">M15 signals</a><a href="#check">Replay</a><a href="#notifications">Alerts</a><a href="#settings">Settings</a></nav>
+<section id="walk"><h2>Compare the actual chart and scanner</h2><p>Historical examples from TradingView, captured on 1 January 2027. Switch views below, then select the chart to open the original at full size. On a phone, turn sideways and zoom in.</p><div class="glx"><div data-compare=""><div aria-label="BTMM State Engine Pro views" class="viewers" role="group"><a aria-current="true" data-note="The GBP/JPY row and the chart both show Level 2 down from a peak formation high. The last close is outside the session. The dashed levels belong to an earlier M15 setup." data-view="BTMM State Engine Pro on OANDA GBP/JPY, Chart + scanner" href="suite/state-pair.png">Chart + scanner</a><a aria-current="false" data-note="The 30 December 14:30 reference is 206.455. Read the stop at 206.712, TP1 at 205.500 and TP2 at 204.545. The picture establishes no execution." data-view="BTMM State Engine Pro on OANDA GBP/JPY, M15 chart" href="suite/state.png">M15 chart</a><a aria-current="false" data-note="Hourly view. Follow the M sweep at the top through the change to Level 1 and then Level 2." data-view="BTMM State Engine Pro on OANDA GBP/JPY, H1 cycle" href="suite/hourly.png">H1 cycle</a></div><figure><a href="suite/state-pair.png" rel="noopener" target="_blank" title="Open the full chart in another tab"><img alt="BTMM State Engine Pro on OANDA GBP/JPY, Chart + scanner" height="952" loading="lazy" src="suite/state-pair.png" width="1825"/></a><figcaption aria-live="polite">The GBP/JPY row and the chart both show Level 2 down from a peak formation high. The last close is outside the session. The dashed levels belong to an earlier M15 setup.</figcaption></figure></div><div class="note"><strong>Try this on GBP/JPY</strong><ol><li>Set Pair 1 to OANDA:GBPJPY in the first bank. Select the same instrument on a regular candlestick chart. In the H1 view, find the M sweep, then follow the shift down to Level 2.</li><li>Switch to M15. The first row shows L2 down and PFH. Compare the last close on the chart with the time on the older entry label. Outside means the session window is shut. A blank signal cell gives you no current entry.</li><li>Find the sell reference at 206.455. The later candles shown stay above 205.500 before rising through 206.712. Neither target is demonstrated. This is a reading of displayed prices. It cannot establish intrabar order execution, spread or a broker fill.</li><li>If the scanner overlaps TP2, move the price history left to create space on the right. Make sure the entire price scale from SL to TP2 remains visible.</li></ol></div><h3>More TradingView guides</h3><div class="glinks"><a href="BTMM_State_Engine_Pro_TV_Welcome_Pack.html">BTMM State Engine Pro</a><a href="Magic_Lines_TradingView.html">Magic Lines</a><a href="Market_Maker_TradingView.html">Market Maker</a><a href="Connix_TradingView.html">Connix Smart Trading</a></div></div></section><section id="fieldbook"><div class="af-head"><div class="af-tag">G-LABS   /   PRACTICAL WORKSHOP</div><h2>Follow one pair from H1 to M15</h2><p>Set up the TradingView chart and Multi-Pair Scanner Pro together. The two studies have separate Inputs. Match these before you compare the readings.</p><div class="af-links"><a href="#gl-1">First chart</a><a href="#gl-2">Session clock</a><a href="#gl-3">The method</a><a href="#gl-4">Rooms</a><a href="#gl-5">Scanner</a><a href="#gl-6">Five setups</a><a href="#gl-7">Price exercise</a><a href="#gl-8">Replay</a><a href="#gl-9">Alerts &amp; checks</a><a href="#settings-lookup">Find a setting</a><a href="#af-continue">Full reference ↓</a></div></div><div class="af-part" id="gl-1"><div class="af-tag">01   /   First chart</div><h3>Set up the chart and scanner together</h3><p>Use standard candles on a time-based chart. Add BTMM State Engine Pro and Multi-Pair Scanner Pro from the scripts available to your TradingView account. A study that is absent from the invite-only list can be an access or release issue. Compare the exact title and publisher before changing the settings.</p><ol><li>Save a copy of your layout. Start with only the chart study visible. Choose a liquid symbol and note the complete exchange or broker prefix, interval, date and last closed candle. The same currency pair can have different highs on different feeds.</li><li>Open the study settings. Photograph or save the current Inputs. Compare the calculation periods first, then the panel layout and colours. The input index at the end of this lesson lists the defaults for each script separately.</li><li>Add the scanner to the same layout. Put the chart table and scanner in different corners. Start with Compact. Switch to the fuller view when you need to read additional columns. Temporarily hide one table to inspect a candle underneath it.</li><li>Set one scanner slot to the same full ticker as the chart. Use the symbol selector to avoid a lookalike feed. Remove duplicates. Allow enough chart history for the longest lookback and compare only completed readings from the same session.</li><li>Open the matching chart manually when reviewing a row. Confirm the ticker at the top again. A table row on TradingView is a summary. Use the price bars and labels to identify the precise event and when it became knowable.</li></ol><h4>Make a reliable comparison</h4><p>Pause on a completed bar in Bar Replay where your plan and data support it. Note what you see, then advance a bar. An older label can refer to the original swing even when later bars were needed to recognise it. A replay checks the picture and logic. It does not demonstrate delivery to a phone.</p><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-2"><div class="af-tag">02   /   Session clock</div><h3>Give both studies the same day</h3><p>Choose standard time-based candles on M15 or H1. A Heikin Ashi chart, range bars or another interval will fail the chart check in this edition. Use H1 for the cycle. Select M15 on the host chart to evaluate M15 signals. The H1 study does not reconstruct four separate M15 decisions.</p><div class="af-scroll"><table><thead><tr><th>Input</th><th>Starting value</th><th>Check it</th></tr></thead><tbody><tr><td>Clock</td><td>Europe/London</td><td>Match both studies. Chart display time can differ from script session time.</td></tr><tr><td>Asia</td><td>22.00–05.00</td><td>Check the start on the prior date and the full sequence to the finish.</td></tr><tr><td>London and New York</td><td>08.00–11.00 and 13.00–16.00</td><td>Both follow the chosen zone. Check the New York window during different daylight-saving weeks.</td></tr><tr><td>Use kill zones</td><td>On</td><td>An otherwise good cross outside both windows can remain unlabelled.</td></tr><tr><td>Signal life</td><td>180 minutes</td><td>Starts at the open time of the qualifying bar. Visibility is separate from the alert event.</td></tr></tbody></table></div><p>First ensure the Asian box has a positive height. A gap, partial bar or missing start can prevent a valid completion. Warm up the study with several earlier sessions. When it says Wait for Asia, check the feed before relaxing signal filters. When it says Outside KZ, compare the bar with the script clock.</p><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-3"><div class="af-tag">03   /   The method</div><h3>Where are we in the larger move?</h3><p>Start with a blank H1 chart. Find two or three complete Asian sessions before you look at an entry. A session box shows where the market spent that part of the day. The hourly cycle groups sessions into levels, which traders often call rooms. Moving around inside a room can take more than one day.</p><svg aria-label="A teaching model. Read the shape at the relevant scale. The count can extend, and the turn needs separate confirmation." class="af-diagram" role="img" viewbox="0 0 800 322"><polyline fill="none" points="35,122 66,58 98,106 130,60 180,162 218,124 273,216 313,180 373,272 412,226 447,270" stroke="#ff907c" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></polyline><polyline fill="none" points="447,270 510,166 541,205 598,110 627,146 683,56 710,91 737,50 766,104" stroke="#6cead1" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></polyline><text fill="white" font-size="25" x="73" y="37">PFH</text><text fill="white" font-size="25" x="193" y="100">A1</text><text fill="white" font-size="25" x="298" y="158">A2</text><text fill="white" font-size="25" x="389" y="306">PFL</text><text fill="white" font-size="25" x="523" y="241">V1</text><text fill="white" font-size="25" x="617" y="185">V2</text><text fill="white" font-size="25" x="674" y="32">PFH</text></svg><p class="af-example">A teaching model. Read the shape at the relevant scale. The count can extend, and the turn needs separate confirmation.</p><h4>Read the drawing from left to right</h4><p>The two highs of an M mark a possible peak formation high, or PFH. In the falling example, price pushes down and retraces into A1, then pushes down and retraces into A2. At the lows a first leg, reaction and retest form a W, a candidate peak formation low or PFL. From the second low the first rise and pullback give V1. The next rise and pullback give V2. The final M would need fresh evidence before calling another turn.</p><p>These letters are a way of describing price. Look for the larger M or W around a mature third level. It can take two or three days to form, sometimes longer. If the opposing shift fails and the next range clears in the old direction, a fourth level is possible. A three-to-five-day model is a study aid. Avoid assigning a new level simply because the calendar rolled forward.</p><svg aria-label="Sessions A and B overlap. C clears the combined H1 close band. D overlaps C. The boxes here represent closes only." class="af-diagram" role="img" viewbox="0 0 800 322"><rect fill="#91caff" fill-opacity=".12" height="82" rx="5" stroke="#91caff" stroke-width="2" width="141" x="47" y="191"></rect><text fill="#91caff" font-size="25" x="103" y="227">A</text><rect fill="#91caff" fill-opacity=".12" height="55" rx="5" stroke="#91caff" stroke-width="2" width="141" x="228" y="153"></rect><text fill="#91caff" font-size="25" x="284" y="189">B</text><rect fill="#6cead1" fill-opacity=".12" height="52" rx="5" stroke="#6cead1" stroke-width="2" width="141" x="409" y="83"></rect><text fill="#6cead1" font-size="25" x="465" y="119">C</text><rect fill="#6cead1" fill-opacity=".12" height="50" rx="5" stroke="#6cead1" stroke-width="2" width="141" x="590" y="55"></rect><text fill="#6cead1" font-size="25" x="646" y="91">D</text><polyline fill="none" points="33,152 742,152" stroke="#ffcf76" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><text fill="#91caff" font-size="25" x="56" y="114">Same room</text><text fill="#6cead1" font-size="25" x="438" y="206">New room</text><text fill="#6cead1" font-size="25" x="436" y="248">Overlap again</text></svg><p class="af-example">Sessions A and B overlap. C clears the combined H1 close band. D overlaps C. The boxes here represent closes only.</p><h4>Use two boundaries</h4><p>Mark the complete range, including wicks. Then mark the highest and lowest qualifying H1 closes inside Asia. The close band can be narrower. For example, imagine the current room’s close band runs from 1.1000 to 1.1020. A new close band from 1.1018 to 1.1035 overlaps. A later band entirely above the combined upper boundary, say 1.1038 to 1.1050, clears it. A lone wick through 1.1035 cannot do that job.</p><h4>Why the chart can appear to disagree</h4><p>One hourly bar normally contains four M15 bars. An entire intraday push, reset and second leg can fit inside a single hourly level. Zoom out again and an H1 cycle may be one H4 leg. Yesterday’s high or low, a change in the 13/50 or 50/200 averages and the distance from a peak in daily ranges help test your reading. The actual level on this tool comes from its session logic. One ADR of distance does not force L1.</p><details><summary>You see an M on M15 while H1 is still rising at L2. Has a new H1 PFH formed?</summary><p>The M may be an intraday pullback within the larger advance. Keep the H1 direction on record. Look for an opposite session shift and any pending or confirmed peak label on that same time frame. A smaller pattern can complete while its enclosing cycle continues.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-4"><div class="af-tag">04   /   Rooms</div><h3>Separate the visible box from the shift test</h3><p>Switch on Asia, midpoint and rooms. Whole range initially draws the broader boundary. Compare it with the close-based view. The hourly close band drives the shift either way. During an overlap the band can widen. With five boxes already in the room, another overlapping completed box starts a fresh room under the default limit. That reset alone supplies no new direction.</p><ol><li>Find a rising series followed by a whole closing band below the earlier room. The direction changes and the new level starts at one. Mark the old lower boundary. The candidate high shows PFH?.</li><li>On a subsequent valid session a close band still wholly below the stored boundary can confirm it. A shift the other way can cancel the pending reading. Mirror this for PFL above the former upper boundary.</li><li>Compare the early warning, pending shift and confirmed marker. Early warnings combine a mature level, an opposing hourly close and the fast/slow relationship. Keep the bar where evidence became available separate from the bar where a tip is drawn.</li><li>Try the M/W layer with locking enabled and a 48-hour leg search. Compare the neckline, retained pattern count and second tip. Turning off the lock changes the evidence required for the drawing. It does not add a MetaTrader Strict mode to this edition.</li></ol><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-5"><div class="af-tag">05   /   Scanner</div><h3>Track two pairs through one close</h3><p>Start with the first eight slots. Enable Pairs 9–16 only when needed. Put the chart panel top right and scanner bottom right. Use a compact table, then enable phase and price columns for your comparison. Check the complete ticker including its prefix. Duplicate feeds and mismatched bar times do not supply a second eligible event.</p><ol><li>Choose one directionally consistent L1 or L2 row and one mature or uncertain row. Record the symbol, time, phase, direction, peak state, range and available event before opening either chart.</li><li>Start with the row whose session is complete and whose conditions you can actually test. Read H1, then M15. Match the ticker, zone, windows, filter switches and lengths. A scanner row with direction but no current event is a watch candidate.</li><li>Check the preceding close and the current close. The scanner tests that the source finish matches the expected bar and is still fresh. A different exchange holiday, short session or missing bar can suppress the comparison. Use another active host if its close is out of step.</li><li>On the chart enable entry lines, price labels inside the plotting area and, for a review, past sets. History starts hidden and the retained count starts at five. Use the optional rejection notes to investigate a direction, vector or RSI failure.</li></ol><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-6"><div class="af-tag">06   /   Five setups</div><h3>Read the candle before naming the pattern</h3><p>Work from a finished Asian high and low on M15. Sketch a line halfway between them. Add EMA 5 and 13, the 50 or water line, and the 200 or Mayo. Mark the signal candle’s low for a buy or its high for a sell. Keep the close in view as a separate price.</p><h4>First check eligibility</h4><ol><li>Use the M15 entry study. The default kill-zone gate requires London or New York. A completed box, sufficient history and a bar outside Asia are also required.</li><li>Find a closed 5/13 upward cross for a buy or downward cross for a sell. Compare with the known cycle direction. A neutral reading is different from a confirmed contrary direction. With the cycle hold on, check for L3 or later and a close probing the wrong side of Asia.</li><li>Check body size, ignoring the wicks. With the default vector filter, a mean of five pips over the previous five bodies requires at least six pips on this candle. A nine-pip high-to-low range with only three pips of body fails.</li><li>Check RSI against its signal line. Buys require above the signal and above 30. Sells require below the signal and below 70. Exactly 50 fails this filter. These are separate comparisons from price versus EMA 50.</li></ol><h4>Then check label priority</h4><p>Near water means the smaller of the distance from the relevant tip and the distance from the close to EMA 50 is strictly less than the proximity input, initially 100 minimum price ticks. Exactly 100 fails this default test. Always check the symbol specification. A point, a tick and a pip can differ.</p><div class="af-scroll"><table><thead><tr><th>Order</th><th>Buy example</th><th>Mirrored sell</th></tr></thead><tbody><tr><td>1 · Safety</td><td>Enabled, lower side breached since Asia and near water.</td><td>Upper side breached and near water. Include the signal candle in the check.</td></tr><tr><td>2 · ID50</td><td>Enabled, near water and the signal low is at or above the Asian low.</td><td>Near water and the high is at or below the Asian high.</td></tr><tr><td>3 · Type 1</td><td>The low is below the Asian low and no higher priority label applied.</td><td>The high is above the Asian high.</td></tr><tr><td>4 · Type 2</td><td>The low is at or inside the boundary.</td><td>The high is at or inside the boundary.</td></tr><tr><td>Extra · Type 3</td><td>Bar spans both midpoint and water, the low stays strictly above the Asian low and the close clears both upwards.</td><td>Bar spans both, high stays strictly below the Asian high and close clears both downwards.</td></tr></tbody></table></div><p>The extra tag describes a second location on that candle. The primary label governs the original stop calculation. A textbook London stop hunt, an ordinary return to an average and a scanner label answer different questions. Record the label you actually saw.</p><details><summary>The sell candle closes back inside after wicking above Asia. Must the label be Type 1?</summary><p>Check the high first, then the distance from both the high and the close to water. If Safety is enabled, that breach and proximity may give it priority. A close inside by itself cannot decide the label.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-7"><div class="af-tag">07   /   Price exercise</div><h3>Calculate the reference levels yourself</h3><p>Use this hypothetical five-decimal GBP/USD example. The high at 1.27361 minus the low at 1.27212 gives 0.00149, or 14.9 pips. A sell reference at 1.27258 projects 1.27109 and 1.26960. The same box projected upwards gives 1.27407 and 1.27556.</p><div class="af-test" data-test="se"><b>Measure the Asian box</b><p>Example only, using GBP/USD with 0.0001 per pip. Change the high, leaving the original marker fixed. Which prices change? This illustrates box-width targets, with no ADR substitution, spread or tick rounding.</p><div class="af-row"><label>Asian high<input max="999999" min="1e-05" required="" step="any" type="number" value="1.27361"/></label><label>Asian low<input max="999999" min="1e-05" required="" step="any" type="number" value="1.27212"/></label><label>Entry marker<input max="999999" min="1e-05" required="" step="any" type="number" value="1.27258"/></label><label>Direction<select><option value="1">Buy</option><option selected="" value="-1">Sell</option></select></label></div><output aria-live="polite"></output><small>Practice only. No orders, saved settings or live quotes.</small></div><h4>Why the stop may surprise you</h4><p>Type 1 and Safety begin from the Asian edge. Other primary types use the candle tip. Apply the buffer beyond the reference. If the signal wick extends past the proposed box stop, the calculation can move beyond the wick. For an ordinary Type 2 sell with a signal high of 1.27300 and a buffer of 150 minimum ticks of 0.00001, the illustrative stop would be 1.27450. Check the displayed values, precision and rounding on the actual symbol.</p><p>These are reference prices. A high or low on a chart does not tell you whether an order was filled. For an execution review use actual broker records. For a quote study keep the original timestamp, side, entry, stop and targets. Establish the sequence using the appropriate bid or ask. If two levels fall inside one candle and order is unknown, leave the result unresolved.</p><details><summary>The target was two ticks away and price then reversed. What goes in your notes?</summary><p>A near miss. Keep the original numbers. Never move the target to a later overlay or use a different feed to claim the touch.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-8"><div class="af-tag">08   /   Replay</div><h3>Test a one-variable change</h3><p>Pause on a completed box and find a cross whose body is too small. In a duplicate layout change only the vector switch. A label appearing now identifies the gate that mattered on that bar. Restore the original setting and check another week before drawing conclusions. An ADR of 14 days gives range context. Changing that average is a different experiment from changing the width of the actual box.</p><details><summary>Why did changing the M/W appearance leave a Type 2 in place?</summary><p>The formation display and the entry classifier have distinct jobs. Check the qualifying cross, filters, edge location and enabled priority labels. An M/W drawing is not a separate buy or sell instruction.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-9"><div class="af-tag">09   /   Alerts &amp; checks</div><h3>Choose one alert route and verify it</h3><p>The chart includes named London and New York starts, peak pending and confirmation, room reset, side, family and Extra T3 conditions. A session-start condition waits for its first bar to close. Select an individual family when you only want that event.</p><ol><li>Set the chart interval, symbols, visible settings and event switches first. In Create Alert select the correct script instance. For a dynamic bulletin choose Any alert() function call when the script offers it. For a named event select its specific condition.</li><li>Use a bar-close frequency where offered for a close-based exercise. Give the alert a name containing the study, source feed, interval and event. Enable a delivery channel you can verify.</li><li>After changing the script, symbols or Inputs, review existing alerts and recreate the affected alert. TradingView keeps a snapshot of the configuration at creation. Check for another alert on the same script before assuming duplicate signals.</li><li>Check the alert log against the chart. Record the source candle, the confirmation time and what the message actually identified. If the log contains the event but the phone stays quiet, investigate delivery permissions. If the log is empty, check eligibility first.</li></ol><p>The scanner bundles eligible events through alert() at the host bar close. The same bar can appear in a family alert, Any Entry and the scanner bulletin. Start with just one route. Changing the chart’s settings does not edit the companion scanner or its saved server alert.</p><p>See <a href="https://www.tradingview.com/support/solutions/43000520149-introduction-to-tradingview-alerts/">TradingView’s alert instructions</a>. If you need help, send G-Labs the script name, settings, full ticker, chart interval, time zone and a screenshot showing the relevant bars. Hide account information.</p><details><summary>Why did the scanner and chart disagree?</summary><p>First align the feed and interval. Compare both timestamp labels and wait for the requested source bar to close. Check duplicates, missing history and the exact enabled event. Compare calculation settings before colours or panel positions. Where the scripts compute different quantities, record both rather than forcing a match.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part"><details class="af-index" id="settings-lookup"><summary>Find a setting   ·   77 entries</summary><p>Use a word you can see in Inputs, or search by its short name. Defaults apply to a fresh instance. A saved template, the chart buttons and broker data can change what you see. A preview label identifies a later build. Check your version first.</p><input aria-label="Search settings and defaults" placeholder="Search settings and defaults" type="search"/><output aria-live="polite"></output><div class="af-scroll"><table><thead><tr><th>Control</th><th>Default</th><th>Applies to</th></tr></thead><tbody><tr><td><strong>Session time zone</strong><small>sessTz</small></td><td>Europe/London</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Asia · whole hours</strong><small>asianSession</small></td><td>2200-0500</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Reset room after overlapping boxes</strong><small>maxBoxes</small></td><td>5</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Limit entries to London / New York windows</strong><small>useKZ</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>London</strong><small>ldnSession</small></td><td>0800-1100</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>New York</strong><small>nySession</small></td><td>1300-1600</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Fast EMA</strong><small>lenFast</small></td><td>5</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Slow EMA</strong><small>lenSlow</small></td><td>13</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Water EMA</strong><small>lenWater</small></td><td>50</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pause on L3+ and opposing range closes</strong><small>useCycle</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Body at least 1.2 × prior five-bar average</strong><small>useVector</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>RSI 13 vs signal SMA 7</strong><small>useTDI</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Allow Safety label</strong><small>showSafety</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Allow ID50 label</strong><small>showID50</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Water proximity · minimum ticks</strong><small>nearTicks</small></td><td>100</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Stop buffer · minimum ticks</strong><small>slTicks</small></td><td>150</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Signal age limit from bar open · minutes</strong><small>life</small></td><td>180</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>ADR · previous trading days</strong><small>adrN</small></td><td>14</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>M at peak highs · W at peak lows</strong><small>showMW</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Wait for the peak to confirm</strong><small>lockedMW</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Maximum hours between tips</strong><small>hoursMW</small></td><td>48</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Allow first tip before the room</strong><small>earlyMW</small></td><td>On</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Show H1 rooms</strong><small>showRooms</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Label levels at detection</strong><small>showRoomLabels</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Room edges</strong><small>roomMode</small></td><td>Whole range</td><td>State Engine Pro</td></tr><tr><td><strong>Asian high and low</strong><small>showAsia</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Asian midpoint</strong><small>showMid</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Tint London and New York</strong><small>showWindow</small></td><td>Off</td><td>State Engine Pro</td></tr><tr><td><strong>Dashboard</strong><small>showDash</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Today's range and ADR</strong><small>showAdr</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Dashboard detail</strong><small>layoutMode</small></td><td>Compact</td><td>State Engine Pro</td></tr><tr><td><strong>Position</strong><small>dashPos</small></td><td>top_right</td><td>State Engine Pro</td></tr><tr><td><strong>Text</strong><small>sz</small></td><td>small</td><td>State Engine Pro / Multi-Pair Scanner Pro</td></tr><tr><td><strong>Dashboard transparency</strong><small>dashAlpha</small></td><td>5</td><td>State Engine Pro</td></tr><tr><td><strong>E · latest reference lines</strong><small>showEntry</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Keep reference prices inside chart</strong><small>insidePrices</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>EH · earlier references</strong><small>showHistory</small></td><td>Off</td><td>State Engine Pro</td></tr><tr><td><strong>Earlier sets to show</strong><small>pastSets</small></td><td>5</td><td>State Engine Pro</td></tr><tr><td><strong>Show rejected crosses inside eligible windows</strong><small>showInvalid</small></td><td>Off</td><td>State Engine Pro</td></tr><tr><td><strong>Asia fill</strong><small>boxColor</small></td><td>#439CD7 · transparency  93</td><td>State Engine Pro</td></tr><tr><td><strong>Asia outline</strong><small>boxBorder</small></td><td>#6DACD4 · transparency  40</td><td>State Engine Pro</td></tr><tr><td><strong>Rising rooms</strong><small>bull</small></td><td>up</td><td>State Engine Pro</td></tr><tr><td><strong>Falling rooms</strong><small>bear</small></td><td>dn</td><td>State Engine Pro</td></tr><tr><td><strong>Neutral rooms</strong><small>flat</small></td><td>dim</td><td>State Engine Pro</td></tr><tr><td><strong>London</strong><small>lonColor</small></td><td>aqua · transparency  94</td><td>State Engine Pro</td></tr><tr><td><strong>New York</strong><small>nyColor</small></td><td>warm · transparency  94</td><td>State Engine Pro</td></tr><tr><td><strong>Show moving averages</strong><small>showEMAs</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Mayo EMA</strong><small>lenMayo</small></td><td>200</td><td>State Engine Pro</td></tr><tr><td><strong>Blueberry EMA</strong><small>lenBlue</small></td><td>800</td><td>State Engine Pro</td></tr><tr><td><strong>Prior trading day high / low</strong><small>showYest</small></td><td>Off</td><td>State Engine Pro</td></tr><tr><td><strong>Nearest 50-unit levels</strong><small>showPsych</small></td><td>Off</td><td>State Engine Pro</td></tr><tr><td><strong>Latest formations to draw</strong><small>keepMW</small></td><td>6</td><td>State Engine Pro</td></tr><tr><td><strong>Dashed neckline and close marker</strong><small>neckMW</small></td><td>On</td><td>State Engine Pro</td></tr><tr><td><strong>Formation line weight</strong><small>weightMW</small></td><td>2</td><td>State Engine Pro</td></tr><tr><td><strong>Pair 1</strong><small>pair1</small></td><td>EURUSD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 2</strong><small>pair2</small></td><td>GBPUSD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 3</strong><small>pair3</small></td><td>USDJPY</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 4</strong><small>pair4</small></td><td>AUDUSD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 5</strong><small>pair5</small></td><td>USDCAD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 6</strong><small>pair6</small></td><td>NZDUSD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 7</strong><small>pair7</small></td><td>USDCHF</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 8</strong><small>pair8</small></td><td>EURGBP</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Enable Pairs 9-16</strong><small>use2nd</small></td><td>Off</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 9</strong><small>pair9</small></td><td>GBPJPY</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 10</strong><small>pair10</small></td><td>EURJPY</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 11</strong><small>pair11</small></td><td>AUDJPY</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 12</strong><small>pair12</small></td><td>CADJPY</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 13</strong><small>pair13</small></td><td>GBPAUD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 14</strong><small>pair14</small></td><td>EURAUD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 15</strong><small>pair15</small></td><td>GBPCAD</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Pair 16</strong><small>pair16</small></td><td>EURCHF</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Position</strong><small>dashPos</small></td><td>bottom_right</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Transparency</strong><small>dashAlpha</small></td><td>5</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Compact · hide secondary columns</strong><small>compact</small></td><td>On</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Daily range and ADR</strong><small>showADR</small></td><td>On</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Phase</strong><small>showPhase</small></td><td>Off</td><td>Multi-Pair Scanner Pro</td></tr><tr><td><strong>Entry, SL, TP1 and TP2 for recent signals</strong><small>showPrices</small></td><td>Off</td><td>Multi-Pair Scanner Pro</td></tr></tbody></table></div></details></div></section><div id="af-continue"></div>
+<section id="start"><h2>01   Set up a matching pair of studies</h2>
 <ol><li>Sign in to the TradingView account that has access. In Indicators, open Invite-only and add the State Engine chart study and the multi-pair scanner. Use ordinary time candles. A missing script can mean the update has not reached your account yet.</li>
 <li>Pick a symbol and a provider. EURUSD from one provider can have different highs from another. Match the exact feed in the scanner’s symbol picker. Start with one bank of eight and the Compact view.</li>
 <li>Use 1 hour for the cycle. Then select 15 minutes for the entry checks. A 60-minute chart cannot reconstruct each of the four separate M15 decisions. Allow enough history for several complete Asian ranges, the moving averages and the ADR.</li>
 <li>Match sessions, time zone, EMA periods, confirmation filters and price tolerances on both studies. Pine inputs belong to each instance. Save the layout once both studies agree.</li></ol></section>
-<section id="count"><h2>02 &nbsp; Follow the hourly closes</h2>
+<section id="count"><h2>02   Follow the hourly closes</h2>
 <p>At the end of Asia, identify the highest and lowest hourly closes inside the box. Compare that band with the previous room. Overlap can keep price in the same level for another session. A band that clears the previous area can move the count. A wick on its own is insufficient. After the configured overlap limit, the room can reset.</p>
-<figure><a href="tv-engine/h1.webp"><img src="tv-engine/h1.webp" alt="GBP/JPY hourly replay with session ranges, a peak formation high and the second downward level"></a><figcaption>GBP/JPY on H1 in the earlier TradingView review build. Follow the boxes left to right. Here the count reads Level 2 down from a peak formation high. Open either image at full size.</figcaption></figure>
+<figure><a href="tv-engine/h1.webp"><img alt="GBP/JPY hourly replay with session ranges, a peak formation high and the second downward level" src="tv-engine/h1.webp"/></a><figcaption>GBP/JPY on H1 in the earlier TradingView review build. Follow the boxes left to right. Here the count reads Level 2 down from a peak formation high. Open either image at full size.</figcaption></figure>
 <div class="steps"><aside><h3>PFH · M</h3>Look for two highs around a pullback. The low between them is the neckline. A close through it is evidence of a change. Check the time the larger peak confirmed.</aside><aside><h3>PFL · W</h3>Follow the two lows either side of the bounce. Look above the intervening high for a neckline break. A W within an hourly pullback can be an intraday reset.</aside><aside><h3>L3 and beyond</h3>Reassess the larger move. A third level can persist or extend. A later label drawn over an earlier tip does not establish what was visible at that tip.</aside></div>
 <p>On the way down, A1 and A2 are the pullbacks between M and W. From W, look for V1 and V2 as price rises towards a possible M. The first tip may predate Asia. The default search allows 48 hours between tips and waits for the peak to confirm. Switch on the dashed neckline to inspect the break.</p></section>
-<section id="choose"><h2>03 &nbsp; Read across a scanner row</h2>
+<section id="choose"><h2>03   Read across a scanner row</h2>
 <dl><dt>Symbol, H1 and Peak</dt><dd>Start with direction, level and whether the peak is still provisional. Look for a formation beside it. If the shape is blank, inspect the hourly swings before drawing a conclusion.</dd>
 <dt>M15 and age</dt><dd>Compare two symbols with the same inputs. Check which has a recent closed-bar signal inside your session, then open its chart. Age starts at the signal candle’s opening time. A blank signal can still leave useful cycle context.</dd>
 <dt>Window, L3+ and ADR</dt><dd>Check the time filter, late-cycle warning and how far the trading day has moved compared with previous days. A large percentage describes distance already covered. It sets no ceiling on future movement.</dd>
 <dt>Full view and price columns</dt><dd>Enable the optional phase, daily range, last close and recent prices when comparing rows. On a phone keep the first bank on, collapse secondary columns and place the studies in opposite corners. Repeat or unavailable rows should not generate a second notification.</dd></dl></section>
-<section id="triggers"><h2>04 &nbsp; What qualifies on M15?</h2>
+<section id="triggers"><h2>04   What qualifies on M15?</h2>
 <p>Start with a completed Asian range and a closed 15-minute bar. The 5 and 13 EMAs supply the cross. A known cycle filters direction. The optional pause can also hold setups at L3 or above and after opposing range closes. The default body test asks for at least 1.2 times the previous five-bar mean. The RSI check compares RSI 13 with its seven-period signal. These are the TradingView rules. MetaTrader’s Original and Strict selections are separate.</p>
-<details open><summary>Read the label in the right order</summary>
+<details open=""><summary>Read the label in the right order</summary>
 <p><strong>Safety</strong> takes priority near the water EMA after the recorded sweep on the relevant side, if enabled. <strong>ID50</strong> can then qualify near the water EMA when the tip is not beyond the relevant edge. The proximity check uses the nearer of the tip and the close. It must be strictly under the chosen tick distance.</p>
 <p>Otherwise a buy that dipped below the Asian low or a sell that stretched above the high is <strong>Type 1</strong>. The remaining qualifying crosses receive <strong>Type 2</strong>. In this version Type 2 alone does not prove an exact touch of the box.</p>
 <p><strong>+T3</strong> is extra evidence on a primary setup. The candle must span the midpoint and the water EMA. A buy stays above the Asian low and closes above both references. A sell stays below the high and closes below both. A touch without that close is insufficient.</p></details>
 <p>Use E for the latest levels and EH to review earlier sets. The signal close supplies the reference. TP1 and TP2 sit one and two Asian widths away. Type 1 and Safety use the relevant Asian edge for the buffered stop, moving beyond the tip if necessary. Other labels use the signal extreme. The default buffer is 150 minimum ticks. Check the instrument’s tick size before interpreting that distance.</p></section>
-<section id="check"><h2>05 &nbsp; Replay one decision at a time</h2>
-<figure><a href="tv-engine/m15.webp"><img loading="lazy" src="tv-engine/m15.webp" alt="TradingView GBP/JPY 15-minute Bar Replay with scanner and historical reference levels"></a><figcaption>Selected historical example from the earlier study. Provider OANDA, 13 November 2026. Use the time and reference levels to follow the replay. The updated filters can produce different signals.</figcaption></figure>
+<section id="check"><h2>05   Replay one decision at a time</h2>
+<figure><a href="tv-engine/m15.webp"><img alt="TradingView GBP/JPY 15-minute Bar Replay with scanner and historical reference levels" loading="lazy" src="tv-engine/m15.webp"/></a><figcaption>Selected historical example from the earlier study. Provider OANDA, 13 November 2026. Use the time and reference levels to follow the replay. The updated filters can produce different signals.</figcaption></figure>
 <p>At 15:00 UK the candle was just starting. The original SELL Safety+T3 was knowable at 15:15. Pause there. Write down 211.550, stop 211.876, TP1 211.256 and TP2 210.962. The range width was 0.294. Check that twice that distance is 0.588.</p>
 <div class="steps"><aside><h3>15:45 candle</h3>The low was 211.240. The close was 211.372. The low crossed TP1, but the close was back above it.</aside><aside><h3>18:00 candle</h3>The low was 210.834. The close was 210.994. This was the first chart crossing of TP2.</aside></div>
 <p>These are candle opening times. This example was selected after the fact. The highest subsequent chart high through the 18:00 candle was 211.608, below the illustrated stop. One chart series cannot verify executable ask quotes, spreads, fills, returns or how frequently a setup succeeds.</p></section>
-<section id="notifications"><h2>06 &nbsp; Create and test an alert</h2>
+<section id="notifications"><h2>06   Create and test an alert</h2>
 <ol><li>Choose the M15 chart, set the symbols and check the cycle clock. Open Create Alert and select the intended study under Condition.</li><li>For a consolidated notification, use the alert() function choice. For a narrower alert, inspect the named conditions such as Any Entry Signal, Any ID50 or Any Safety. Select bar close where offered.</li><li>Configure your delivery method. Check the TradingView alert log and the receiving device separately. A history marker cannot send a retroactive notification.</li><li>After changing the script, symbols or inputs, create a replacement alert with the new configuration. Verify its condition before retiring the old one to avoid duplicates.</li></ol></section>
-<section id="settings"><h2>07 &nbsp; Settings to compare</h2>
-<details open><summary>Sessions, ranges and time zones</summary><p>Defaults use Europe/London, Asia 22:00–05:00, London 08:00–11:00 and New York 13:00–16:00 in that selected zone. Use whole hours for Asia. Check daylight saving transitions. The overlap reset defaults to five boxes. Whole range, H1 closes and Candle extremes change the drawn edges. Keep the underlying closing-band test in mind.</p></details>
-<details open><summary>Chart readability and history</summary><p>The chart can show the 5, 13, 50, 200 and 800 EMAs, yesterday’s high and low, psychological levels, Asian midpoint and session shading. Limit past sets to five to begin. The formation controls can keep the latest six and adjust stroke weight. Show rejected crosses to diagnose filters, then switch them off for a clean chart.</p></details>
-<details open><summary>Age and units</summary><p>The default recency window is 180 minutes from bar open. A 07:00 bar seen at 07:15 has 165 minutes left. Expiry removes a recent indication. It does not close an order. Water proximity starts at 100 minimum ticks and ADR uses 14 prior trading days. Check symbol precision, duplicate rows and missing sessions if the scanner looks different.</p></details>
+<section id="settings"><h2>07   Settings to compare</h2>
+<details open=""><summary>Sessions, ranges and time zones</summary><p>Defaults use Europe/London, Asia 22:00–05:00, London 08:00–11:00 and New York 13:00–16:00 in that selected zone. Use whole hours for Asia. Check daylight saving transitions. The overlap reset defaults to five boxes. Whole range, H1 closes and Candle extremes change the drawn edges. Keep the underlying closing-band test in mind.</p></details>
+<details open=""><summary>Chart readability and history</summary><p>The chart can show the 5, 13, 50, 200 and 800 EMAs, yesterday’s high and low, psychological levels, Asian midpoint and session shading. Limit past sets to five to begin. The formation controls can keep the latest six and adjust stroke weight. Show rejected crosses to diagnose filters, then switch them off for a clean chart.</p></details>
+<details open=""><summary>Age and units</summary><p>The default recency window is 180 minutes from bar open. A 07:00 bar seen at 07:15 has 165 minutes left. Expiry removes a recent indication. It does not close an order. Water proximity starts at 100 minimum ticks and ADR uses 14 prior trading days. Check symbol precision, duplicate rows and missing sessions if the scanner looks different.</p></details>
 <details><summary>What should I send support?</summary><p>Include the exact provider and symbol, H1 and M15 screenshots, both sets of inputs, session zone, alert text, timestamp and the bar you expected to qualify. Hide personal details. Email <a href="mailto:info@g-labs.software">info@g-labs.software</a>.</p></details>
 <p>Educational tools only. Trading involves risk. No trading result is promised.</p></section></main>
 <details id="archive"><summary>Earlier TradingView manual · previous edition only</summary>
-
 <!-- ============================================================= -->
 <!-- COVER PAGE                                                      -->
 <!-- ============================================================= -->
 <div class="page cover">
-  <div class="hero">
-    <div class="tv-badge">TradingView Edition</div>
-    <div class="hero-badge">G-Labs Software &mdash; Apex Pro Group Ltd</div>
-    <h1>BTMM State Engine Pro</h1>
-    <p class="subtitle">The Complete Market Maker Cycle Tracking System<br>for TradingView &mdash; Pine Script v6</p>
-    <div class="version-row">
-      <div class="version-pill"><strong>Indicator</strong> &mdash; Single-Chart Engine</div>
-      <div class="version-pill"><strong>Scanner</strong> &mdash; Up to 16 Pairs</div>
-      <div class="version-pill"><strong>Pine v6</strong> &mdash; 2026 Release</div>
-    </div>
-    <div style="margin-top:40px; color:rgba(255,255,255,0.35); font-size:12px;">
-      Welcome Pack &amp; Complete User Guide<br>
-      &copy; 2026 G-Labs Software. All rights reserved.
-    </div>
-  </div>
+<div class="hero">
+<div class="tv-badge">TradingView Edition</div>
+<div class="hero-badge">G-Labs Software — Apex Pro Group Ltd</div>
+<h1>BTMM State Engine Pro</h1>
+<p class="subtitle">The Complete Market Maker Cycle Tracking System<br/>for TradingView — Pine Script v6</p>
+<div class="version-row">
+<div class="version-pill"><strong>Indicator</strong> — Single-Chart Engine</div>
+<div class="version-pill"><strong>Scanner</strong> — Up to 16 Pairs</div>
+<div class="version-pill"><strong>Pine v6</strong> — 2026 Release</div>
 </div>
-
+<div style="margin-top:40px; color:rgba(255,255,255,0.35); font-size:12px;">
+      Welcome Pack &amp; Complete User Guide<br/>
+      © 2026 G-Labs Software. All rights reserved.
+    </div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 2: WHAT'S INCLUDED                                        -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 1</div>
-  <h2>What You Get</h2>
-  <p>The BTMM State Engine Pro for TradingView is a <strong>two-script system</strong> that brings institutional-grade Market Maker cycle tracking directly onto TradingView charts. No broker plugins, no external software &mdash; just add the indicators and trade.</p>
-
-  <div class="compare-grid">
-    <div class="compare-col indicator">
-      <h4 style="color:var(--blue);">BTMM State Engine Pro [G-Labs]</h4>
-      <p style="font-size:12px; color:var(--text-light); margin-bottom:10px;">The main indicator &mdash; applied to any single chart.</p>
-      <ul>
-        <li>Room-bound staircase level counting (L1&rarr;L2+)</li>
-        <li>Two-stage Peak Formation (pending &rarr; confirmed)</li>
-        <li>Retroactive room recolouring on PF confirmation</li>
-        <li>Stale room detection &amp; cycle reset</li>
-        <li>Asian Range box with Water (50 EMA) midline</li>
-        <li>5 EMAs (5, 13, 50, 200, 800) with custom colours</li>
-        <li>T1 / T2 / ID50 / Safety entry signals</li>
-        <li>Vector Candle + TDI + Cycle Direction filters</li>
-        <li>Yesterday High/Low &amp; Psychological levels</li>
-        <li>ADR tracking with exhaustion warnings</li>
-        <li>Kill Zone time strips (London &amp; NY)</li>
-        <li>Pro-styled dashboard with 12 data rows</li>
-        <li>30+ alert conditions</li>
-      </ul>
-    </div>
-    <div class="compare-col scanner">
-      <h4 style="color:var(--orange);">BTMM Multi-Pair Scanner Pro [G-Labs]</h4>
-      <p style="font-size:12px; color:var(--text-light); margin-bottom:10px;">The scanner &mdash; monitors up to 16 pairs from one chart.</p>
-      <ul>
-        <li>Two banks of 8 pairs (Bank 2 toggleable)</li>
-        <li>Full BTMM state engine per pair via <code>request.security()</code></li>
-        <li>Level, PF status, direction, phase for every pair</li>
-        <li>Real-time signal detection (T1/T2/ID50/Safety)</li>
-        <li>L3+ shift warning column</li>
-        <li>Stale detection per pair</li>
-        <li>ADR pips, Range pips &amp; ADR% columns</li>
-        <li>Cycle direction filter built-in</li>
-        <li>Potential reversal detection</li>
-        <li>Branded pro-styled dashboard table</li>
-        <li>Per-pair detailed runtime alerts</li>
-        <li>Kill Zone status footer</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="callout info">
-    <div class="callout-icon">&#x1F4CB;</div>
-    <div class="callout-body">
-      <strong>File Names</strong>
-      <code>BTMM_State_Engine_Pro_TV.pine</code> &mdash; The Indicator<br>
-      <code>BTMM_Multi_Pair_Scanner_Pro_TV.pine</code> &mdash; The Scanner
-    </div>
-  </div>
+<div class="section-num">PART 1</div>
+<h2>What You Get</h2>
+<p>The BTMM State Engine Pro for TradingView is a <strong>two-script system</strong> that brings institutional-grade Market Maker cycle tracking directly onto TradingView charts. No broker plugins, no external software — just add the indicators and trade.</p>
+<div class="compare-grid">
+<div class="compare-col indicator">
+<h4 style="color:var(--blue);">BTMM State Engine Pro [G-Labs]</h4>
+<p style="font-size:12px; color:var(--text-light); margin-bottom:10px;">The main indicator — applied to any single chart.</p>
+<ul>
+<li>Room-bound staircase level counting (L1→L2+)</li>
+<li>Two-stage Peak Formation (pending → confirmed)</li>
+<li>Retroactive room recolouring on PF confirmation</li>
+<li>Stale room detection &amp; cycle reset</li>
+<li>Asian Range box with Water (50 EMA) midline</li>
+<li>5 EMAs (5, 13, 50, 200, 800) with custom colours</li>
+<li>T1 / T2 / ID50 / Safety entry signals</li>
+<li>Vector Candle + TDI + Cycle Direction filters</li>
+<li>Yesterday High/Low &amp; Psychological levels</li>
+<li>ADR tracking with exhaustion warnings</li>
+<li>Kill Zone time strips (London &amp; NY)</li>
+<li>Pro-styled dashboard with 12 data rows</li>
+<li>30+ alert conditions</li>
+</ul>
 </div>
-
+<div class="compare-col scanner">
+<h4 style="color:var(--orange);">BTMM Multi-Pair Scanner Pro [G-Labs]</h4>
+<p style="font-size:12px; color:var(--text-light); margin-bottom:10px;">The scanner — monitors up to 16 pairs from one chart.</p>
+<ul>
+<li>Two banks of 8 pairs (Bank 2 toggleable)</li>
+<li>Full BTMM state engine per pair via <code>request.security()</code></li>
+<li>Level, PF status, direction, phase for every pair</li>
+<li>Real-time signal detection (T1/T2/ID50/Safety)</li>
+<li>L3+ shift warning column</li>
+<li>Stale detection per pair</li>
+<li>ADR pips, Range pips &amp; ADR% columns</li>
+<li>Cycle direction filter built-in</li>
+<li>Potential reversal detection</li>
+<li>Branded pro-styled dashboard table</li>
+<li>Per-pair detailed runtime alerts</li>
+<li>Kill Zone status footer</li>
+</ul>
+</div>
+</div>
+<div class="callout info">
+<div class="callout-icon">📋</div>
+<div class="callout-body">
+<strong>File Names</strong>
+<code>BTMM_State_Engine_Pro_TV.pine</code> — The Indicator<br/>
+<code>BTMM_Multi_Pair_Scanner_Pro_TV.pine</code> — The Scanner
+    </div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 3: INSTALLATION                                           -->
 <!-- ============================================================= -->
 <div class="page accent">
-  <div class="section-num">PART 2</div>
-  <h2>Installation Guide</h2>
-  <p>Adding the scripts to TradingView takes under two minutes.</p>
-
-  <h3>Method 1: Pine Editor (Recommended)</h3>
-  <div class="steps">
-    <div class="step">
-      <div class="step-body">
-        <h4>Open the Pine Editor</h4>
-        <p>At the bottom of any TradingView chart, click the <strong>Pine Editor</strong> tab. If it's collapsed, click the up-arrow or the tab name to expand it.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Paste the code</h4>
-        <p>Open <code>BTMM_State_Engine_Pro_TV.pine</code> in any text editor, select all (<strong>Ctrl+A</strong>), copy (<strong>Ctrl+C</strong>), then paste into the Pine Editor (<strong>Ctrl+V</strong>), replacing any existing code.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Save &amp; Add to Chart</h4>
-        <p>Press <strong>Ctrl+S</strong> to save, give it a name (e.g. "BTMM State Engine Pro"), then click <strong>"Add to Chart"</strong>. The indicator will appear on your chart immediately.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Repeat for the Scanner</h4>
-        <p>Open a <strong>new Pine Editor tab</strong> (click the "+" icon), paste <code>BTMM_Multi_Pair_Scanner_Pro_TV.pine</code>, save, and add to chart. The scanner table will appear.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="callout tip">
-    <div class="callout-icon">&#x2705;</div>
-    <div class="callout-body">
-      <strong>Pro Tip: Favourite the scripts</strong>
+<div class="section-num">PART 2</div>
+<h2>Installation Guide</h2>
+<p>Adding the scripts to TradingView takes under two minutes.</p>
+<h3>Method 1: Pine Editor (Recommended)</h3>
+<div class="steps">
+<div class="step">
+<div class="step-body">
+<h4>Open the Pine Editor</h4>
+<p>At the bottom of any TradingView chart, click the <strong>Pine Editor</strong> tab. If it's collapsed, click the up-arrow or the tab name to expand it.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Paste the code</h4>
+<p>Open <code>BTMM_State_Engine_Pro_TV.pine</code> in any text editor, select all (<strong>Ctrl+A</strong>), copy (<strong>Ctrl+C</strong>), then paste into the Pine Editor (<strong>Ctrl+V</strong>), replacing any existing code.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Save &amp; Add to Chart</h4>
+<p>Press <strong>Ctrl+S</strong> to save, give it a name (e.g. "BTMM State Engine Pro"), then click <strong>"Add to Chart"</strong>. The indicator will appear on your chart immediately.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Repeat for the Scanner</h4>
+<p>Open a <strong>new Pine Editor tab</strong> (click the "+" icon), paste <code>BTMM_Multi_Pair_Scanner_Pro_TV.pine</code>, save, and add to chart. The scanner table will appear.</p>
+</div>
+</div>
+</div>
+<div class="callout tip">
+<div class="callout-icon">✅</div>
+<div class="callout-body">
+<strong>Pro Tip: Favourite the scripts</strong>
       After adding, right-click the indicator name on the chart and select "Add to Favorites" (star icon). This lets you quickly re-add it to any chart from the Indicators panel.
     </div>
-  </div>
-
-  <h3>Recommended Chart Setup</h3>
-  <table>
-    <tr><th>Setting</th><th>Recommendation</th><th>Why</th></tr>
-    <tr><td>Timeframe</td><td><strong>M15</strong> (primary), H1 for structure</td><td>Best balance of signal frequency and accuracy</td></tr>
-    <tr><td>Chart Type</td><td>Candlestick</td><td>Required for Vector Candle filter</td></tr>
-    <tr><td>Session Timezone</td><td>Match your broker's server time</td><td>Ensures Asian Range aligns correctly</td></tr>
-    <tr><td>Max Bars</td><td>At least 5000</td><td>Enough history for 800 EMA and level counting</td></tr>
-  </table>
 </div>
-
+<h3>Recommended Chart Setup</h3>
+<table>
+<tr><th>Setting</th><th>Recommendation</th><th>Why</th></tr>
+<tr><td>Timeframe</td><td><strong>M15</strong> (primary), H1 for structure</td><td>Best balance of signal frequency and accuracy</td></tr>
+<tr><td>Chart Type</td><td>Candlestick</td><td>Required for Vector Candle filter</td></tr>
+<tr><td>Session Timezone</td><td>Match your broker's server time</td><td>Ensures Asian Range aligns correctly</td></tr>
+<tr><td>Max Bars</td><td>At least 5000</td><td>Enough history for 800 EMA and level counting</td></tr>
+</table>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 4: THE BTMM METHODOLOGY                                  -->
 <!-- ============================================================= -->
 <div class="page dark">
-  <div class="section-num">PART 3</div>
-  <h2>The BTMM Methodology</h2>
-  <p>The <strong>Beat The Market Maker</strong> (BTMM) system, pioneered by Steve Mauro, is built on one core insight: <em>Institutional market makers follow a predictable daily cycle to fill orders</em>.</p>
-
-  <h3>The Daily Cycle</h3>
-  <div class="flow">
-    <div class="flow-node" style="background:rgba(30,144,255,0.2); color:#5B9CF6; border:1px solid rgba(30,144,255,0.3);">Accumulation<br><small>Asian Session</small></div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-node" style="background:rgba(220,53,69,0.2); color:#FF6B6B; border:1px solid rgba(220,53,69,0.3);">Manipulation<br><small>Stop Hunt</small></div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-node" style="background:rgba(40,167,69,0.2); color:#5BDE7F; border:1px solid rgba(40,167,69,0.3);">Distribution<br><small>The Real Move</small></div>
-  </div>
-
-  <p><strong>Accumulation</strong> &mdash; During the Asian session, price trades in a tight range (the "Asian Range"). Market makers are quietly building positions.</p>
-  <p><strong>Manipulation</strong> &mdash; At London or NY open, price spikes beyond the Asian Range to trigger retail stop losses. This is the "stop hunt".</p>
-  <p><strong>Distribution</strong> &mdash; After sweeping liquidity, price reverses sharply in the opposite direction. This is the high-probability trade.</p>
-
-  <h3>Level Counting: The Room-Bound Staircase</h3>
-  <p>Each day's Asian Range creates a "room". If today's room clears above yesterday's &mdash; that's a <strong>Level Up</strong>. Rooms stack like a staircase:</p>
-
-  <div class="callout info">
-    <div class="callout-icon">&#x1F4CF;</div>
-    <div class="callout-body">
-      <strong>Close-Based Level Breaks</strong>
-      Level breaks use candle <strong>close</strong> prices, not wicks. A room only "clears" the previous room when closes confirm the move &mdash; this prevents false triggers from wick spikes and stop hunts. Core BTMM principle: the close is what matters, not the spike.
-    </div>
-  </div>
-
-  <div class="diagram-box">
-    <h4>Bullish Staircase &rarr; Peak Formation</h4>
-    <svg width="500" height="200" viewBox="0 0 500 200" style="display:block; margin:0 auto;">
-      <rect x="10" y="150" width="90" height="40" rx="6" fill="rgba(108,117,125,0.3)" stroke="#6C757D" stroke-width="2" stroke-dasharray="6"/>
-      <text x="55" y="175" text-anchor="middle" fill="#6C757D" font-size="13" font-weight="700">L1</text>
-      <rect x="120" y="110" width="90" height="40" rx="6" fill="rgba(255,215,0,0.25)" stroke="#FFD700" stroke-width="2" stroke-dasharray="6"/>
-      <text x="165" y="135" text-anchor="middle" fill="#FFD700" font-size="13" font-weight="700">L2 &#x26A0;</text>
-      <rect x="230" y="70" width="90" height="40" rx="6" fill="rgba(255,215,0,0.25)" stroke="#FFD700" stroke-width="2" stroke-dasharray="6"/>
-      <text x="275" y="95" text-anchor="middle" fill="#FFD700" font-size="13" font-weight="700">L3 &#x25B2;</text>
-      <rect x="340" y="120" width="90" height="40" rx="6" fill="rgba(220,53,69,0.25)" stroke="#DC3545" stroke-width="2" stroke-dasharray="6"/>
-      <text x="385" y="145" text-anchor="middle" fill="#DC3545" font-size="13" font-weight="700">PFH</text>
-      <line x1="100" y1="170" x2="120" y2="130" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4"/>
-      <line x1="210" y1="130" x2="230" y2="90" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4"/>
-      <line x1="320" y1="90" x2="340" y2="140" stroke="#DC3545" stroke-width="2" stroke-dasharray="4"/>
-      <text x="350" y="105" fill="#DC3545" font-size="11">Reversal!</text>
-      <text x="10" y="20" fill="rgba(255,255,255,0.3)" font-size="11">Each box = one Asian Range session</text>
-    </svg>
-  </div>
-
-  <p><strong>L1</strong> = First room (neutral direction). <strong>L2+</strong> = Peak Zone (reversal imminent). When the staircase reverses at L2 or higher &mdash; that's a <strong>Peak Formation</strong> (PFH for a top, PFL for a bottom).</p>
+<div class="section-num">PART 3</div>
+<h2>The BTMM Methodology</h2>
+<p>The <strong>Beat The Market Maker</strong> (BTMM) system, pioneered by Steve Mauro, is built on one core insight: <em>Institutional market makers follow a predictable daily cycle to fill orders</em>.</p>
+<h3>The Daily Cycle</h3>
+<div class="flow">
+<div class="flow-node" style="background:rgba(30,144,255,0.2); color:#5B9CF6; border:1px solid rgba(30,144,255,0.3);">Accumulation<br/><small>Asian Session</small></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node" style="background:rgba(220,53,69,0.2); color:#FF6B6B; border:1px solid rgba(220,53,69,0.3);">Manipulation<br/><small>Stop Hunt</small></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node" style="background:rgba(40,167,69,0.2); color:#5BDE7F; border:1px solid rgba(40,167,69,0.3);">Distribution<br/><small>The Real Move</small></div>
 </div>
-
+<p><strong>Accumulation</strong> — During the Asian session, price trades in a tight range (the "Asian Range"). Market makers are quietly building positions.</p>
+<p><strong>Manipulation</strong> — At London or NY open, price spikes beyond the Asian Range to trigger retail stop losses. This is the "stop hunt".</p>
+<p><strong>Distribution</strong> — After sweeping liquidity, price reverses sharply in the opposite direction. This is the high-probability trade.</p>
+<h3>Level Counting: The Room-Bound Staircase</h3>
+<p>Each day's Asian Range creates a "room". If today's room clears above yesterday's — that's a <strong>Level Up</strong>. Rooms stack like a staircase:</p>
+<div class="callout info">
+<div class="callout-icon">📏</div>
+<div class="callout-body">
+<strong>Close-Based Level Breaks</strong>
+      Level breaks use candle <strong>close</strong> prices, not wicks. A room only "clears" the previous room when closes confirm the move — this prevents false triggers from wick spikes and stop hunts. Core BTMM principle: the close is what matters, not the spike.
+    </div>
+</div>
+<div class="diagram-box">
+<h4>Bullish Staircase → Peak Formation</h4>
+<svg height="200" style="display:block; margin:0 auto;" viewbox="0 0 500 200" width="500">
+<rect fill="rgba(108,117,125,0.3)" height="40" rx="6" stroke="#6C757D" stroke-dasharray="6" stroke-width="2" width="90" x="10" y="150"></rect>
+<text fill="#6C757D" font-size="13" font-weight="700" text-anchor="middle" x="55" y="175">L1</text>
+<rect fill="rgba(255,215,0,0.25)" height="40" rx="6" stroke="#FFD700" stroke-dasharray="6" stroke-width="2" width="90" x="120" y="110"></rect>
+<text fill="#FFD700" font-size="13" font-weight="700" text-anchor="middle" x="165" y="135">L2 ⚠</text>
+<rect fill="rgba(255,215,0,0.25)" height="40" rx="6" stroke="#FFD700" stroke-dasharray="6" stroke-width="2" width="90" x="230" y="70"></rect>
+<text fill="#FFD700" font-size="13" font-weight="700" text-anchor="middle" x="275" y="95">L3 ▲</text>
+<rect fill="rgba(220,53,69,0.25)" height="40" rx="6" stroke="#DC3545" stroke-dasharray="6" stroke-width="2" width="90" x="340" y="120"></rect>
+<text fill="#DC3545" font-size="13" font-weight="700" text-anchor="middle" x="385" y="145">PFH</text>
+<line stroke="rgba(255,255,255,0.2)" stroke-dasharray="4" stroke-width="1" x1="100" x2="120" y1="170" y2="130"></line>
+<line stroke="rgba(255,255,255,0.2)" stroke-dasharray="4" stroke-width="1" x1="210" x2="230" y1="130" y2="90"></line>
+<line stroke="#DC3545" stroke-dasharray="4" stroke-width="2" x1="320" x2="340" y1="90" y2="140"></line>
+<text fill="#DC3545" font-size="11" x="350" y="105">Reversal!</text>
+<text fill="rgba(255,255,255,0.3)" font-size="11" x="10" y="20">Each box = one Asian Range session</text>
+</svg>
+</div>
+<p><strong>L1</strong> = First room (neutral direction). <strong>L2+</strong> = Peak Zone (reversal imminent). When the staircase reverses at L2 or higher — that's a <strong>Peak Formation</strong> (PFH for a top, PFL for a bottom).</p>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 5: ROOMS & PEAK FORMATIONS                                -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 4</div>
-  <h2>Rooms, Stale Detection &amp; Peak Formations</h2>
-
-  <h3>How Rooms Work</h3>
-  <p>Each Asian Range is compared to the previous one. Rooms connect <strong>edge-to-edge</strong> with no overlap &mdash; the previous room's right edge ends exactly where the next room's left edge begins, creating a clean staircase visual. There are three possible outcomes:</p>
-
-  <table>
-    <tr><th>Outcome</th><th>Condition</th><th>Effect</th></tr>
-    <tr>
-      <td><strong style="color:var(--blue);">Clear Up</strong></td>
-      <td>Today's low &ge; Yesterday's high</td>
-      <td>Level increments, room moves UP. New dotted-border rectangle drawn in <span style="color:var(--blue);">blue</span>.</td>
-    </tr>
-    <tr>
-      <td><strong style="color:var(--red);">Clear Down</strong></td>
-      <td>Today's high &le; Yesterday's low</td>
-      <td>Level increments, room moves DOWN. New rectangle drawn in <span style="color:var(--red);">red</span>.</td>
-    </tr>
-    <tr>
-      <td><strong style="color:var(--gray);">Overlap</strong></td>
-      <td>Ranges intersect</td>
-      <td>Room expands to contain both ranges. Room box count increases. No new level.</td>
-    </tr>
-  </table>
-
-  <h3>Stale Detection</h3>
-  <p>If a room accumulates too many overlapping Asian Ranges without breaking out, price is consolidating &mdash; the cycle has stalled. When the box count reaches the <code>Stale Threshold</code> (default: 5), the room goes stale. Unlike a full reset, stale <strong>preserves the current level and direction</strong>. A new room opens at the same level with <strong style="color:var(--gray);">grey</strong> colouring, and the label shows <strong>"Lx STALE"</strong> (e.g. "L3 STALE"). Because the direction is preserved, the next opposite break correctly triggers PFH/PFL.</p>
-
-  <div class="callout warn">
-    <div class="callout-icon">&#x26A0;</div>
-    <div class="callout-body">
-      <strong>Stale = No Trade</strong>
-      When a room is STALE, the indicator stops firing entry signals. The direction is remembered, not reset &mdash; so when a breakout finally occurs, the engine picks up exactly where it left off. The Room Boxes counter in the dashboard warns you as it approaches the threshold.
+<div class="section-num">PART 4</div>
+<h2>Rooms, Stale Detection &amp; Peak Formations</h2>
+<h3>How Rooms Work</h3>
+<p>Each Asian Range is compared to the previous one. Rooms connect <strong>edge-to-edge</strong> with no overlap — the previous room's right edge ends exactly where the next room's left edge begins, creating a clean staircase visual. There are three possible outcomes:</p>
+<table>
+<tr><th>Outcome</th><th>Condition</th><th>Effect</th></tr>
+<tr>
+<td><strong style="color:var(--blue);">Clear Up</strong></td>
+<td>Today's low ≥ Yesterday's high</td>
+<td>Level increments, room moves UP. New dotted-border rectangle drawn in <span style="color:var(--blue);">blue</span>.</td>
+</tr>
+<tr>
+<td><strong style="color:var(--red);">Clear Down</strong></td>
+<td>Today's high ≤ Yesterday's low</td>
+<td>Level increments, room moves DOWN. New rectangle drawn in <span style="color:var(--red);">red</span>.</td>
+</tr>
+<tr>
+<td><strong style="color:var(--gray);">Overlap</strong></td>
+<td>Ranges intersect</td>
+<td>Room expands to contain both ranges. Room box count increases. No new level.</td>
+</tr>
+</table>
+<h3>Stale Detection</h3>
+<p>If a room accumulates too many overlapping Asian Ranges without breaking out, price is consolidating — the cycle has stalled. When the box count reaches the <code>Stale Threshold</code> (default: 5), the room goes stale. Unlike a full reset, stale <strong>preserves the current level and direction</strong>. A new room opens at the same level with <strong style="color:var(--gray);">grey</strong> colouring, and the label shows <strong>"Lx STALE"</strong> (e.g. "L3 STALE"). Because the direction is preserved, the next opposite break correctly triggers PFH/PFL.</p>
+<div class="callout warn">
+<div class="callout-icon">⚠</div>
+<div class="callout-body">
+<strong>Stale = No Trade</strong>
+      When a room is STALE, the indicator stops firing entry signals. The direction is remembered, not reset — so when a breakout finally occurs, the engine picks up exactly where it left off. The Room Boxes counter in the dashboard warns you as it approaches the threshold.
     </div>
-  </div>
-
-  <h3>Two-Stage Peak Formation</h3>
-  <p>At L2 or higher, a direction reversal triggers a <strong>two-stage confirmation</strong>:</p>
-
-  <div class="flow">
-    <div class="flow-node" style="background:rgba(255,215,0,0.15); color:var(--gold); border:1px solid rgba(255,215,0,0.3);">L2+ Reached</div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-node" style="background:rgba(255,140,0,0.15); color:var(--orange); border:1px solid rgba(255,140,0,0.3);">PFH? / PFL?<br><small>Pending</small></div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-node" style="background:rgba(220,53,69,0.15); color:var(--red); border:1px solid rgba(220,53,69,0.3);">Next Clear Break</div>
-    <div class="flow-arrow">&rarr;</div>
-    <div class="flow-node" style="background:rgba(40,167,69,0.15); color:var(--green); border:1px solid rgba(40,167,69,0.3);">PFH / PFL<br><small>Confirmed!</small></div>
-  </div>
-
-  <p>PF labels use a simplified format: pending peaks show as <strong>PFH?</strong> / <strong>PFL?</strong>, and confirmed peaks as <strong>PFH &#x2713;</strong> / <strong>PFL &#x2713;</strong> &mdash; no level numbers in the labels.</p>
-
-  <p>Confirmation uses <strong>close-based prices</strong>: a PFL? is confirmed when the next room's lowest close exceeds the peak room's highest close, and a PFH? is confirmed when the next room's highest close falls below the peak room's lowest close. On confirmation, all rooms in the old cycle are <strong>retroactively recoloured</strong> &mdash; blue rooms turn red (PFH) or vice versa &mdash; giving you a clear visual history of where the cycle peaked.</p>
-
-  <div class="callout info">
-    <div class="callout-icon">&#x1F504;</div>
-    <div class="callout-body">
-      <strong>Peak Resets</strong>
-      After an initial peak (PFH/PFL), even L1 reversals create new peak references. The indicator tracks <code>lastPFHHigh</code> and <code>lastPFLLow</code> to stay alert during shallow pullbacks. Peak resets don't need L2+ &mdash; they only require an existing confirmed peak.
-    </div>
-  </div>
 </div>
-
+<h3>Two-Stage Peak Formation</h3>
+<p>At L2 or higher, a direction reversal triggers a <strong>two-stage confirmation</strong>:</p>
+<div class="flow">
+<div class="flow-node" style="background:rgba(255,215,0,0.15); color:var(--gold); border:1px solid rgba(255,215,0,0.3);">L2+ Reached</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node" style="background:rgba(255,140,0,0.15); color:var(--orange); border:1px solid rgba(255,140,0,0.3);">PFH? / PFL?<br/><small>Pending</small></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node" style="background:rgba(220,53,69,0.15); color:var(--red); border:1px solid rgba(220,53,69,0.3);">Next Clear Break</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node" style="background:rgba(40,167,69,0.15); color:var(--green); border:1px solid rgba(40,167,69,0.3);">PFH / PFL<br/><small>Confirmed!</small></div>
+</div>
+<p>PF labels use a simplified format: pending peaks show as <strong>PFH?</strong> / <strong>PFL?</strong>, and confirmed peaks as <strong>PFH ✓</strong> / <strong>PFL ✓</strong> — no level numbers in the labels.</p>
+<p>Confirmation uses <strong>close-based prices</strong>: a PFL? is confirmed when the next room's lowest close exceeds the peak room's highest close, and a PFH? is confirmed when the next room's highest close falls below the peak room's lowest close. On confirmation, all rooms in the old cycle are <strong>retroactively recoloured</strong> — blue rooms turn red (PFH) or vice versa — giving you a clear visual history of where the cycle peaked.</p>
+<div class="callout info">
+<div class="callout-icon">🔄</div>
+<div class="callout-body">
+<strong>Peak Resets</strong>
+      After an initial peak (PFH/PFL), even L1 reversals create new peak references. The indicator tracks <code>lastPFHHigh</code> and <code>lastPFLLow</code> to stay alert during shallow pullbacks. Peak resets don't need L2+ — they only require an existing confirmed peak.
+    </div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 6: EMAs & FILTERS                                         -->
 <!-- ============================================================= -->
 <div class="page tv">
-  <div class="section-num">PART 5</div>
-  <h2>The Five EMAs</h2>
-  <p>The State Engine plots five Exponential Moving Averages, each with a specific role in the BTMM framework:</p>
-
-  <div class="ema-stack">
-    <div class="ema-bar" style="background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.2);">
-      <div class="ema-dot" style="background:#FFD700;"></div>
-      <div class="ema-name" style="color:#FFD700;">EMA 5 (Fast)</div>
-      <div class="ema-role">Signal line &mdash; crosses EMA 13 to trigger entries</div>
-    </div>
-    <div class="ema-bar" style="background:rgba(220,53,69,0.1); border:1px solid rgba(220,53,69,0.2);">
-      <div class="ema-dot" style="background:#DC3545;"></div>
-      <div class="ema-name" style="color:#DC3545;">EMA 13 (Slow)</div>
-      <div class="ema-role">Trend confirmation line &mdash; partner to EMA 5</div>
-    </div>
-    <div class="ema-bar" style="background:rgba(0,206,209,0.1); border:1px solid rgba(0,206,209,0.2);">
-      <div class="ema-dot" style="background:#00CED1;"></div>
-      <div class="ema-name" style="color:#00CED1;">EMA 50 (Water)</div>
-      <div class="ema-role">Key pullback level for ID50 &amp; Safety entries — the "Water line"</div>
-    </div>
-    <div class="ema-bar" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);">
-      <div class="ema-dot" style="background:white;"></div>
-      <div class="ema-name" style="color:white;">EMA 200 (Mayo)</div>
-      <div class="ema-role">Major trend filter &mdash; above = bullish, below = bearish</div>
-    </div>
-    <div class="ema-bar" style="background:rgba(123,104,238,0.1); border:1px solid rgba(123,104,238,0.2);">
-      <div class="ema-dot" style="background:#7B68EE;"></div>
-      <div class="ema-name" style="color:#7B68EE;">EMA 800 (Blueberry)</div>
-      <div class="ema-role">Macro trend &mdash; institutional bias anchor</div>
-    </div>
-  </div>
-
-  <h3 style="margin-top:20px;">Signal Filters</h3>
-  <p>Three optional filters are applied before any signal fires:</p>
-
-  <table class="tv-table">
-    <tr><th>Filter</th><th>Logic</th><th>Purpose</th></tr>
-    <tr>
-      <td><strong style="color:#00CED1;">Vector Candle</strong></td>
-      <td>Current candle body &gt; 1.2&times; average of last 5</td>
-      <td>Ensures momentum behind the signal</td>
-    </tr>
-    <tr>
-      <td><strong style="color:#7B68EE;">TDI / RSI</strong></td>
-      <td>RSI signal line vs. trade line, plus zone check (30/50/70)</td>
-      <td>Confirms internal momentum alignment</td>
-    </tr>
-    <tr>
-      <td><strong style="color:#FFD700;">Cycle Direction</strong></td>
-      <td>Only BUY in UP cycles, only SELL in DOWN cycles (unless PF detected)</td>
-      <td>Prevents counter-trend signals in active trends</td>
-    </tr>
-  </table>
-
-  <div class="callout tip" style="background:rgba(40,167,69,0.1); border-color:#28A745;">
-    <div class="callout-icon">&#x2705;</div>
-    <div class="callout-body" style="color:#D1D4DC;">
-      <strong style="color:#28A745;">All filters are toggleable.</strong>
+<div class="section-num">PART 5</div>
+<h2>The Five EMAs</h2>
+<p>The State Engine plots five Exponential Moving Averages, each with a specific role in the BTMM framework:</p>
+<div class="ema-stack">
+<div class="ema-bar" style="background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.2);">
+<div class="ema-dot" style="background:#FFD700;"></div>
+<div class="ema-name" style="color:#FFD700;">EMA 5 (Fast)</div>
+<div class="ema-role">Signal line — crosses EMA 13 to trigger entries</div>
+</div>
+<div class="ema-bar" style="background:rgba(220,53,69,0.1); border:1px solid rgba(220,53,69,0.2);">
+<div class="ema-dot" style="background:#DC3545;"></div>
+<div class="ema-name" style="color:#DC3545;">EMA 13 (Slow)</div>
+<div class="ema-role">Trend confirmation line — partner to EMA 5</div>
+</div>
+<div class="ema-bar" style="background:rgba(0,206,209,0.1); border:1px solid rgba(0,206,209,0.2);">
+<div class="ema-dot" style="background:#00CED1;"></div>
+<div class="ema-name" style="color:#00CED1;">EMA 50 (Water)</div>
+<div class="ema-role">Key pullback level for ID50 &amp; Safety entries — the "Water line"</div>
+</div>
+<div class="ema-bar" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);">
+<div class="ema-dot" style="background:white;"></div>
+<div class="ema-name" style="color:white;">EMA 200 (Mayo)</div>
+<div class="ema-role">Major trend filter — above = bullish, below = bearish</div>
+</div>
+<div class="ema-bar" style="background:rgba(123,104,238,0.1); border:1px solid rgba(123,104,238,0.2);">
+<div class="ema-dot" style="background:#7B68EE;"></div>
+<div class="ema-name" style="color:#7B68EE;">EMA 800 (Blueberry)</div>
+<div class="ema-role">Macro trend — institutional bias anchor</div>
+</div>
+</div>
+<h3 style="margin-top:20px;">Signal Filters</h3>
+<p>Three optional filters are applied before any signal fires:</p>
+<table class="tv-table">
+<tr><th>Filter</th><th>Logic</th><th>Purpose</th></tr>
+<tr>
+<td><strong style="color:#00CED1;">Vector Candle</strong></td>
+<td>Current candle body &gt; 1.2× average of last 5</td>
+<td>Ensures momentum behind the signal</td>
+</tr>
+<tr>
+<td><strong style="color:#7B68EE;">TDI / RSI</strong></td>
+<td>RSI signal line vs. trade line, plus zone check (30/50/70)</td>
+<td>Confirms internal momentum alignment</td>
+</tr>
+<tr>
+<td><strong style="color:#FFD700;">Cycle Direction</strong></td>
+<td>Only BUY in UP cycles, only SELL in DOWN cycles (unless PF detected)</td>
+<td>Prevents counter-trend signals in active trends</td>
+</tr>
+</table>
+<div class="callout tip" style="background:rgba(40,167,69,0.1); border-color:#28A745;">
+<div class="callout-icon">✅</div>
+<div class="callout-body" style="color:#D1D4DC;">
+<strong style="color:#28A745;">All filters are toggleable.</strong>
       You can enable/disable each filter independently in the indicator settings. Start with all three ON for the highest-quality signals, then experiment.
     </div>
-  </div>
 </div>
-
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 7: ENTRY SIGNALS                                          -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 6</div>
-  <h2>Entry Signals Explained</h2>
-  <p>The State Engine classifies every EMA 5/13 crossover into one of four signal types based on price's relationship to the Asian Range and the 50 EMA:</p>
-
-  <div class="signal-grid">
-    <div class="signal-card buy">
-      <h4>T1 &mdash; Stop Hunt Entry</h4>
-      <p>Price has broken <strong>below</strong> the Asian Range low (for BUY) or <strong>above</strong> the high (for SELL), then EMA cross occurs. This is the classic BTMM stop-hunt reversal &mdash; the highest probability setup.</p>
-    </div>
-    <div class="signal-card sell">
-      <h4>T2 &mdash; Standard Entry</h4>
-      <p>EMA cross occurs while price remains <strong>within</strong> the Asian Range zone. No stop hunt detected. Good continuation signal within an established trend.</p>
-    </div>
-    <div class="signal-card id50">
-      <h4>ID50 &mdash; Water (50 EMA) Bounce</h4>
-      <p>EMA cross occurs and price is near the 50 EMA (within 15 pips). This is the "Institutional Dynamic" pullback entry. Appears when price respects the ID50 line without having broken the range first.</p>
-    </div>
-    <div class="signal-card safety">
-      <h4>Safety &mdash; Post-Break Pullback</h4>
-      <p>Price has already broken the Asian Range, <strong>then</strong> pulls back to the 50 EMA and crosses. This is a re-entry after the initial move &mdash; a "safety" second chance trade.</p>
-    </div>
-  </div>
-
-  <h3>Visual Signal Elements</h3>
-  <p>Each valid signal places three elements on the chart:</p>
-  <table>
-    <tr><th>Element</th><th>Colour</th><th>Description</th></tr>
-    <tr><td>Label</td><td>Green (BUY) / Red (SELL) / Teal (ID50) / Gold (Safety)</td><td>Shows "BUY T1", "SELL T2", etc. at the signal bar</td></tr>
-    <tr><td>SL Line</td><td style="color:var(--red);">Red</td><td>Stop Loss line projected 15 bars forward. Distance = <code>SL Buffer</code> pips from signal bar</td></tr>
-    <tr><td>TP Line</td><td style="color:var(--green);">Green</td><td>Take Profit projected at 1&times; Asian Range width from entry</td></tr>
-    <tr><td>Entry Line</td><td style="color:var(--gray);">White (dashed)</td><td>Marks the close price at signal bar</td></tr>
-  </table>
-
-  <div class="callout info">
-    <div class="callout-icon">&#x1F4A1;</div>
-    <div class="callout-body">
-      <strong>Filtered signals</strong>
+<div class="section-num">PART 6</div>
+<h2>Entry Signals Explained</h2>
+<p>The State Engine classifies every EMA 5/13 crossover into one of four signal types based on price's relationship to the Asian Range and the 50 EMA:</p>
+<div class="signal-grid">
+<div class="signal-card buy">
+<h4>T1 — Stop Hunt Entry</h4>
+<p>Price has broken <strong>below</strong> the Asian Range low (for BUY) or <strong>above</strong> the high (for SELL), then EMA cross occurs. This is the classic BTMM stop-hunt reversal — the highest probability setup.</p>
+</div>
+<div class="signal-card sell">
+<h4>T2 — Standard Entry</h4>
+<p>EMA cross occurs while price remains <strong>within</strong> the Asian Range zone. No stop hunt detected. Good continuation signal within an established trend.</p>
+</div>
+<div class="signal-card id50">
+<h4>ID50 — Water (50 EMA) Bounce</h4>
+<p>EMA cross occurs and price is near the 50 EMA (within 15 pips). This is the "Institutional Dynamic" pullback entry. Appears when price respects the ID50 line without having broken the range first.</p>
+</div>
+<div class="signal-card safety">
+<h4>Safety — Post-Break Pullback</h4>
+<p>Price has already broken the Asian Range, <strong>then</strong> pulls back to the 50 EMA and crosses. This is a re-entry after the initial move — a "safety" second chance trade.</p>
+</div>
+</div>
+<h3>Visual Signal Elements</h3>
+<p>Each valid signal places three elements on the chart:</p>
+<table>
+<tr><th>Element</th><th>Colour</th><th>Description</th></tr>
+<tr><td>Label</td><td>Green (BUY) / Red (SELL) / Teal (ID50) / Gold (Safety)</td><td>Shows "BUY T1", "SELL T2", etc. at the signal bar</td></tr>
+<tr><td>SL Line</td><td style="color:var(--red);">Red</td><td>Stop Loss line projected 15 bars forward. Distance = <code>SL Buffer</code> pips from signal bar</td></tr>
+<tr><td>TP Line</td><td style="color:var(--green);">Green</td><td>Take Profit projected at 1× Asian Range width from entry</td></tr>
+<tr><td>Entry Line</td><td style="color:var(--gray);">White (dashed)</td><td>Marks the close price at signal bar</td></tr>
+</table>
+<div class="callout info">
+<div class="callout-icon">💡</div>
+<div class="callout-body">
+<strong>Filtered signals</strong>
       If <code>Show Filtered-Out Signals</code> is enabled, signals that fail the Vector or TDI filter appear as gray "SKIP" labels with the reason (e.g. "(Vec)" or "(TDI)"). Useful for learning why signals were rejected.
     </div>
-  </div>
 </div>
-
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 8: INDICATOR DASHBOARD                                    -->
 <!-- ============================================================= -->
 <div class="page dark">
-  <div class="section-num">PART 7</div>
-  <h2>The Indicator Dashboard</h2>
-  <p>The on-chart dashboard gives you a complete state snapshot at a glance. It appears as a compact table in your chosen corner.</p>
-
-  <div class="dash-mock">
-    <div class="dash-header">STATE ENGINE PRO</div>
-    <div class="dash-row">
-      <span class="dash-label">Level</span>
-      <span class="dash-value" style="color:#1E90FF;">L2</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Direction</span>
-      <span class="dash-value" style="color:#1E90FF;">UP</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Phase</span>
-      <span class="dash-value" style="color:#1E90FF;">Trend</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Peak Form</span>
-      <span class="dash-value" style="color:#6C757D;">&mdash;</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Room Boxes</span>
-      <span class="dash-value" style="color:white;">2 / 5</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Kill Zone</span>
-      <span class="dash-value" style="color:#28A745;">LONDON</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">ADR</span>
-      <span class="dash-value" style="color:#1E90FF;">42.3 / 78.1 (54%)</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Mayo (200)</span>
-      <span class="dash-value" style="color:#1E90FF;">ABOVE &#x25B2;</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Status</span>
-      <span class="dash-value" style="color:#28A745;">READY</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Time</span>
-      <span class="dash-value" style="color:white;">09:45</span>
-    </div>
-    <div class="dash-row">
-      <span class="dash-label">Symbol</span>
-      <span class="dash-value" style="color:#00CED1;">EURUSD</span>
-    </div>
-  </div>
-
-  <h3>Dashboard Fields Explained</h3>
-  <table>
-    <tr><th>Field</th><th>Values</th><th>Colour Key</th></tr>
-    <tr><td><strong>Level</strong></td><td>L1, L2, L3+, or L# STALE</td><td>Blue=UP, Red=DOWN, Gray=Neutral/Stale</td></tr>
-    <tr><td><strong>Direction</strong></td><td>UP, DOWN, or &mdash;</td><td>Blue=UP, Red=DOWN</td></tr>
-    <tr><td><strong>Phase</strong></td><td>Init, Trend, Peak Zone, Reversal, STALE</td><td>Blue=Trend, Gold=Peak, Red=Reversal, Gray=Stale</td></tr>
-    <tr><td><strong>Peak Form</strong></td><td>PFH &#x2713;, PFL &#x2713;, PFH?, PFL?, or &mdash;</td><td>Red=PFH, Blue=PFL</td></tr>
-    <tr><td><strong>Room Boxes</strong></td><td>count / max</td><td>Orange when near threshold</td></tr>
-    <tr><td><strong>Kill Zone</strong></td><td>LONDON, NEW YORK, CLOSED</td><td>Green=Active, Red=Closed</td></tr>
-    <tr><td><strong>ADR</strong></td><td>Range / ATR (ADR%)</td><td>White&lt;60%, Blue 60-80%, Orange 80-100%, Red &gt;100%</td></tr>
-    <tr><td><strong>Mayo (200)</strong></td><td>ABOVE / BELOW</td><td>Blue=Above (bullish), Red=Below (bearish)</td></tr>
-    <tr><td><strong>Status</strong></td><td>READY, ASIAN, WAIT KZ, STALE</td><td>Green=Ready, Orange=Waiting</td></tr>
-  </table>
+<div class="section-num">PART 7</div>
+<h2>The Indicator Dashboard</h2>
+<p>The on-chart dashboard gives you a complete state snapshot at a glance. It appears as a compact table in your chosen corner.</p>
+<div class="dash-mock">
+<div class="dash-header">STATE ENGINE PRO</div>
+<div class="dash-row">
+<span class="dash-label">Level</span>
+<span class="dash-value" style="color:#1E90FF;">L2</span>
 </div>
-
+<div class="dash-row">
+<span class="dash-label">Direction</span>
+<span class="dash-value" style="color:#1E90FF;">UP</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Phase</span>
+<span class="dash-value" style="color:#1E90FF;">Trend</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Peak Form</span>
+<span class="dash-value" style="color:#6C757D;">—</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Room Boxes</span>
+<span class="dash-value" style="color:white;">2 / 5</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Kill Zone</span>
+<span class="dash-value" style="color:#28A745;">LONDON</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">ADR</span>
+<span class="dash-value" style="color:#1E90FF;">42.3 / 78.1 (54%)</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Mayo (200)</span>
+<span class="dash-value" style="color:#1E90FF;">ABOVE ▲</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Status</span>
+<span class="dash-value" style="color:#28A745;">READY</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Time</span>
+<span class="dash-value" style="color:white;">09:45</span>
+</div>
+<div class="dash-row">
+<span class="dash-label">Symbol</span>
+<span class="dash-value" style="color:#00CED1;">EURUSD</span>
+</div>
+</div>
+<h3>Dashboard Fields Explained</h3>
+<table>
+<tr><th>Field</th><th>Values</th><th>Colour Key</th></tr>
+<tr><td><strong>Level</strong></td><td>L1, L2, L3+, or L# STALE</td><td>Blue=UP, Red=DOWN, Gray=Neutral/Stale</td></tr>
+<tr><td><strong>Direction</strong></td><td>UP, DOWN, or —</td><td>Blue=UP, Red=DOWN</td></tr>
+<tr><td><strong>Phase</strong></td><td>Init, Trend, Peak Zone, Reversal, STALE</td><td>Blue=Trend, Gold=Peak, Red=Reversal, Gray=Stale</td></tr>
+<tr><td><strong>Peak Form</strong></td><td>PFH ✓, PFL ✓, PFH?, PFL?, or —</td><td>Red=PFH, Blue=PFL</td></tr>
+<tr><td><strong>Room Boxes</strong></td><td>count / max</td><td>Orange when near threshold</td></tr>
+<tr><td><strong>Kill Zone</strong></td><td>LONDON, NEW YORK, CLOSED</td><td>Green=Active, Red=Closed</td></tr>
+<tr><td><strong>ADR</strong></td><td>Range / ATR (ADR%)</td><td>White&lt;60%, Blue 60-80%, Orange 80-100%, Red &gt;100%</td></tr>
+<tr><td><strong>Mayo (200)</strong></td><td>ABOVE / BELOW</td><td>Blue=Above (bullish), Red=Below (bearish)</td></tr>
+<tr><td><strong>Status</strong></td><td>READY, ASIAN, WAIT KZ, STALE</td><td>Green=Ready, Orange=Waiting</td></tr>
+</table>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 9: SCANNER OVERVIEW                                       -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 8</div>
-  <h2>The Multi-Pair Scanner</h2>
-  <p>The scanner runs the full BTMM state engine on up to <strong>16 currency pairs simultaneously</strong>, displaying everything in a single dashboard table. No need to flip between charts &mdash; see the entire market at a glance.</p>
-
-  <h3>How It Works</h3>
-  <p>The scanner uses TradingView's <code>request.security()</code> function to fetch data for each pair and run the BTMM state logic remotely. Bank 1 (pairs 1-8) is always active. Bank 2 (pairs 9-16) can be toggled on when needed. The scanner function is memory-optimised &mdash; it returns compact tuples with no internal arrays, keeping it stable in replay mode and on lower timeframes.</p>
-
-  <div class="callout warn">
-    <div class="callout-icon">&#x26A0;</div>
-    <div class="callout-body">
-      <strong>TradingView Limits</strong>
-      TradingView allows a maximum of ~40 <code>request.security()</code> calls per script. Bank 1 uses 16 calls (8 pairs &times; 2: state + ADR). Bank 2 uses another 16. With both banks enabled, 32 calls are used. This is within limits but leaves little room for additional data feeds.
+<div class="section-num">PART 8</div>
+<h2>The Multi-Pair Scanner</h2>
+<p>The scanner runs the full BTMM state engine on up to <strong>16 currency pairs simultaneously</strong>, displaying everything in a single dashboard table. No need to flip between charts — see the entire market at a glance.</p>
+<h3>How It Works</h3>
+<p>The scanner uses TradingView's <code>request.security()</code> function to fetch data for each pair and run the BTMM state logic remotely. Bank 1 (pairs 1-8) is always active. Bank 2 (pairs 9-16) can be toggled on when needed. The scanner function is memory-optimised — it returns compact tuples with no internal arrays, keeping it stable in replay mode and on lower timeframes.</p>
+<div class="callout warn">
+<div class="callout-icon">⚠</div>
+<div class="callout-body">
+<strong>TradingView Limits</strong>
+      TradingView allows a maximum of ~40 <code>request.security()</code> calls per script. Bank 1 uses 16 calls (8 pairs × 2: state + ADR). Bank 2 uses another 16. With both banks enabled, 32 calls are used. This is within limits but leaves little room for additional data feeds.
     </div>
-  </div>
-
-  <h3>Scanner Table Layout</h3>
-  <div class="scanner-mock">
-    <table style="width:100%;">
-      <tr>
-        <th>PAIR</th><th>LVL</th><th>PEAK</th><th>DIR</th><th>SIGNAL</th><th>KZ</th><th>L3 WARN</th><th>PHASE</th><th>ADR</th><th>RNG</th><th>ADR%</th>
-      </tr>
-      <tr>
-        <td>EURUSD</td>
-        <td style="color:#1E90FF;">L2</td>
-        <td style="color:#6C757D;">&mdash;</td>
-        <td style="color:#1E90FF;">&#x25B2;</td>
-        <td style="color:#28A745;">BUY T1</td>
-        <td style="color:#28A745;">Active</td>
-        <td style="color:rgba(255,255,255,0.3);">&mdash;</td>
-        <td style="color:#1E90FF;">Trend</td>
-        <td style="color:#00CED1;">78.2</td>
-        <td style="color:#FFD700;">42.1</td>
-        <td style="color:white;">54%</td>
-      </tr>
-      <tr>
-        <td>GBPUSD</td>
-        <td style="color:#DC3545;">L3</td>
-        <td style="color:#DC3545;">PFH?</td>
-        <td style="color:#DC3545;">&#x25BC;</td>
-        <td style="color:rgba(255,255,255,0.3);">&mdash;</td>
-        <td style="color:#28A745;">Active</td>
-        <td style="color:#FFD700;">&#x25BC; SHIFT</td>
-        <td style="color:#FFD700;">Peak</td>
-        <td style="color:#00CED1;">102.5</td>
-        <td style="color:#FFD700;">88.3</td>
-        <td style="color:#FF8C00;">86%</td>
-      </tr>
-      <tr>
-        <td>USDJPY</td>
-        <td style="color:#1E90FF;">L1</td>
-        <td style="color:#1E90FF;">PFL</td>
-        <td style="color:#1E90FF;">&#x25B2;</td>
-        <td style="color:rgba(255,255,255,0.3);">&mdash;</td>
-        <td style="color:#DC3545;">Wait</td>
-        <td style="color:rgba(255,255,255,0.3);">&mdash;</td>
-        <td style="color:#DC3545;">Rev</td>
-        <td style="color:#00CED1;">95.0</td>
-        <td style="color:#FFD700;">31.2</td>
-        <td style="color:white;">33%</td>
-      </tr>
-      <tr>
-        <td colspan="11" style="text-align:center; color:rgba(30,144,255,0.5); font-size:10px; padding:6px;">KZ: LDN &nbsp;|&nbsp; 09:45 &nbsp;|&nbsp; BTMM State Engine Pro [G-Labs]</td>
-      </tr>
-    </table>
-  </div>
-
-  <h3>Scanner Column Guide</h3>
-  <table>
-    <tr><th>Column</th><th>Shows</th><th>Colours</th></tr>
-    <tr><td><strong>PAIR</strong></td><td>Symbol name (exchange prefix stripped)</td><td>White</td></tr>
-    <tr><td><strong>LVL</strong></td><td>Current level (L1, L2, L3+). "!" suffix = stale</td><td>Blue=UP, Red=DOWN. Orange bg if stale</td></tr>
-    <tr><td><strong>PEAK</strong></td><td>Peak Formation status: PFH, PFL, PFH?, PFL?, PFL&#x21BB;, PFH&#x21BB;</td><td>Red=PFH, Blue=PFL, &#x21BB;=potential reversal</td></tr>
-    <tr><td><strong>DIR</strong></td><td>&#x25B2; (UP), &#x25BC; (DOWN), or &mdash;</td><td>Blue/Red/Gray</td></tr>
-    <tr><td><strong>SIGNAL</strong></td><td>Active signal (BUY T1, SELL Safety, etc.) or &mdash;</td><td>Green=BUY, Red=SELL</td></tr>
-    <tr><td><strong>KZ</strong></td><td>Active or Wait</td><td>Green/Red</td></tr>
-    <tr><td><strong>L3 WARN</strong></td><td>&#x25BC; SHIFT or &#x25B2; SHIFT at L3+</td><td>Gold when active</td></tr>
-    <tr><td><strong>PHASE</strong></td><td>Init, Trend, Peak, Rev, STALE</td><td>Blue/Gold/Red/Gray</td></tr>
-    <tr><td><strong>ADR</strong></td><td>Average Daily Range in pips</td><td>Teal</td></tr>
-    <tr><td><strong>RNG</strong></td><td>Today's range in pips</td><td>Gold</td></tr>
-    <tr><td><strong>ADR%</strong></td><td>Today's range as % of ADR</td><td>White&rarr;Blue&rarr;Orange&rarr;Red</td></tr>
-  </table>
 </div>
-
+<h3>Scanner Table Layout</h3>
+<div class="scanner-mock">
+<table style="width:100%;">
+<tr>
+<th>PAIR</th><th>LVL</th><th>PEAK</th><th>DIR</th><th>SIGNAL</th><th>KZ</th><th>L3 WARN</th><th>PHASE</th><th>ADR</th><th>RNG</th><th>ADR%</th>
+</tr>
+<tr>
+<td>EURUSD</td>
+<td style="color:#1E90FF;">L2</td>
+<td style="color:#6C757D;">—</td>
+<td style="color:#1E90FF;">▲</td>
+<td style="color:#28A745;">BUY T1</td>
+<td style="color:#28A745;">Active</td>
+<td style="color:rgba(255,255,255,0.3);">—</td>
+<td style="color:#1E90FF;">Trend</td>
+<td style="color:#00CED1;">78.2</td>
+<td style="color:#FFD700;">42.1</td>
+<td style="color:white;">54%</td>
+</tr>
+<tr>
+<td>GBPUSD</td>
+<td style="color:#DC3545;">L3</td>
+<td style="color:#DC3545;">PFH?</td>
+<td style="color:#DC3545;">▼</td>
+<td style="color:rgba(255,255,255,0.3);">—</td>
+<td style="color:#28A745;">Active</td>
+<td style="color:#FFD700;">▼ SHIFT</td>
+<td style="color:#FFD700;">Peak</td>
+<td style="color:#00CED1;">102.5</td>
+<td style="color:#FFD700;">88.3</td>
+<td style="color:#FF8C00;">86%</td>
+</tr>
+<tr>
+<td>USDJPY</td>
+<td style="color:#1E90FF;">L1</td>
+<td style="color:#1E90FF;">PFL</td>
+<td style="color:#1E90FF;">▲</td>
+<td style="color:rgba(255,255,255,0.3);">—</td>
+<td style="color:#DC3545;">Wait</td>
+<td style="color:rgba(255,255,255,0.3);">—</td>
+<td style="color:#DC3545;">Rev</td>
+<td style="color:#00CED1;">95.0</td>
+<td style="color:#FFD700;">31.2</td>
+<td style="color:white;">33%</td>
+</tr>
+<tr>
+<td colspan="11" style="text-align:center; color:rgba(30,144,255,0.5); font-size:10px; padding:6px;">KZ: LDN  |  09:45  |  BTMM State Engine Pro [G-Labs]</td>
+</tr>
+</table>
+</div>
+<h3>Scanner Column Guide</h3>
+<table>
+<tr><th>Column</th><th>Shows</th><th>Colours</th></tr>
+<tr><td><strong>PAIR</strong></td><td>Symbol name (exchange prefix stripped)</td><td>White</td></tr>
+<tr><td><strong>LVL</strong></td><td>Current level (L1, L2, L3+). "!" suffix = stale</td><td>Blue=UP, Red=DOWN. Orange bg if stale</td></tr>
+<tr><td><strong>PEAK</strong></td><td>Peak Formation status: PFH, PFL, PFH?, PFL?, PFL↻, PFH↻</td><td>Red=PFH, Blue=PFL, ↻=potential reversal</td></tr>
+<tr><td><strong>DIR</strong></td><td>▲ (UP), ▼ (DOWN), or —</td><td>Blue/Red/Gray</td></tr>
+<tr><td><strong>SIGNAL</strong></td><td>Active signal (BUY T1, SELL Safety, etc.) or —</td><td>Green=BUY, Red=SELL</td></tr>
+<tr><td><strong>KZ</strong></td><td>Active or Wait</td><td>Green/Red</td></tr>
+<tr><td><strong>L3 WARN</strong></td><td>▼ SHIFT or ▲ SHIFT at L3+</td><td>Gold when active</td></tr>
+<tr><td><strong>PHASE</strong></td><td>Init, Trend, Peak, Rev, STALE</td><td>Blue/Gold/Red/Gray</td></tr>
+<tr><td><strong>ADR</strong></td><td>Average Daily Range in pips</td><td>Teal</td></tr>
+<tr><td><strong>RNG</strong></td><td>Today's range in pips</td><td>Gold</td></tr>
+<tr><td><strong>ADR%</strong></td><td>Today's range as % of ADR</td><td>White→Blue→Orange→Red</td></tr>
+</table>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 10: CONFIGURATION — INDICATOR                             -->
 <!-- ============================================================= -->
 <div class="page accent">
-  <div class="section-num">PART 9</div>
-  <h2>Indicator Configuration Guide</h2>
-  <p>All settings are accessible via the indicator's Settings panel (gear icon or double-click the indicator name).</p>
-
-  <h3>Asian Session</h3>
-  <div class="config-grid">
-    <div class="config-card">
-      <div class="config-name">Session Timezone</div>
-      <div class="config-default">Default: Europe/London</div>
-      <p class="config-desc">Must match your broker's server timezone for the Asian Range to align correctly. Common values: <code>Europe/London</code>, <code>UTC</code>, <code>America/New_York</code>, <code>UTC+2</code>.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Asian Session</div>
-      <div class="config-default">Default: 2200-0500</div>
-      <p class="config-desc">The 7-hour Asian consolidation window. Adjust if your broker's chart time differs from the timezone setting.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Asian Box Fill / Border</div>
-      <div class="config-default">Default: Teal (85% transparent)</div>
-      <p class="config-desc">Colour of the Asian Range rectangle drawn on the chart. The border is drawn with less transparency for visibility.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Show ID50 Midline</div>
-      <div class="config-default">Default: ON</div>
-      <p class="config-desc">Draws a dashed horizontal line at the midpoint of the Asian Range. Useful for gauging price position within the box.</p>
-    </div>
-  </div>
-
-  <h3>Level Counting</h3>
-  <div class="config-grid">
-    <div class="config-card">
-      <div class="config-name">Stale: Max Boxes Per Level</div>
-      <div class="config-default">Default: 5 (range: 2-10)</div>
-      <p class="config-desc">How many overlapping Asian Ranges are allowed in one room before it's marked STALE. Lower = stricter, Higher = more patient.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Room Fill / Border colours</div>
-      <div class="config-default">UP=Blue, DOWN=Red, Neutral=Gray</div>
-      <p class="config-desc">Customise the dotted-border room rectangles that wrap each level. They recolour retroactively on PF confirmation.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Show Level Labels on Rooms</div>
-      <div class="config-default">Default: ON</div>
-      <p class="config-desc">Shows level labels above each room rectangle at <code>size.normal</code> for maximum visibility. Labels have coloured semi-transparent backgrounds &mdash; blue for UP rooms, red for DOWN, grey for neutral/stale. PFH/PFL labels get distinct coloured backgrounds to stand out.</p>
-    </div>
-  </div>
-
-  <h3>Signal Filters</h3>
-  <div class="config-grid">
-    <div class="config-card">
-      <div class="config-name">Vector Candle Filter</div>
-      <div class="config-default">Default: ON</div>
-      <p class="config-desc">Only fires signals when the trigger candle's body is &gt;1.2&times; the 5-bar average. Ensures momentum.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">TDI / RSI Filter</div>
-      <div class="config-default">Default: ON</div>
-      <p class="config-desc">Checks RSI signal vs. trade line alignment plus zone thresholds (30/50/70).</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Cycle Direction Filter</div>
-      <div class="config-default">Default: ON</div>
-      <p class="config-desc">Blocks counter-trend signals. BUY only when cycle is UP, SELL only when DOWN. PF detection overrides this.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">SL Buffer</div>
-      <div class="config-default">Default: 15 pips</div>
-      <p class="config-desc">Distance in pips from signal bar to the projected Stop Loss line. Adjust per your risk tolerance.</p>
-    </div>
-  </div>
+<div class="section-num">PART 9</div>
+<h2>Indicator Configuration Guide</h2>
+<p>All settings are accessible via the indicator's Settings panel (gear icon or double-click the indicator name).</p>
+<h3>Asian Session</h3>
+<div class="config-grid">
+<div class="config-card">
+<div class="config-name">Session Timezone</div>
+<div class="config-default">Default: Europe/London</div>
+<p class="config-desc">Must match your broker's server timezone for the Asian Range to align correctly. Common values: <code>Europe/London</code>, <code>UTC</code>, <code>America/New_York</code>, <code>UTC+2</code>.</p>
 </div>
-
+<div class="config-card">
+<div class="config-name">Asian Session</div>
+<div class="config-default">Default: 2200-0500</div>
+<p class="config-desc">The 7-hour Asian consolidation window. Adjust if your broker's chart time differs from the timezone setting.</p>
+</div>
+<div class="config-card">
+<div class="config-name">Asian Box Fill / Border</div>
+<div class="config-default">Default: Teal (85% transparent)</div>
+<p class="config-desc">Colour of the Asian Range rectangle drawn on the chart. The border is drawn with less transparency for visibility.</p>
+</div>
+<div class="config-card">
+<div class="config-name">Show ID50 Midline</div>
+<div class="config-default">Default: ON</div>
+<p class="config-desc">Draws a dashed horizontal line at the midpoint of the Asian Range. Useful for gauging price position within the box.</p>
+</div>
+</div>
+<h3>Level Counting</h3>
+<div class="config-grid">
+<div class="config-card">
+<div class="config-name">Stale: Max Boxes Per Level</div>
+<div class="config-default">Default: 5 (range: 2-10)</div>
+<p class="config-desc">How many overlapping Asian Ranges are allowed in one room before it's marked STALE. Lower = stricter, Higher = more patient.</p>
+</div>
+<div class="config-card">
+<div class="config-name">Room Fill / Border colours</div>
+<div class="config-default">UP=Blue, DOWN=Red, Neutral=Gray</div>
+<p class="config-desc">Customise the dotted-border room rectangles that wrap each level. They recolour retroactively on PF confirmation.</p>
+</div>
+<div class="config-card">
+<div class="config-name">Show Level Labels on Rooms</div>
+<div class="config-default">Default: ON</div>
+<p class="config-desc">Shows level labels above each room rectangle at <code>size.normal</code> for maximum visibility. Labels have coloured semi-transparent backgrounds — blue for UP rooms, red for DOWN, grey for neutral/stale. PFH/PFL labels get distinct coloured backgrounds to stand out.</p>
+</div>
+</div>
+<h3>Signal Filters</h3>
+<div class="config-grid">
+<div class="config-card">
+<div class="config-name">Vector Candle Filter</div>
+<div class="config-default">Default: ON</div>
+<p class="config-desc">Only fires signals when the trigger candle's body is &gt;1.2× the 5-bar average. Ensures momentum.</p>
+</div>
+<div class="config-card">
+<div class="config-name">TDI / RSI Filter</div>
+<div class="config-default">Default: ON</div>
+<p class="config-desc">Checks RSI signal vs. trade line alignment plus zone thresholds (30/50/70).</p>
+</div>
+<div class="config-card">
+<div class="config-name">Cycle Direction Filter</div>
+<div class="config-default">Default: ON</div>
+<p class="config-desc">Blocks counter-trend signals. BUY only when cycle is UP, SELL only when DOWN. PF detection overrides this.</p>
+</div>
+<div class="config-card">
+<div class="config-name">SL Buffer</div>
+<div class="config-default">Default: 15 pips</div>
+<p class="config-desc">Distance in pips from signal bar to the projected Stop Loss line. Adjust per your risk tolerance.</p>
+</div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 11: CONFIGURATION — SCANNER                               -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 10</div>
-  <h2>Scanner Configuration Guide</h2>
-
-  <h3>Pairs</h3>
-  <p>The scanner has two banks of 8 pairs each. Bank 1 is always active. Bank 2 is off by default and can be enabled with the <code>Enable Pairs 9-16</code> toggle.</p>
-
-  <table>
-    <tr><th>Bank</th><th>Default Pairs</th><th>request.security() Calls</th></tr>
-    <tr>
-      <td><strong>Bank 1</strong> (Always On)</td>
-      <td>EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, NZDUSD, USDCHF, EURGBP</td>
-      <td>16 (8&times;2: state + ADR)</td>
-    </tr>
-    <tr>
-      <td><strong>Bank 2</strong> (Optional)</td>
-      <td>GBPJPY, EURJPY, AUDJPY, CADJPY, GBPAUD, EURAUD, GBPCAD, EURCHF</td>
-      <td>+16 (32 total)</td>
-    </tr>
-  </table>
-
-  <div class="callout info">
-    <div class="callout-icon">&#x1F4A1;</div>
-    <div class="callout-body">
-      <strong>Custom Pairs</strong>
-      You can change any pair in the settings. Click the pair input field and type or search for any TradingView symbol &mdash; forex, crypto, indices, or commodities. The BTMM logic adapts automatically.
+<div class="section-num">PART 10</div>
+<h2>Scanner Configuration Guide</h2>
+<h3>Pairs</h3>
+<p>The scanner has two banks of 8 pairs each. Bank 1 is always active. Bank 2 is off by default and can be enabled with the <code>Enable Pairs 9-16</code> toggle.</p>
+<table>
+<tr><th>Bank</th><th>Default Pairs</th><th>request.security() Calls</th></tr>
+<tr>
+<td><strong>Bank 1</strong> (Always On)</td>
+<td>EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, NZDUSD, USDCHF, EURGBP</td>
+<td>16 (8×2: state + ADR)</td>
+</tr>
+<tr>
+<td><strong>Bank 2</strong> (Optional)</td>
+<td>GBPJPY, EURJPY, AUDJPY, CADJPY, GBPAUD, EURAUD, GBPCAD, EURCHF</td>
+<td>+16 (32 total)</td>
+</tr>
+</table>
+<div class="callout info">
+<div class="callout-icon">💡</div>
+<div class="callout-body">
+<strong>Custom Pairs</strong>
+      You can change any pair in the settings. Click the pair input field and type or search for any TradingView symbol — forex, crypto, indices, or commodities. The BTMM logic adapts automatically.
     </div>
-  </div>
-
-  <h3>Display Settings</h3>
-  <div class="config-grid">
-    <div class="config-card">
-      <div class="config-name">Position</div>
-      <div class="config-default">Default: Bottom Right</div>
-      <p class="config-desc">Where the scanner table appears on the chart. Options: Bottom Right, Bottom Left, Top Right, Top Left.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Background Transparency</div>
-      <div class="config-default">Default: 20</div>
-      <p class="config-desc">0 = fully opaque, 100 = fully transparent. Adjust so the table is readable without obscuring chart data.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Show ADR Column</div>
-      <div class="config-default">Default: ON</div>
-      <p class="config-desc">Toggles the ADR, Range, and ADR% columns. Disable for a more compact table.</p>
-    </div>
-    <div class="config-card">
-      <div class="config-name">Show Phase Column</div>
-      <div class="config-default">Default: ON</div>
-      <p class="config-desc">Toggles the Phase column (Init/Trend/Peak/Rev/STALE). Disable for narrower display.</p>
-    </div>
-  </div>
-
-  <h3>Stale Threshold</h3>
-  <p>The scanner has its own <code>Stale Threshold</code> setting (default: 5), which works identically to the indicator's room stale detection. Stale preserves the current level and direction &mdash; it opens a new room at the same level with grey colouring. Stale pairs show an "!" suffix on their level and an orange background in the scanner table.</p>
 </div>
-
+<h3>Display Settings</h3>
+<div class="config-grid">
+<div class="config-card">
+<div class="config-name">Position</div>
+<div class="config-default">Default: Bottom Right</div>
+<p class="config-desc">Where the scanner table appears on the chart. Options: Bottom Right, Bottom Left, Top Right, Top Left.</p>
+</div>
+<div class="config-card">
+<div class="config-name">Background Transparency</div>
+<div class="config-default">Default: 20</div>
+<p class="config-desc">0 = fully opaque, 100 = fully transparent. Adjust so the table is readable without obscuring chart data.</p>
+</div>
+<div class="config-card">
+<div class="config-name">Show ADR Column</div>
+<div class="config-default">Default: ON</div>
+<p class="config-desc">Toggles the ADR, Range, and ADR% columns. Disable for a more compact table.</p>
+</div>
+<div class="config-card">
+<div class="config-name">Show Phase Column</div>
+<div class="config-default">Default: ON</div>
+<p class="config-desc">Toggles the Phase column (Init/Trend/Peak/Rev/STALE). Disable for narrower display.</p>
+</div>
+</div>
+<h3>Stale Threshold</h3>
+<p>The scanner has its own <code>Stale Threshold</code> setting (default: 5), which works identically to the indicator's room stale detection. Stale preserves the current level and direction — it opens a new room at the same level with grey colouring. Stale pairs show an "!" suffix on their level and an orange background in the scanner table.</p>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 12: REFERENCE LINES & ADR                                 -->
 <!-- ============================================================= -->
 <div class="page dark">
-  <div class="section-num">PART 11</div>
-  <h2>Reference Lines &amp; ADR</h2>
-
-  <h3>Yesterday High / Low</h3>
-  <p>Orange dashed lines mark the previous day's high and low. These act as key support/resistance levels and are commonly targeted by market makers during stop hunts.</p>
-
-  <h3>Psychological Levels</h3>
-  <p>When enabled, dotted gray lines appear at round-number price levels (every 50 pips for standard pairs, adjusted for JPY). These are institutional order-cluster zones.</p>
-
-  <h3>Zone Modes (ZN)</h3>
-  <p>The indicator includes optional zone overlays that visualise accumulation and distribution areas within each room. Select a mode via the <code>Zone Mode</code> setting:</p>
-
-  <table>
-    <tr><th>Mode</th><th>Name</th><th>Description</th></tr>
-    <tr>
-      <td><strong style="color:var(--cyan);">ZN0</strong></td>
-      <td>Off (default)</td>
-      <td>Zones disabled &mdash; no extra rectangles drawn.</td>
-    </tr>
-    <tr>
-      <td><strong style="color:var(--cyan);">ZN1</strong></td>
-      <td>AR Union</td>
-      <td>A dashed rectangle showing the union of all Asian Range boxes within the current room. Highlights the full accumulation zone.</td>
-    </tr>
-    <tr>
-      <td><strong style="color:var(--cyan);">ZN2</strong></td>
-      <td>Candle Extremes</td>
-      <td>A dotted rectangle covering all candle wicks (high to low) across the room's full timespan. Shows the complete distribution range.</td>
-    </tr>
-  </table>
-
-  <div class="callout tip">
-    <div class="callout-icon">&#x2705;</div>
-    <div class="callout-body">
-      <strong>Zones help you see the bigger picture</strong>
+<div class="section-num">PART 11</div>
+<h2>Reference Lines &amp; ADR</h2>
+<h3>Yesterday High / Low</h3>
+<p>Orange dashed lines mark the previous day's high and low. These act as key support/resistance levels and are commonly targeted by market makers during stop hunts.</p>
+<h3>Psychological Levels</h3>
+<p>When enabled, dotted gray lines appear at round-number price levels (every 50 pips for standard pairs, adjusted for JPY). These are institutional order-cluster zones.</p>
+<h3>Zone Modes (ZN)</h3>
+<p>The indicator includes optional zone overlays that visualise accumulation and distribution areas within each room. Select a mode via the <code>Zone Mode</code> setting:</p>
+<table>
+<tr><th>Mode</th><th>Name</th><th>Description</th></tr>
+<tr>
+<td><strong style="color:var(--cyan);">ZN0</strong></td>
+<td>Off (default)</td>
+<td>Zones disabled — no extra rectangles drawn.</td>
+</tr>
+<tr>
+<td><strong style="color:var(--cyan);">ZN1</strong></td>
+<td>AR Union</td>
+<td>A dashed rectangle showing the union of all Asian Range boxes within the current room. Highlights the full accumulation zone.</td>
+</tr>
+<tr>
+<td><strong style="color:var(--cyan);">ZN2</strong></td>
+<td>Candle Extremes</td>
+<td>A dotted rectangle covering all candle wicks (high to low) across the room's full timespan. Shows the complete distribution range.</td>
+</tr>
+</table>
+<div class="callout tip">
+<div class="callout-icon">✅</div>
+<div class="callout-body">
+<strong>Zones help you see the bigger picture</strong>
       ZN1 (AR Union) reveals where market makers accumulated orders across multiple sessions. ZN2 (Candle Extremes) shows the full price range they engineered. Both help identify key support/resistance for the current cycle.
     </div>
-  </div>
-
-  <h3>Average Daily Range (ADR)</h3>
-  <p>ADR is calculated from <strong>Daily timeframe data</strong> (not the chart timeframe), ensuring accurate values regardless of which timeframe you're viewing. The dashboard shows today's range in pips, the ADR in pips, and the ADR% used. The colour coding tells you at a glance how much room is left:</p>
-
-  <table>
-    <tr><th>ADR%</th><th>Meaning</th><th>Colour</th><th>Action</th></tr>
-    <tr>
-      <td>&lt; 60%</td>
-      <td>Range barely started</td>
-      <td style="color:white;">White</td>
-      <td>Full room for the move &mdash; ideal trading conditions</td>
-    </tr>
-    <tr>
-      <td>60-80%</td>
-      <td>Range developing</td>
-      <td style="color:#1E90FF;">Blue</td>
-      <td>Proceed with normal position sizing</td>
-    </tr>
-    <tr>
-      <td>80-100%</td>
-      <td>Range nearly exhausted</td>
-      <td style="color:#FF8C00;">Orange</td>
-      <td>Reduce position size, tighten stops</td>
-    </tr>
-    <tr>
-      <td>&gt; 100%</td>
-      <td>Range exceeded</td>
-      <td style="color:#DC3545;">Red</td>
-      <td>Avoid new trades &mdash; the daily move is done</td>
-    </tr>
-  </table>
-
-  <div class="callout warn">
-    <div class="callout-icon">&#x26A0;</div>
-    <div class="callout-body">
-      <strong>ADR &gt; 100% = Stop Trading</strong>
+</div>
+<h3>Average Daily Range (ADR)</h3>
+<p>ADR is calculated from <strong>Daily timeframe data</strong> (not the chart timeframe), ensuring accurate values regardless of which timeframe you're viewing. The dashboard shows today's range in pips, the ADR in pips, and the ADR% used. The colour coding tells you at a glance how much room is left:</p>
+<table>
+<tr><th>ADR%</th><th>Meaning</th><th>Colour</th><th>Action</th></tr>
+<tr>
+<td>&lt; 60%</td>
+<td>Range barely started</td>
+<td style="color:white;">White</td>
+<td>Full room for the move — ideal trading conditions</td>
+</tr>
+<tr>
+<td>60-80%</td>
+<td>Range developing</td>
+<td style="color:#1E90FF;">Blue</td>
+<td>Proceed with normal position sizing</td>
+</tr>
+<tr>
+<td>80-100%</td>
+<td>Range nearly exhausted</td>
+<td style="color:#FF8C00;">Orange</td>
+<td>Reduce position size, tighten stops</td>
+</tr>
+<tr>
+<td>&gt; 100%</td>
+<td>Range exceeded</td>
+<td style="color:#DC3545;">Red</td>
+<td>Avoid new trades — the daily move is done</td>
+</tr>
+</table>
+<div class="callout warn">
+<div class="callout-icon">⚠</div>
+<div class="callout-body">
+<strong>ADR &gt; 100% = Stop Trading</strong>
       When ADR% turns red, the pair has already moved its full average daily range. New entries have poor risk/reward because there's limited room left for the move. Wait for the next session.
     </div>
-  </div>
 </div>
-
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 13: ALERTS                                                -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 12</div>
-  <h2>Alerts &amp; Notifications</h2>
-  <p>Both scripts include two types of alerts: <strong>Alert Conditions</strong> (manual setup via TradingView's alert dialog) and <strong>Runtime Alerts</strong> (fire automatically when you set an "Any alert() call" alert).</p>
-
-  <h3>Setting Up Alerts</h3>
-  <div class="steps">
-    <div class="step">
-      <div class="step-body">
-        <h4>Open the Alert Dialog</h4>
-        <p>Press <strong>Alt+A</strong> (or click the alarm clock icon in the right toolbar).</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Select the Indicator</h4>
-        <p>In the "Condition" dropdown, choose <strong>"BTMM State Engine Pro [G-Labs]"</strong> (or the Scanner).</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Choose the Condition</h4>
-        <p>For specific alerts: select from the dropdown (e.g. "BUY T1", "PF Confirmed").<br>
-        For all alerts at once: select <strong>"Any alert() function call"</strong> &mdash; this catches every runtime alert the script fires.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Configure Delivery</h4>
-        <p>Choose your notification method: App notification, Email, Webhook, or SMS. Set expiration and click <strong>Create</strong>.</p>
-      </div>
-    </div>
-  </div>
-
-  <h3>Indicator Alert List</h3>
-  <table>
-    <tr><th>Alert</th><th>Fires When</th></tr>
-    <tr><td>PF Pending</td><td>L2+ reversal detected &mdash; PFH? or PFL? set</td></tr>
-    <tr><td>PF Confirmed</td><td>Pending PF confirmed by next clear break</td></tr>
-    <tr><td>Room Stale</td><td>Room accumulates max overlapping boxes</td></tr>
-    <tr><td>London / NY KZ Start</td><td>Kill zone session begins</td></tr>
-    <tr><td>BUY T1 / T2 / ID50 / Safety</td><td>Respective buy signal fires</td></tr>
-    <tr><td>SELL T1 / T2 / ID50 / Safety</td><td>Respective sell signal fires</td></tr>
-    <tr><td>Any BUY / Any SELL / Any Entry</td><td>Combined conditions</td></tr>
-  </table>
-
-  <h3>Scanner Alert List</h3>
-  <p>The scanner fires per-pair runtime alerts with detailed messages including the pair name, signal type, level, direction, and peak formation status:</p>
-  <div class="callout info">
-    <div class="callout-icon">&#x1F514;</div>
-    <div class="callout-body">
-      <strong>Example Scanner Alert Message:</strong><br>
-      <code style="font-size:11px;">BTMM Pro: BUY T1 | EURUSD | 1.0842 | L2 UP | &mdash;</code>
-    </div>
-  </div>
+<div class="section-num">PART 12</div>
+<h2>Alerts &amp; Notifications</h2>
+<p>Both scripts include two types of alerts: <strong>Alert Conditions</strong> (manual setup via TradingView's alert dialog) and <strong>Runtime Alerts</strong> (fire automatically when you set an "Any alert() call" alert).</p>
+<h3>Setting Up Alerts</h3>
+<div class="steps">
+<div class="step">
+<div class="step-body">
+<h4>Open the Alert Dialog</h4>
+<p>Press <strong>Alt+A</strong> (or click the alarm clock icon in the right toolbar).</p>
 </div>
-
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Select the Indicator</h4>
+<p>In the "Condition" dropdown, choose <strong>"BTMM State Engine Pro [G-Labs]"</strong> (or the Scanner).</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Choose the Condition</h4>
+<p>For specific alerts: select from the dropdown (e.g. "BUY T1", "PF Confirmed").<br/>
+        For all alerts at once: select <strong>"Any alert() function call"</strong> — this catches every runtime alert the script fires.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Configure Delivery</h4>
+<p>Choose your notification method: App notification, Email, Webhook, or SMS. Set expiration and click <strong>Create</strong>.</p>
+</div>
+</div>
+</div>
+<h3>Indicator Alert List</h3>
+<table>
+<tr><th>Alert</th><th>Fires When</th></tr>
+<tr><td>PF Pending</td><td>L2+ reversal detected — PFH? or PFL? set</td></tr>
+<tr><td>PF Confirmed</td><td>Pending PF confirmed by next clear break</td></tr>
+<tr><td>Room Stale</td><td>Room accumulates max overlapping boxes</td></tr>
+<tr><td>London / NY KZ Start</td><td>Kill zone session begins</td></tr>
+<tr><td>BUY T1 / T2 / ID50 / Safety</td><td>Respective buy signal fires</td></tr>
+<tr><td>SELL T1 / T2 / ID50 / Safety</td><td>Respective sell signal fires</td></tr>
+<tr><td>Any BUY / Any SELL / Any Entry</td><td>Combined conditions</td></tr>
+</table>
+<h3>Scanner Alert List</h3>
+<p>The scanner fires per-pair runtime alerts with detailed messages including the pair name, signal type, level, direction, and peak formation status:</p>
+<div class="callout info">
+<div class="callout-icon">🔔</div>
+<div class="callout-body">
+<strong>Example Scanner Alert Message:</strong><br/>
+<code style="font-size:11px;">BTMM Pro: BUY T1 | EURUSD | 1.0842 | L2 UP | —</code>
+</div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 14: TRADING PLAYBOOK                                      -->
 <!-- ============================================================= -->
 <div class="page dark">
-  <div class="section-num">PART 13</div>
-  <h2>The Complete Trading Playbook</h2>
-
-  <h3>Pre-Session Checklist</h3>
-  <div class="steps" style="counter-reset:step;">
-    <div class="step" style="color:rgba(255,255,255,0.85);">
-      <div class="step-body">
-        <h4 style="color:white;">Check the Scanner</h4>
-        <p style="color:rgba(255,255,255,0.7);">Open the scanner and identify pairs at L1 (fresh reversal) or early L2 (established trend). These are your primary watchlist. Pairs at L2+ are already in the peak zone &mdash; only trade these if you're looking for PF reversals.</p>
-      </div>
-    </div>
-    <div class="step" style="color:rgba(255,255,255,0.85);">
-      <div class="step-body">
-        <h4 style="color:white;">Check ADR%</h4>
-        <p style="color:rgba(255,255,255,0.7);">Filter out any pairs already above 80% ADR &mdash; the daily move is nearly done. Focus on pairs below 60%.</p>
-      </div>
-    </div>
-    <div class="step" style="color:rgba(255,255,255,0.85);">
-      <div class="step-body">
-        <h4 style="color:white;">Switch to Indicator Chart</h4>
-        <p style="color:rgba(255,255,255,0.7);">Open the best candidate pair with the State Engine indicator on M15. Check the dashboard: Level, Phase, Mayo status, and Kill Zone.</p>
-      </div>
-    </div>
-    <div class="step" style="color:rgba(255,255,255,0.85);">
-      <div class="step-body">
-        <h4 style="color:white;">Wait for Kill Zone</h4>
-        <p style="color:rgba(255,255,255,0.7);">If KZ is "CLOSED", wait. The best signals occur during London (08:00-11:00) and NY (13:00-16:00) sessions.</p>
-      </div>
-    </div>
-    <div class="step" style="color:rgba(255,255,255,0.85);">
-      <div class="step-body">
-        <h4 style="color:white;">Execute on Signal</h4>
-        <p style="color:rgba(255,255,255,0.7);">When a labelled signal appears (BUY/SELL + type), enter with SL at the indicated red line and TP at the green line. Prefer T1 signals as they have the highest win rate.</p>
-      </div>
-    </div>
-  </div>
-
-  <h3>Golden Rules</h3>
-  <table style="color:rgba(255,255,255,0.85);">
-    <tr><th>#</th><th>Rule</th></tr>
-    <tr><td>1</td><td>Never trade during the Asian session &mdash; that's accumulation, not distribution</td></tr>
-    <tr><td>2</td><td>T1 (Stop Hunt) entries are the highest probability &mdash; prioritise them</td></tr>
-    <tr><td>3</td><td>If ADR% is red (&gt;100%), the daily move is done &mdash; stand aside</td></tr>
-    <tr><td>4</td><td>STALE rooms mean no clear direction &mdash; wait for a breakout</td></tr>
-    <tr><td>5</td><td>PFH/PFL confirmed = trend change &mdash; start looking for signals in the new direction</td></tr>
-    <tr><td>6</td><td>Always use the scanner to find the best pair, then switch to the indicator for precision</td></tr>
-    <tr><td>7</td><td>Mayo (200 EMA) alignment increases probability &mdash; trade with the macro trend</td></tr>
-    <tr><td>8</td><td>Risk 1-2% per trade maximum &mdash; the system gives you an edge, but no signal is 100%</td></tr>
-  </table>
+<div class="section-num">PART 13</div>
+<h2>The Complete Trading Playbook</h2>
+<h3>Pre-Session Checklist</h3>
+<div class="steps" style="counter-reset:step;">
+<div class="step" style="color:rgba(255,255,255,0.85);">
+<div class="step-body">
+<h4 style="color:white;">Check the Scanner</h4>
+<p style="color:rgba(255,255,255,0.7);">Open the scanner and identify pairs at L1 (fresh reversal) or early L2 (established trend). These are your primary watchlist. Pairs at L2+ are already in the peak zone — only trade these if you're looking for PF reversals.</p>
 </div>
-
+</div>
+<div class="step" style="color:rgba(255,255,255,0.85);">
+<div class="step-body">
+<h4 style="color:white;">Check ADR%</h4>
+<p style="color:rgba(255,255,255,0.7);">Filter out any pairs already above 80% ADR — the daily move is nearly done. Focus on pairs below 60%.</p>
+</div>
+</div>
+<div class="step" style="color:rgba(255,255,255,0.85);">
+<div class="step-body">
+<h4 style="color:white;">Switch to Indicator Chart</h4>
+<p style="color:rgba(255,255,255,0.7);">Open the best candidate pair with the State Engine indicator on M15. Check the dashboard: Level, Phase, Mayo status, and Kill Zone.</p>
+</div>
+</div>
+<div class="step" style="color:rgba(255,255,255,0.85);">
+<div class="step-body">
+<h4 style="color:white;">Wait for Kill Zone</h4>
+<p style="color:rgba(255,255,255,0.7);">If KZ is "CLOSED", wait. The best signals occur during London (08:00-11:00) and NY (13:00-16:00) sessions.</p>
+</div>
+</div>
+<div class="step" style="color:rgba(255,255,255,0.85);">
+<div class="step-body">
+<h4 style="color:white;">Execute on Signal</h4>
+<p style="color:rgba(255,255,255,0.7);">When a labelled signal appears (BUY/SELL + type), enter with SL at the indicated red line and TP at the green line. Prefer T1 signals as they have the highest win rate.</p>
+</div>
+</div>
+</div>
+<h3>Golden Rules</h3>
+<table style="color:rgba(255,255,255,0.85);">
+<tr><th>#</th><th>Rule</th></tr>
+<tr><td>1</td><td>Never trade during the Asian session — that's accumulation, not distribution</td></tr>
+<tr><td>2</td><td>T1 (Stop Hunt) entries are the highest probability — prioritise them</td></tr>
+<tr><td>3</td><td>If ADR% is red (&gt;100%), the daily move is done — stand aside</td></tr>
+<tr><td>4</td><td>STALE rooms mean no clear direction — wait for a breakout</td></tr>
+<tr><td>5</td><td>PFH/PFL confirmed = trend change — start looking for signals in the new direction</td></tr>
+<tr><td>6</td><td>Always use the scanner to find the best pair, then switch to the indicator for precision</td></tr>
+<tr><td>7</td><td>Mayo (200 EMA) alignment increases probability — trade with the macro trend</td></tr>
+<tr><td>8</td><td>Risk 1-2% per trade maximum — the system gives you an edge, but no signal is 100%</td></tr>
+</table>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 15: YOUR FIRST SESSION                                    -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 14</div>
-  <h2>Your First Trading Session</h2>
-  <p>Follow this step-by-step walkthrough for your first live session with the State Engine Pro.</p>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-body">
-        <h4>Set Up Two Chart Tabs</h4>
-        <p><strong>Tab 1:</strong> Any chart with the <strong>Scanner</strong> indicator added. This is your "command centre".<br>
-        <strong>Tab 2:</strong> EURUSD M15 with the <strong>Indicator</strong> added. This is your "execution chart".</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Configure Timezone</h4>
-        <p>On both scripts, set <code>Session Timezone</code> to match your broker's server time. If unsure, check TradingView's bottom-right time display vs. your broker's platform.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Verify Asian Range</h4>
-        <p>On the indicator chart, scroll back and confirm the teal Asian Range boxes align with the Asian session hours (roughly 22:00 - 05:00 London time). If they're misaligned, adjust the timezone or session times.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Set Up "Any alert()" Alert</h4>
-        <p>Press Alt+A, select the Indicator, choose "Any alert() function call", enable app notifications, and create. Repeat for the Scanner. You'll now get alerts for every signal, PF, and KZ start.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Wait for London Open</h4>
-        <p>Watch the scanner. When the KZ column turns green ("Active") for your pairs and the indicator dashboard shows "READY", you're in the trading window.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-body">
-        <h4>Take Your First Signal</h4>
-        <p>When a BUY T1 or SELL T1 label appears on the indicator chart, enter the trade with the displayed SL and TP levels. Record the result in your journal.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="callout tip">
-    <div class="callout-icon">&#x2705;</div>
-    <div class="callout-body">
-      <strong>Demo first!</strong>
+<div class="section-num">PART 14</div>
+<h2>Your First Trading Session</h2>
+<p>Follow this step-by-step walkthrough for your first live session with the State Engine Pro.</p>
+<div class="steps">
+<div class="step">
+<div class="step-body">
+<h4>Set Up Two Chart Tabs</h4>
+<p><strong>Tab 1:</strong> Any chart with the <strong>Scanner</strong> indicator added. This is your "command centre".<br/>
+<strong>Tab 2:</strong> EURUSD M15 with the <strong>Indicator</strong> added. This is your "execution chart".</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Configure Timezone</h4>
+<p>On both scripts, set <code>Session Timezone</code> to match your broker's server time. If unsure, check TradingView's bottom-right time display vs. your broker's platform.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Verify Asian Range</h4>
+<p>On the indicator chart, scroll back and confirm the teal Asian Range boxes align with the Asian session hours (roughly 22:00 - 05:00 London time). If they're misaligned, adjust the timezone or session times.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Set Up "Any alert()" Alert</h4>
+<p>Press Alt+A, select the Indicator, choose "Any alert() function call", enable app notifications, and create. Repeat for the Scanner. You'll now get alerts for every signal, PF, and KZ start.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Wait for London Open</h4>
+<p>Watch the scanner. When the KZ column turns green ("Active") for your pairs and the indicator dashboard shows "READY", you're in the trading window.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-body">
+<h4>Take Your First Signal</h4>
+<p>When a BUY T1 or SELL T1 label appears on the indicator chart, enter the trade with the displayed SL and TP levels. Record the result in your journal.</p>
+</div>
+</div>
+</div>
+<div class="callout tip">
+<div class="callout-icon">✅</div>
+<div class="callout-body">
+<strong>Demo first!</strong>
       Practice on a paper trading account for at least one week before going live. Track your signals, note which types work best for each pair, and build confidence in reading the dashboard.
     </div>
-  </div>
-
-  <div class="callout info">
-    <div class="callout-icon">&#x23EA;</div>
-    <div class="callout-body">
-      <strong>Bar Replay Compatible</strong>
-      Both the indicator and scanner work in TradingView's <strong>bar replay mode</strong>. Use replay to practice identifying level breaks and peak formations in real time &mdash; the dashboard updates correctly on each replayed bar. This is the fastest way to build pattern recognition without waiting for live sessions.
-    </div>
-  </div>
 </div>
-
+<div class="callout info">
+<div class="callout-icon">⏪</div>
+<div class="callout-body">
+<strong>Bar Replay Compatible</strong>
+      Both the indicator and scanner work in TradingView's <strong>bar replay mode</strong>. Use replay to practice identifying level breaks and peak formations in real time — the dashboard updates correctly on each replayed bar. This is the fastest way to build pattern recognition without waiting for live sessions.
+    </div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 16: TROUBLESHOOTING                                       -->
 <!-- ============================================================= -->
 <div class="page accent">
-  <div class="section-num">PART 15</div>
-  <h2>Troubleshooting &amp; Common Issues</h2>
-
-  <div class="issue-card">
-    <h4>Asian Range boxes are in the wrong place</h4>
-    <p>The most common issue. Your <code>Session Timezone</code> doesn't match your broker's server time.</p>
-    <p class="fix">Fix: Change the timezone setting. Try <code>Europe/London</code>, <code>UTC</code>, or your broker's specific timezone. Compare the box position to when you know the Asian session should be.</p>
-  </div>
-
-  <div class="issue-card">
-    <h4>No signals appearing</h4>
-    <p>Several possible causes:</p>
-    <p class="fix">Fix: (1) Check if <code>Filter Signals by Kill Zones</code> is ON &mdash; signals only fire during KZ hours. (2) Check if the room is STALE. (3) Check if all three filters are ON &mdash; try disabling one at a time. (4) Ensure you're on M15 timeframe.</p>
-  </div>
-
-  <div class="issue-card">
-    <h4>Scanner shows same data for all pairs in Bank 2</h4>
-    <p>Bank 2 is disabled by default. When disabled, the Bank 2 <code>request.security()</code> calls fall back to pair1's data.</p>
-    <p class="fix">Fix: Enable <code>Enable Pairs 9-16</code> in the scanner settings.</p>
-  </div>
-
-  <div class="issue-card">
-    <h4>"Too many request.security() calls" error</h4>
-    <p>TradingView limits the number of security calls per script.</p>
-    <p class="fix">Fix: If using both banks, ensure you haven't added other indicators that also use <code>request.security()</code> on the same chart. Alternatively, disable Bank 2 and run two scanner instances on separate chart tabs.</p>
-  </div>
-
-  <div class="issue-card">
-    <h4>Rooms / Labels / Lines hitting the max limit</h4>
-    <p>TradingView allows max 500 boxes, 500 lines, and 500 labels per indicator.</p>
-    <p class="fix">Fix: Reduce the visible history by zooming in. The indicator draws objects for each session, so very long history windows can hit limits. Alternatively, hide optional elements (Psychological Levels, Yesterday H/L, Show Invalid Signals).</p>
-  </div>
-
-  <div class="issue-card">
-    <h4>Level counting seems wrong</h4>
-    <p>Level counting requires the current bar's timeframe to properly detect session boundaries.</p>
-    <p class="fix">Fix: Use M15 or H1 timeframes. Very high timeframes (D, W) don't have intra-day session detection. Very low timeframes (M1) work but may be slow due to the large number of bars processed.</p>
-  </div>
+<div class="section-num">PART 15</div>
+<h2>Troubleshooting &amp; Common Issues</h2>
+<div class="issue-card">
+<h4>Asian Range boxes are in the wrong place</h4>
+<p>The most common issue. Your <code>Session Timezone</code> doesn't match your broker's server time.</p>
+<p class="fix">Fix: Change the timezone setting. Try <code>Europe/London</code>, <code>UTC</code>, or your broker's specific timezone. Compare the box position to when you know the Asian session should be.</p>
 </div>
-
+<div class="issue-card">
+<h4>No signals appearing</h4>
+<p>Several possible causes:</p>
+<p class="fix">Fix: (1) Check if <code>Filter Signals by Kill Zones</code> is ON — signals only fire during KZ hours. (2) Check if the room is STALE. (3) Check if all three filters are ON — try disabling one at a time. (4) Ensure you're on M15 timeframe.</p>
+</div>
+<div class="issue-card">
+<h4>Scanner shows same data for all pairs in Bank 2</h4>
+<p>Bank 2 is disabled by default. When disabled, the Bank 2 <code>request.security()</code> calls fall back to pair1's data.</p>
+<p class="fix">Fix: Enable <code>Enable Pairs 9-16</code> in the scanner settings.</p>
+</div>
+<div class="issue-card">
+<h4>"Too many request.security() calls" error</h4>
+<p>TradingView limits the number of security calls per script.</p>
+<p class="fix">Fix: If using both banks, ensure you haven't added other indicators that also use <code>request.security()</code> on the same chart. Alternatively, disable Bank 2 and run two scanner instances on separate chart tabs.</p>
+</div>
+<div class="issue-card">
+<h4>Rooms / Labels / Lines hitting the max limit</h4>
+<p>TradingView allows max 500 boxes, 500 lines, and 500 labels per indicator.</p>
+<p class="fix">Fix: Reduce the visible history by zooming in. The indicator draws objects for each session, so very long history windows can hit limits. Alternatively, hide optional elements (Psychological Levels, Yesterday H/L, Show Invalid Signals).</p>
+</div>
+<div class="issue-card">
+<h4>Level counting seems wrong</h4>
+<p>Level counting requires the current bar's timeframe to properly detect session boundaries.</p>
+<p class="fix">Fix: Use M15 or H1 timeframes. Very high timeframes (D, W) don't have intra-day session detection. Very low timeframes (M1) work but may be slow due to the large number of bars processed.</p>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 17: CHEAT SHEET                                           -->
 <!-- ============================================================= -->
 <div class="page dark">
-  <div class="section-num">PART 16</div>
-  <h2>Quick Reference Cheat Sheet</h2>
-
-  <div class="cheat-sheet" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
-    <h3>BTMM State Engine Pro &mdash; TradingView Edition</h3>
-    <div class="cheat-cols">
-      <div>
-        <h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Levels &amp; Phases</h4>
-        <ul>
-          <li><span style="color:#6C757D;">L1</span> &mdash; First room, neutral direction</li>
-          <li><span style="color:#1E90FF;">L2 UP / DOWN</span> &mdash; Trend established</li>
-          <li><span style="color:#FFD700;">L2+ &#x26A0;</span> &mdash; Peak Zone, reversal imminent</li>
-          <li><span style="color:#6C757D;">STALE</span> &mdash; Too many overlaps, no breakout</li>
-          <li><span style="color:#FF8C00;">PFH? / PFL?</span> &mdash; Peak Formation pending</li>
-          <li><span style="color:#DC3545;">PFH &#x2713;</span> / <span style="color:#1E90FF;">PFL &#x2713;</span> &mdash; Peak confirmed</li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Signal Types</h4>
-        <ul>
-          <li><span style="color:#28A745;">T1 (Stop Hunt)</span> &mdash; Price broke the range, reversed</li>
-          <li><span style="color:#28A745;">T2 (Standard)</span> &mdash; EMA cross within range zone</li>
-          <li><span style="color:#00CED1;">ID50</span> &mdash; Pullback to Water (50 EMA), no prior break</li>
-          <li><span style="color:#FFD700;">Safety</span> &mdash; Pullback to 50 EMA after range break</li>
-        </ul>
-        <h4 style="color:var(--cyan); font-size:13px; margin-top:12px; margin-bottom:8px;">Key EMAs</h4>
-        <ul>
-          <li><span style="color:#FFD700;">5</span> / <span style="color:#DC3545;">13</span> &mdash; Entry cross pair</li>
-          <li><span style="color:#00CED1;">50</span> &mdash; ID50 / Safety reference</li>
-          <li><span style="color:white;">200</span> &mdash; Major trend (Mayo)</li>
-          <li><span style="color:#7B68EE;">800</span> &mdash; Macro bias (Blueberry)</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="cheat-sheet" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); margin-top:16px;">
-    <h3>Scanner Quick Reference</h3>
-    <div class="cheat-cols">
-      <div>
-        <h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Best Scanner Reads</h4>
-        <ul>
-          <li><span style="color:#1E90FF;">L1 + PFL + UP</span> &mdash; Fresh buy cycle starting</li>
-          <li><span style="color:#DC3545;">L1 + PFH + DOWN</span> &mdash; Fresh sell cycle starting</li>
-          <li><span style="color:#FFD700;">L3 + &#x25BC; SHIFT</span> &mdash; Cycle topping, watch for PFH</li>
-          <li><span style="color:white;">ADR% &lt; 60%</span> &mdash; Plenty of room for the move</li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Avoid These</h4>
-        <ul>
-          <li><span style="color:#6C757D;">STALE</span> &mdash; No clear direction</li>
-          <li><span style="color:#DC3545;">ADR% &gt; 100%</span> &mdash; Daily range exhausted</li>
-          <li><span style="color:#DC3545;">KZ: Wait</span> &mdash; Outside trading hours</li>
-          <li><span style="color:#FF8C00;">L3+ with no SHIFT</span> &mdash; Trend extended but unconfirmed</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<div class="section-num">PART 16</div>
+<h2>Quick Reference Cheat Sheet</h2>
+<div class="cheat-sheet" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+<h3>BTMM State Engine Pro — TradingView Edition</h3>
+<div class="cheat-cols">
+<div>
+<h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Levels &amp; Phases</h4>
+<ul>
+<li><span style="color:#6C757D;">L1</span> — First room, neutral direction</li>
+<li><span style="color:#1E90FF;">L2 UP / DOWN</span> — Trend established</li>
+<li><span style="color:#FFD700;">L2+ ⚠</span> — Peak Zone, reversal imminent</li>
+<li><span style="color:#6C757D;">STALE</span> — Too many overlaps, no breakout</li>
+<li><span style="color:#FF8C00;">PFH? / PFL?</span> — Peak Formation pending</li>
+<li><span style="color:#DC3545;">PFH ✓</span> / <span style="color:#1E90FF;">PFL ✓</span> — Peak confirmed</li>
+</ul>
 </div>
-
+<div>
+<h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Signal Types</h4>
+<ul>
+<li><span style="color:#28A745;">T1 (Stop Hunt)</span> — Price broke the range, reversed</li>
+<li><span style="color:#28A745;">T2 (Standard)</span> — EMA cross within range zone</li>
+<li><span style="color:#00CED1;">ID50</span> — Pullback to Water (50 EMA), no prior break</li>
+<li><span style="color:#FFD700;">Safety</span> — Pullback to 50 EMA after range break</li>
+</ul>
+<h4 style="color:var(--cyan); font-size:13px; margin-top:12px; margin-bottom:8px;">Key EMAs</h4>
+<ul>
+<li><span style="color:#FFD700;">5</span> / <span style="color:#DC3545;">13</span> — Entry cross pair</li>
+<li><span style="color:#00CED1;">50</span> — ID50 / Safety reference</li>
+<li><span style="color:white;">200</span> — Major trend (Mayo)</li>
+<li><span style="color:#7B68EE;">800</span> — Macro bias (Blueberry)</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cheat-sheet" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); margin-top:16px;">
+<h3>Scanner Quick Reference</h3>
+<div class="cheat-cols">
+<div>
+<h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Best Scanner Reads</h4>
+<ul>
+<li><span style="color:#1E90FF;">L1 + PFL + UP</span> — Fresh buy cycle starting</li>
+<li><span style="color:#DC3545;">L1 + PFH + DOWN</span> — Fresh sell cycle starting</li>
+<li><span style="color:#FFD700;">L3 + ▼ SHIFT</span> — Cycle topping, watch for PFH</li>
+<li><span style="color:white;">ADR% &lt; 60%</span> — Plenty of room for the move</li>
+</ul>
+</div>
+<div>
+<h4 style="color:var(--cyan); font-size:13px; margin-bottom:8px;">Avoid These</h4>
+<ul>
+<li><span style="color:#6C757D;">STALE</span> — No clear direction</li>
+<li><span style="color:#DC3545;">ADR% &gt; 100%</span> — Daily range exhausted</li>
+<li><span style="color:#DC3545;">KZ: Wait</span> — Outside trading hours</li>
+<li><span style="color:#FF8C00;">L3+ with no SHIFT</span> — Trend extended but unconfirmed</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 18: TV vs MT5 DIFFERENCES                                 -->
 <!-- ============================================================= -->
 <div class="page">
-  <div class="section-num">PART 17</div>
-  <h2>TradingView vs. MetaTrader 5 &mdash; Key Differences</h2>
-  <p>If you also use the MT5 version of State Engine Pro, here's what to know about the TradingView edition:</p>
-
-  <table>
-    <tr><th>Feature</th><th>MT5 Version</th><th>TradingView Version</th></tr>
-    <tr>
-      <td>Platform</td>
-      <td>MetaTrader 5 desktop</td>
-      <td>TradingView (web, desktop, mobile)</td>
-    </tr>
-    <tr>
-      <td>Language</td>
-      <td>MQL5</td>
-      <td>Pine Script v6</td>
-    </tr>
-    <tr>
-      <td>Scanner Pairs</td>
-      <td>Unlimited (comma-separated list)</td>
-      <td>Up to 16 (2 banks of 8)</td>
-    </tr>
-    <tr>
-      <td>Push Notifications</td>
-      <td>MT5 mobile push</td>
-      <td>TradingView app notification, email, webhook, SMS</td>
-    </tr>
-    <tr>
-      <td>Dashboard Drag</td>
-      <td>Click-and-drag to reposition</td>
-      <td>Fixed position (9 positions available in settings)</td>
-    </tr>
-    <tr>
-      <td>Broker Suffix</td>
-      <td>Auto-detected (e.g. EURUSD.m)</td>
-      <td>Not needed &mdash; TradingView uses universal symbols</td>
-    </tr>
-    <tr>
-      <td>Multi-Timeframe</td>
-      <td>Full MTF with H1/M15 dual data</td>
-      <td>Single timeframe per chart (use multiple tabs)</td>
-    </tr>
-    <tr>
-      <td>Stale Detection</td>
-      <td>Configurable threshold</td>
-      <td>Configurable threshold (same logic)</td>
-    </tr>
-    <tr>
-      <td>Two-Stage PF</td>
-      <td>Pending &rarr; Confirmed</td>
-      <td>Pending &rarr; Confirmed (same logic)</td>
-    </tr>
-    <tr>
-      <td>Room Recolouring</td>
-      <td>Instant on PF confirmation</td>
-      <td>Retroactive recolouring via array tracking</td>
-    </tr>
-    <tr>
-      <td>Accessibility</td>
-      <td>Windows only (broker account needed)</td>
-      <td>Any device, any browser, free TradingView account</td>
-    </tr>
-  </table>
-
-  <div class="callout tip">
-    <div class="callout-icon">&#x2705;</div>
-    <div class="callout-body">
-      <strong>Best of Both Worlds</strong>
+<div class="section-num">PART 17</div>
+<h2>TradingView vs. MetaTrader 5 — Key Differences</h2>
+<p>If you also use the MT5 version of State Engine Pro, here's what to know about the TradingView edition:</p>
+<table>
+<tr><th>Feature</th><th>MT5 Version</th><th>TradingView Version</th></tr>
+<tr>
+<td>Platform</td>
+<td>MetaTrader 5 desktop</td>
+<td>TradingView (web, desktop, mobile)</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>MQL5</td>
+<td>Pine Script v6</td>
+</tr>
+<tr>
+<td>Scanner Pairs</td>
+<td>Unlimited (comma-separated list)</td>
+<td>Up to 16 (2 banks of 8)</td>
+</tr>
+<tr>
+<td>Push Notifications</td>
+<td>MT5 mobile push</td>
+<td>TradingView app notification, email, webhook, SMS</td>
+</tr>
+<tr>
+<td>Dashboard Drag</td>
+<td>Click-and-drag to reposition</td>
+<td>Fixed position (9 positions available in settings)</td>
+</tr>
+<tr>
+<td>Broker Suffix</td>
+<td>Auto-detected (e.g. EURUSD.m)</td>
+<td>Not needed — TradingView uses universal symbols</td>
+</tr>
+<tr>
+<td>Multi-Timeframe</td>
+<td>Full MTF with H1/M15 dual data</td>
+<td>Single timeframe per chart (use multiple tabs)</td>
+</tr>
+<tr>
+<td>Stale Detection</td>
+<td>Configurable threshold</td>
+<td>Configurable threshold (same logic)</td>
+</tr>
+<tr>
+<td>Two-Stage PF</td>
+<td>Pending → Confirmed</td>
+<td>Pending → Confirmed (same logic)</td>
+</tr>
+<tr>
+<td>Room Recolouring</td>
+<td>Instant on PF confirmation</td>
+<td>Retroactive recolouring via array tracking</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Windows only (broker account needed)</td>
+<td>Any device, any browser, free TradingView account</td>
+</tr>
+</table>
+<div class="callout tip">
+<div class="callout-icon">✅</div>
+<div class="callout-body">
+<strong>Best of Both Worlds</strong>
       Many traders use TradingView for analysis and scanning (it's accessible everywhere), then execute on MT5 where their broker account lives. The signals and levels are identical between versions.
     </div>
-  </div>
 </div>
-
+</div>
 <!-- ============================================================= -->
 <!-- PAGE 19: SUPPORT & CONTACT                                     -->
 <!-- ============================================================= -->
 <div class="page dark">
-  <div class="section-num">PART 18</div>
-  <h2 style="text-align:center;">Need Help? Get In Touch</h2>
-  <p style="text-align:center; max-width:600px; margin:0 auto 30px;">Whether you have a setup question, a feature request, or need help configuring the indicator for your broker &mdash; we're here to help.</p>
-
-  <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
-    <div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
-      <div class="c-icon">&#x1F310;</div>
-      <div class="c-label">Website</div>
-      <div class="c-value"><a href="https://g-labs.software">g-labs.software</a></div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Product pages, documentation, custom development enquiries</div>
-    </div>
-    <div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
-      <div class="c-icon">&#x2709;</div>
-      <div class="c-label">Email Support</div>
-      <div class="c-value"><a href="mailto:info@g-labs.software">info@g-labs.software</a></div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Technical support, licensing, setup help &mdash; we typically reply within 24 hours</div>
-    </div>
-    <div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
-      <div class="c-icon">&#x1F4AC;</div>
-      <div class="c-label">Telegram Community</div>
-      <div class="c-value"><a href="https://t.me/glabssoftware1">@glabssoftware1</a></div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Join the community &mdash; setups, tips, live discussion with other traders</div>
-    </div>
-    <div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
-      <div class="c-icon">&#x1F3AC;</div>
-      <div class="c-label">YouTube</div>
-      <div class="c-value"><a href="https://youtube.com/@glabssoftware1">@glabssoftware1</a></div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Video tutorials, indicator walkthroughs, live trading examples</div>
-    </div>
-  </div>
-
-  <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
-    <div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
-      <div class="c-icon">&#x1F4CA;</div>
-      <div class="c-label">MQL5 Market</div>
-      <div class="c-value" style="color:var(--blue);">G-Labs on MQL5.com</div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Official MetaTrader marketplace &mdash; reviews, ratings, verified purchases</div>
-    </div>
-    <div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
-      <div class="c-icon">&#x1F6E0;</div>
-      <div class="c-label">Custom Development</div>
-      <div class="c-value"><a href="https://g-labs.software/custom_development.html">Request a Quote</a></div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Need a custom EA, indicator, or strategy coded? MQL4, MQL5, Pine Script.</div>
-    </div>
-  </div>
-
-  <div style="text-align:center; margin-top:30px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);">
-    <div style="font-size:12px; color:rgba(255,255,255,0.3);">
-      G-Labs is a trading name of <strong style="color:rgba(255,255,255,0.5);">Apex Pro Group Ltd</strong> &nbsp;|&nbsp; Harwich, Essex, United Kingdom
-    </div>
-  </div>
+<div class="section-num">PART 18</div>
+<h2 style="text-align:center;">Need Help? Get In Touch</h2>
+<p style="text-align:center; max-width:600px; margin:0 auto 30px;">Whether you have a setup question, a feature request, or need help configuring the indicator for your broker — we're here to help.</p>
+<div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+<div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
+<div class="c-icon">🌐</div>
+<div class="c-label">Website</div>
+<div class="c-value"><a href="https://g-labs.software">g-labs.software</a></div>
+<div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Product pages, documentation, custom development enquiries</div>
 </div>
-
+<div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
+<div class="c-icon">✉</div>
+<div class="c-label">Email Support</div>
+<div class="c-value"><a href="mailto:info@g-labs.software">info@g-labs.software</a></div>
+<div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Technical support, licensing, setup help — we typically reply within 24 hours</div>
+</div>
+<div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
+<div class="c-icon">💬</div>
+<div class="c-label">Telegram Community</div>
+<div class="c-value"><a href="https://t.me/glabssoftware1">@glabssoftware1</a></div>
+<div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Join the community — setups, tips, live discussion with other traders</div>
+</div>
+<div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
+<div class="c-icon">🎬</div>
+<div class="c-label">YouTube</div>
+<div class="c-value"><a href="https://youtube.com/@glabssoftware1">@glabssoftware1</a></div>
+<div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Video tutorials, indicator walkthroughs, live trading examples</div>
+</div>
+</div>
+<div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+<div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
+<div class="c-icon">📊</div>
+<div class="c-label">MQL5 Market</div>
+<div class="c-value" style="color:var(--blue);">G-Labs on MQL5.com</div>
+<div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Official MetaTrader marketplace — reviews, ratings, verified purchases</div>
+</div>
+<div class="contact-card" style="flex:1; min-width:200px; max-width:260px;">
+<div class="c-icon">🛠</div>
+<div class="c-label">Custom Development</div>
+<div class="c-value"><a href="https://g-labs.software/custom_development.html">Request a Quote</a></div>
+<div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px;">Need a custom EA, indicator, or strategy coded? MQL4, MQL5, Pine Script.</div>
+</div>
+</div>
+<div style="text-align:center; margin-top:30px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);">
+<div style="font-size:12px; color:rgba(255,255,255,0.3);">
+      G-Labs is a trading name of <strong style="color:rgba(255,255,255,0.5);">Apex Pro Group Ltd</strong>  |  Harwich, Essex, United Kingdom
+    </div>
+</div>
+</div>
 <!-- ============================================================= -->
 <!-- FOOTER PAGE                                                     -->
 <!-- ============================================================= -->
 <div class="page dark" style="display:flex; flex-direction:column; justify-content:flex-end;">
 <div class="footer">
-  <p><strong style="color:white;">BTMM State Engine Pro &mdash; TradingView Edition</strong></p>
-  <p style="margin-top:5px;">The Professional Market Maker Cycle Tracker &mdash; Pine Script v6</p>
-  <p style="margin-top:15px;">
-    <a href="https://g-labs.software">g-labs.software</a> &nbsp;|&nbsp;
-    <a href="mailto:info@g-labs.software">info@g-labs.software</a> &nbsp;|&nbsp;
-    <a href="https://t.me/glabssoftware1">Telegram</a> &nbsp;|&nbsp;
+<p><strong style="color:white;">BTMM State Engine Pro — TradingView Edition</strong></p>
+<p style="margin-top:5px;">The Professional Market Maker Cycle Tracker — Pine Script v6</p>
+<p style="margin-top:15px;">
+<a href="https://g-labs.software">g-labs.software</a>  | 
+    <a href="mailto:info@g-labs.software">info@g-labs.software</a>  | 
+    <a href="https://t.me/glabssoftware1">Telegram</a>  | 
     <a href="https://youtube.com/@glabssoftware1">YouTube</a>
-  </p>
-  <p style="margin-top:15px;">&copy; 2026 G-Labs Software. All Rights Reserved.</p>
-  <p style="margin-top:5px; font-size:11px;">G-Labs is a trading name of Apex Pro Group Ltd.</p>
-  <p style="margin-top:10px; font-size:11px;">Beat The Market Maker is a methodology created by Steve Mauro. This indicator is an independent automation tool and is not affiliated with or endorsed by Steve Mauro.</p>
+</p>
+<p style="margin-top:15px;">© 2026 G-Labs Software. All Rights Reserved.</p>
+<p style="margin-top:5px; font-size:11px;">G-Labs is a trading name of Apex Pro Group Ltd.</p>
+<p style="margin-top:10px; font-size:11px;">Beat The Market Maker is a methodology created by Steve Mauro. This indicator is an independent automation tool and is not affiliated with or endorsed by Steve Mauro.</p>
 </div>
 </div>
-
 </details><script>
 document.querySelectorAll('.glx [data-compare]').forEach(function(g){
  const v=g.querySelectorAll('[data-view]'),a=g.querySelector('figure a'),p=g.querySelector('figure img'),c=g.querySelector('figcaption');
@@ -1902,4 +1862,19 @@ document.querySelectorAll('.glx [data-compare]').forEach(function(g){
  a.href=el.href;p.src=el.href;p.alt=el.dataset.view;c.textContent=el.dataset.note;
  })});
 });
-</script></body></html>
+</script><script>
+(()=>{const g=document.querySelector('#fieldbook');if(!g)return;
+const t=g.querySelector('.af-index input'),rows=[...g.querySelectorAll('.af-index tbody tr')];function filter(){let n=0;for(let r of rows){r.hidden=!t.value.trim().toLowerCase().split(/\s+/).every(w=>r.textContent.toLowerCase().includes(w));if(!r.hidden)n++}g.querySelector('.af-index output').textContent=n? n+' matching settings':'No matches. Try a shorter word or check the edition.'}
+t.oninput=filter;filter();
+function open(){if(location.hash==='#settings-lookup')g.querySelector('.af-index').open=true}window.addEventListener('hashchange',open);open();
+g.querySelectorAll('.af-test').forEach(card=>{
+let out=card.querySelector('output'),ins=[...card.querySelectorAll('input,select')],run=()=>{if(ins.some(x=>x.value===''||!x.validity.valid)){out.textContent='Complete each box using the range shown.';return}
+let [a,b,c,d]=ins.map(e=>Number(e.value)),f=n=>Number(n).toFixed(5),pct=n=>Number(n).toFixed(1)+'%',s='';
+switch(card.dataset.test){
+case 'tm':s='Preferred size before fitting or rounding is '+pct(a*b*c/10000)+' wide and '+pct(a*b*d/10000)+' high, relative to the design. If controls overlap, lower the global scale first.';break;
+case 'se':s=a<=b?'The high must exceed the low.': 'Midpoint '+((a+b)/2).toFixed(6)+'   •   Width '+((a-b)*10000).toFixed(1)+' pips. From the marker, TP1 '+f(c+d*(a-b))+'   •   TP2 '+f(c+d*2*(a-b))+'.';break;
+case 'am':s=b>0?'Maximum '+(a/b).toFixed(2)+' ADR   •   Current '+(c/b).toFixed(2)+' ADR   •   Given back '+((a-c)/b).toFixed(2)+' ADR.':'';if(c>a)s='The current move cannot exceed the maximum measured over the same window.';break;
+case 'ml':s='SL '+f(a-d*b/10000)+'   •   ML1 '+f(a+d*b*c/10000)+'   •   ML2 '+f(a+d*2*b*c/10000)+'   •   ML3 '+f(a+d*3*b*c/10000)+'.';break;
+case 'co':s=a<=b?'Choose a swing high above the low.':c>a?'Above the selected high. Check the study’s break label and bar time.':c<b?'Below the selected low. Check the study’s break label and bar time.':'Inside or at the edge of the example range. A wick or touch alone does not answer this close-based exercise.';break;}
+out.textContent=s};ins.forEach(e=>e.oninput=run);run()})
+})();</script><script>function openGuideLookup(){if(location.hash==='#settings-lookup'){const d=document.getElementById('settings-lookup');d.open=true;d.scrollIntoView()}}window.addEventListener('hashchange',openGuideLookup);window.addEventListener('load',openGuideLookup)</script></body></html>

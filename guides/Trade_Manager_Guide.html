@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>G-Labs Trade Manager v4.21 — User Guide</title>
 <style>
   :root {
@@ -315,955 +316,912 @@
     th, td { padding: 8px 10px; }
   }
 </style>
-<link rel="canonical" href="https://www.g-labs.software/guides/Trade_Manager_Guide.html"><style>
+<link href="https://www.g-labs.software/guides/Trade_Manager_Guide.html" rel="canonical"/><style>
 .newread{border:1px solid #47627a;background:#0b2036;border-radius:16px;color:#dbeaf9;padding:clamp(15px,3vw,30px);margin:0 0 32px;text-align:left;line-height:1.62;overflow-wrap:anywhere}
 .newread h2,.newread h3,.newread p,.newread li,.newread b,.newread strong{color:inherit}.newread h2{margin:0 0 .5em;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;padding:0;border:0}.newread h3{font-size:1.14rem;margin:16px 0 5px}.newread p{margin:8px 0}.newread a{color:#7ce6d8;text-decoration:underline;text-underline-offset:3px}.newread .kicker{font:700 13px/1.5 monospace;letter-spacing:.08em;color:#85f2d6;margin-bottom:8px}.newread .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px;margin:17px 0}.newread .steps span{background:#123753;padding:14px;border-radius:9px;font-size:.92rem}.newread .steps b{color:#8df0df;display:block;font-size:1.02rem;margin:0 0 5px}.newread .safe{border-left:3px solid #e9b968;padding-left:14px;margin-top:14px}.newread a:hover{color:white}
 .content,.wrapper,.container{min-width:0} .content table,.container table{max-width:100%}
 @media(max-width:820px){.content,.container{width:100%;padding:18px 15px;overflow-wrap:anywhere}.content table,.container table{display:block;overflow-x:auto;width:100%}.content pre,.container pre{max-width:100%;overflow-x:auto}.wrapper{max-width:100%}.content code,.container code{white-space:normal;overflow-wrap:anywhere}}
-</style></head>
+</style><style>
+#fieldbook{--ink:#152c44;--line:#cbd9df;--mint:#00695e;--paper:#f4f8fa;--navy:#0a2239;font:normal 17px/1.63 'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-align:left;color:var(--ink);background:white;border:1px solid var(--line);border-radius:16px;max-width:1120px;min-width:0;overflow-wrap:anywhere;margin:26px auto 44px;padding:0;box-shadow:0 8px 26px #113e6010;isolation:isolate}
+#fieldbook *{box-sizing:border-box;scroll-margin-top:108px;min-width:0}
+#fieldbook :is(h2,h3,h4,p,ol,ul,li,table,details,summary,strong,b,span,small,tbody,tr,th,td,figure,div,form,label,output){background:none;box-shadow:none;position:static;margin:0;padding:0;border:0;line-height:inherit;color:inherit;font-family:inherit;text-transform:none;letter-spacing:normal;float:none;white-space:normal;width:auto;text-align:left}
+#fieldbook :is(h2,h3,h4,summary)::before,#fieldbook :is(h2,h3,h4,summary)::after{content:none}
+#fieldbook .af-head{background:var(--navy);color:white;border-radius:14px 14px 0 0;padding:clamp(19px,4.5vw,44px)}
+#fieldbook .af-tag{font-size:13px;color:#77e5cb;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#fieldbook h2{font-size:clamp(26px,3vw,40px);line-height:1.15;font-weight:730;margin:12px 0;color:white}
+#fieldbook .af-head p{color:#e0edf4;font-size:17px}
+#fieldbook .af-links{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+#fieldbook .af-links a{color:white;font-size:15px;border-radius:6px;border:1px solid #7396aa;display:block;padding:6px 11px;text-decoration:none;font-weight:550}
+#fieldbook .af-links a:hover,#fieldbook .af-links a:focus{color:#072737;background:#94f0d4}
+#fieldbook .af-part{padding:clamp(18px,4vw,38px);border-bottom:1px solid var(--line)}
+#fieldbook .af-part:last-child{border-bottom:0}
+#fieldbook .af-part .af-tag{color:var(--mint)}
+#fieldbook h3{font-size:clamp(23px,2.25vw,30px);font-weight:720;line-height:1.23;color:#0a2c43;margin:6px 0 18px}
+#fieldbook h4{font-size:19px;line-height:1.35;font-weight:700;margin:18px 0 6px;color:#00695e}
+#fieldbook p,#fieldbook li{font-size:17px;line-height:1.61;margin:8px 0 13px;padding:0;max-width:83ch}
+#fieldbook ol,#fieldbook ul{display:block;padding-left:22px;list-style-position:outside}
+#fieldbook ol{list-style-type:decimal}
+#fieldbook li{display:list-item;padding-left:6px}
+#fieldbook li::marker{font-weight:bold;color:var(--mint)}
+#fieldbook .af-part a{color:#00598f;text-decoration:underline;text-underline-offset:3px}
+#fieldbook .af-scroll{overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;width:100%;max-width:100%}
+#fieldbook table{display:table;table-layout:fixed;border-collapse:collapse;width:100%;font-size:15px}
+#fieldbook tr{display:table-row}
+#fieldbook :is(th,td){display:table-cell;padding:11px 13px;vertical-align:top;border-bottom:1px solid #dce6eb;font-size:15px;line-height:1.45}
+#fieldbook tr:nth-child(even){background:#f4f8fa}
+#fieldbook tr[hidden]{display:none}
+#fieldbook th{color:white;background:#103650;font-weight:650}
+#fieldbook td:first-child,#fieldbook th:first-child{width:24%;font-weight:640}
+#fieldbook .af-index :is(td,th):first-child{width:46%}
+#fieldbook .af-index .af-scroll{max-height:575px}
+#fieldbook .af-index th{position:sticky;top:0}
+#fieldbook small{font-size:13px;color:#4d6074;display:block;font-family:Consolas,monospace}
+#fieldbook details{margin:15px 0 0;background:#f3f8f9;padding:16px;border-radius:10px;border-left:4px solid #078474}
+#fieldbook summary{font-size:17px;cursor:pointer;display:list-item;font-weight:650;color:#074c4b}
+#fieldbook td details{padding:2px;font-size:13px;margin:0}
+#fieldbook td summary{font-size:14px}
+#fieldbook input,#fieldbook select{appearance:auto;display:block;background:white;border-radius:7px;padding:10px;color:#122b45;font:inherit;border:1px solid #8cabbc;width:100%;max-width:100%;margin:5px 0 8px}
+#fieldbook .af-test{background:#eff6f7;padding:18px;margin:18px 0;border-radius:12px}
+#fieldbook .af-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:14px}
+#fieldbook label{font-size:14px;font-weight:650}
+#fieldbook output{display:block;color:#064e50;font-weight:650;padding:10px 0}
+#fieldbook .af-diagram{display:block;width:100%;height:auto;background:#0a2136;margin:24px 0 8px;border-radius:12px}
+#fieldbook .af-diagram text{font-family:'Segoe UI',Arial,sans-serif;font-weight:650}
+#fieldbook .af-example{font-size:14px;color:#456175;line-height:1.45}
+#fieldbook .af-top{display:block;margin-top:17px;font-size:14px}
+@media(max-width:600px){#fieldbook .af-part{padding:16px}#fieldbook :is(th,td){font-size:13px;padding:9px 6px}#fieldbook .af-index{padding:7px}#fieldbook .af-index :is(td,th):first-child{width:41%}#fieldbook .af-index small{font-size:11px}#fieldbook .af-index .af-scroll{max-height:415px}#fieldbook p,#fieldbook li{font-size:16px}}
+@media print{#fieldbook .af-scroll,#fieldbook .af-index .af-scroll{overflow:visible;max-height:none}#fieldbook .af-head,#fieldbook th{print-color-adjust:exact}#fieldbook .af-test,#fieldbook tr{break-inside:avoid}}
+</style><style>#fieldbook{display:block;grid-column:1/-1}#fieldbook .af-part{content-visibility:visible}#fieldbook .af-head a{color:white}#fieldbook [hidden]{display:none!important}#fieldbook svg{display:block;width:100%;height:auto}#fieldbook input{font-family:inherit}#af-continue{height:1px}#fieldbook .af-tag{line-height:1.45}#fieldbook .af-links a:hover{color:white;background:#00695e}.af-entry{box-sizing:border-box;margin:16px auto;padding:14px 20px;background:#e4f7f2;border-left:4px solid #087769;display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;border-radius:5px;font:600 16px/1.5 system-ui;color:#163750;grid-column:1/-1}.af-entry a,.af-entry a:visited,#se202 .af-entry a{color:#005a55;text-decoration:underline;text-underline-offset:3px}#fieldbook .af-top{color:#00695e}#fieldbook th,#fieldbook td{text-align:left}#fieldbook .af-index td small{display:block}</style></head>
 <body>
-
 <!-- ============ HERO ============ -->
 <div class="hero" id="top">
-  <h1>G-Labs Trade Manager v4.21</h1>
-  <p class="subtitle">The Ultimate Trade Management Panel for MT5 &amp; MT4</p>
-  <p style="color:var(--text3); font-size:0.88rem; margin-bottom:0;">
-    Pure UI &mdash; No BMP Dependencies &mdash; Zero DLL
+<h1>G-Labs Trade Manager v4.21</h1>
+<p class="subtitle">The Ultimate Trade Management Panel for MT5 &amp; MT4</p>
+<p style="color:var(--text3); font-size:0.88rem; margin-bottom:0;">
+    Pure UI — No BMP Dependencies — Zero DLL
   </p>
-  <div class="badges">
-    <span class="badge amber">8 Trail Modes</span>
-    <span class="badge green">4 Risk Modes</span>
-    <span class="badge teal">Stealth SL/TP</span>
-    <span class="badge blue">OCO Breakout</span>
-    <span class="badge amber">Stats + Equity Curve</span>
-    <span class="badge green">News Calendar</span>
-    <span class="badge teal">Currency Strength</span>
-    <span class="badge red">Grid Orders</span>
-    <span class="badge blue">8 Tabs MT5 / 7 MT4</span>
-    <span class="badge amber">15+ Hotkeys</span>
-    <span class="badge green">CSV Export</span>
-    <span class="badge teal">Close at Time</span>
-    <span class="badge blue">Daily P/L Tracker</span>
-    <span class="badge amber">Behavioural Insights</span>
-    <span class="badge green">What-If Simulation</span>
-  </div>
+<div class="badges">
+<span class="badge amber">8 Trail Modes</span>
+<span class="badge green">4 Risk Modes</span>
+<span class="badge teal">Stealth SL/TP</span>
+<span class="badge blue">OCO Breakout</span>
+<span class="badge amber">Stats + Equity Curve</span>
+<span class="badge green">News Calendar</span>
+<span class="badge teal">Currency Strength</span>
+<span class="badge red">Grid Orders</span>
+<span class="badge blue">8 Tabs MT5 / 7 MT4</span>
+<span class="badge amber">15+ Hotkeys</span>
+<span class="badge green">CSV Export</span>
+<span class="badge teal">Close at Time</span>
+<span class="badge blue">Daily P/L Tracker</span>
+<span class="badge amber">Behavioural Insights</span>
+<span class="badge green">What-If Simulation</span>
 </div>
-
-<div class="container"><section class="newread" id="edition"><div class="kicker">MT4 &amp; MT5 &nbsp; / &nbsp; MARKET v4.21</div><h2>Set up the panel before managing a position</h2><p>Check your edition on MQL5 before following a screenshot or loading a saved profile. <a href="https://www.mql5.com/en/market/product/73601">MT4 listing</a> · <a href="https://www.mql5.com/en/market/product/171070">MT5 listing</a></p><div class="steps"><span><b>01 &nbsp; Chart</b>Select the broker’s exact instrument on a demo chart. Keep automated trading disabled during setup.</span><span><b>02 &nbsp; Panel</b>Start at 100% size with Auto DPI enabled and font 0. Check the entire panel, including the bottom controls.</span><span><b>03 &nbsp; Risk</b>Read the risk mode, account currency, stop distance and volume. Compare against the instrument specification.</span><span><b>04 &nbsp; Scope</b>Check which positions the controls can affect. Review the magic number and account-wide options.</span></div><h3>When a panel is cramped</h3><p>Open Inputs. Increase width if captions collide. Increase height if rows overlap. Change one dimension at a time and recheck the strength panel. If controls run off the screen, give the chart more room or lower the overall size first. See <a href="#display-scaling">the scaling controls</a>.</p>
+</div>
+<div class="container"><div class="af-entry"><a href="#fieldbook">Resize the panel ↓</a><a href="#gl-2">Broker suffix</a><a href="#settings-lookup">Look up a setting</a><a href="#af-continue">Jump to the reference</a></div><section class="newread" id="edition"><div class="kicker">MT4 &amp; MT5   /   MARKET v4.21</div><h2>Set up the panel before managing a position</h2><p>Check your edition on MQL5 before following a screenshot or loading a saved profile. <a href="https://www.mql5.com/en/market/product/73601">MT4 listing</a> · <a href="https://www.mql5.com/en/market/product/171070">MT5 listing</a></p><div class="steps"><span><b>01   Chart</b>Select the broker’s exact instrument on a demo chart. Keep automated trading disabled during setup.</span><span><b>02   Panel</b>Start at 100% size with Auto DPI enabled and font 0. Check the entire panel, including the bottom controls.</span><span><b>03   Risk</b>Read the risk mode, account currency, stop distance and volume. Compare against the instrument specification.</span><span><b>04   Scope</b>Check which positions the controls can affect. Review the magic number and account-wide options.</span></div><h3>When a panel is cramped</h3><p>Open Inputs. Increase width if captions collide. Increase height if rows overlap. Change one dimension at a time and recheck the strength panel. If controls run off the screen, give the chart more room or lower the overall size first. See <a href="#display-scaling">the scaling controls</a>.</p>
 <h3>Check the symbol before trusting a calculation</h3><p>If Market Watch lists EURUSD.raw, select that exact instrument. Compare the tick size, tick value, contract size and volume step with the symbol specification. A similar-looking FX pair can belong to a different contract. If a strength value is missing, verify quote availability before interpreting the display.</p>
 <h3>Practice check without sending an order</h3><p>In percentage mode, compare 1% of a hypothetical balance of 10,000 with 1% of equity of 9,700. The figures are 100 and 97 account-currency units. They illustrate the two bases. Actual exposure also depends on price, volume increments, costs and execution.</p>
-<p class="safe"><b>Pause before an update.</b> Local management, including virtual stops, depends on a working terminal and EA. Removing it, disabling it or switching accounts can interrupt protection. Use a separate demo environment for setup and check broker-side protection independently.</p><p><a href="#installation">Install</a> · <a href="#inputs">Inputs</a> · <a href="#mt4-vs-mt5">Platform differences</a> · <a href="../mql5.html">Product catalogue</a></p></section>
-
+<p class="safe"><b>Pause before an update.</b> Local management, including virtual stops, depends on a working terminal and EA. Removing it, disabling it or switching accounts can interrupt protection. Use a separate demo environment for setup and check broker-side protection independently.</p><p><a href="#installation">Install</a> · <a href="#inputs">Inputs</a> · <a href="#mt4-vs-mt5">Platform differences</a> · <a href="../mql5.html">Product catalogue</a></p></section><section id="fieldbook"><div class="af-head"><div class="af-tag">G-LABS   /   PRACTICAL WORKSHOP</div><h2>Set up Trade Manager on your broker’s chart</h2><p>Start with the panel size, then check the symbol, risk calculation and management scope. The complete tab-by-tab manual follows. Version 4.22 is a preview. Use the 4.21 paths if the extra controls are absent.</p><div class="af-links"><a href="#gl-1">Resize</a><a href="#gl-2">Broker symbols</a><a href="#gl-3">Risk rehearsal</a><a href="#gl-4">Management</a><a href="#settings-lookup">Find a setting</a><a href="#af-continue">Full reference ↓</a></div></div><div class="af-part" id="gl-1"><div class="af-tag">01   /   Resize</div><h3>Fit the panel to your screen and its contents</h3><p><strong>4.21 and 4.22</strong> · Open the expert’s properties on the correct chart and use Inputs. Save a copy of the current settings. While learning the panel, keep automated trading disabled and use an empty practice account. The panel has trading hotkeys. Avoid typing shortcuts with chart focus.</p><ol><li>Set the panel position to X 20 and Y 50 if an old profile left it off screen. Start with Auto DPI on, overall 100, font 0, width 100 and height 100. Zero lets the font follow the panel.</li><li>Maximise the chart and inspect the bottom controls. If the whole panel is oversized, reduce the overall percentage in small steps. If only the right side disappears, reduce Width. If the last row disappears, reduce Height. Check the risk field, button labels and prices after each change.</li><li>When labels collide but buttons still fit, restore font 0 first. A fixed size overrides the automatic choice. Test a smaller font only after the panel fits. The manual font input uses 6 to 24 points.</li><li>Open the strength display and the partial-close controls you use. Shrink the window and enlarge it again. Compare a typed, harmless value in a field before and after a resize. A resize and reapplying Inputs are different events. Save values before reloading.</li><li>Check the line price against the right-hand axis after resizing. Dragging a panel and dragging a price control perform different jobs. Make this comparison without a live position.</li></ol><svg aria-label="A chart can lose usable space even at the same Windows scale. Include open side panels and the lowest control in your fit check." class="af-diagram" role="img" viewbox="0 0 800 322"><rect fill="#91caff" fill-opacity=".12" height="217" rx="5" stroke="#91caff" stroke-width="2" width="307" x="30" y="69"></rect><rect fill="#6cead1" fill-opacity=".12" height="181" rx="5" stroke="#6cead1" stroke-width="2" width="153" x="47" y="85"></rect><rect fill="#ffcf76" fill-opacity=".12" height="178" rx="5" stroke="#ffcf76" stroke-width="2" width="106" x="211" y="86"></rect><text fill="#6cead1" font-size="25" x="32" y="47">Room for both</text><text fill="#6cead1" font-size="25" x="85" y="186">Main</text><text fill="#ffcf76" font-size="25" x="238" y="186">FX</text><rect fill="#91caff" fill-opacity=".12" height="148" rx="5" stroke="#91caff" stroke-width="2" width="324" x="435" y="107"></rect><rect fill="#6cead1" fill-opacity=".12" height="121" rx="5" stroke="#6cead1" stroke-width="2" width="159" x="449" y="120"></rect><rect fill="#ffcf76" fill-opacity=".12" height="121" rx="5" stroke="#ffcf76" stroke-width="2" width="120" x="619" y="120"></rect><text fill="#ffcf76" font-size="25" x="435" y="47">Less height</text><text fill="#6cead1" font-size="25" x="481" y="188">Main</text><text fill="#ffcf76" font-size="25" x="661" y="188">FX</text><text fill="white" font-size="25" x="434" y="293">Check the bottom row</text></svg><p class="af-example">A chart can lose usable space even at the same Windows scale. Include open side panels and the lowest control in your fit check.</p><h4>Which sizing mechanism do I have?</h4><div class="af-scroll"><table><thead><tr><th>Version</th><th>What changes</th><th>Practical check</th></tr></thead><tbody><tr><td>4.21</td><td>Windows DPI and overall scale combine. Width and height then adjust the design dimensions separately.</td><td>A high DPI can make the panel larger than a small chart. Adjust size manually. There is no Fit chart switch in this edition.</td></tr><tr><td>4.22 preview</td><td>Fit panel to the current chart defaults on. The code considers open control groups and reduces the preferred size if necessary.</td><td>Resize the chart with the strength panel open. When the panel already fits, changing the chart size may leave its size unchanged.</td></tr><tr><td>Both</td><td>The design starts at 420 × 540. The overall, width and height controls each accept 50–200 percent.</td><td>A larger fixed font can still exceed a reduced cell. Restore automatic text before adjusting the layout.</td></tr></tbody></table></div><div class="af-test" data-test="tm"><b>Panel size preview</b><p>Use 100 for Windows scale if Auto DPI is off. Try 125 for Windows and 80 for overall. This approximates the design size on a typical 100–200% screen. Chart fitting, minimum dimensions and the font override can change the final panel.</p><div class="af-row"><label>Windows %<input max="200" min="100" required="" step="any" type="number" value="125"/></label><label>Overall %<input max="200" min="50" required="" step="any" type="number" value="80"/></label><label>Width %<input max="200" min="50" required="" step="any" type="number" value="100"/></label><label>Height %<input max="200" min="50" required="" step="any" type="number" value="100"/></label></div><output aria-live="polite"></output><small>Practice only. No orders, saved settings or live quotes.</small></div><details><summary>Why did 125% and 80% give nearly the original size?</summary><p>At 125% Windows scaling, Auto DPI contributes a factor of 1.25. An 80% overall setting contributes 0.8. Their product is 1.0. Width and height still apply independently. With Auto DPI off, the same 80% would reduce the nominal size.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-2"><div class="af-tag">02   /   Broker symbols</div><h3>Set up automatic suffix detection</h3><p><b>4.21</b> has no Quote suffix input. Use the instrument listed in Market Watch and check which feeds are available. <b>4.22 preview</b> adds automatic selection for the FX strength and basket reference quotes. The instrument on a trade ticket still matters independently.</p><h4>In the 4.22 preview</h4><ol><li>Copy one name from Market Watch, including its punctuation. For EURUSD.raw the recognised pair is EURUSD and the suffix is .raw. Check case as well as punctuation.</li><li>Leave Quote suffix blank first. The lookup prefers the current chart’s recognised suffix, then a bare symbol, then a single recognised alternative. Equal competing choices can be skipped. Quote lookups may add instruments to Market Watch.</li><li>If two valid feeds exist and you want one in particular, set Quote suffix to the complete ending, for example .raw. A manual suffix is binding for ordinary FX lookup. An unavailable .raw feed should be investigated rather than silently replaced with a different contract.</li><li>After a catalogue or account change, refresh Market Watch and reinitialise on a clean demo chart. Verify one pair that matches the chart’s family and one that does not. Inspect the log if the reading is absent.</li></ol><div class="af-scroll"><table><thead><tr><th>Available quotes</th><th>What you choose</th><th>Expected lookup</th></tr></thead><tbody><tr><td>EURUSD.raw, EURUSD</td><td>GBPUSD.raw chart, blank suffix</td><td>EURUSD.raw has the matching family.</td></tr><tr><td>EURUSD, EURUSD.pro</td><td>Plain chart, blank suffix</td><td>The bare EURUSD is preferred.</td></tr><tr><td>EURUSD.raw, EURUSD.pro</td><td>No family match and no bare quote</td><td>A tie should leave the result unresolved.</td></tr><tr><td>EURUSD.pro only</td><td>Manual .raw</td><td>No matching .raw feed. Correct the setting or check the broker catalogue.</td></tr></tbody></table></div><h4>Change the chart or change a quote?</h4><p>Use Symbol Changer and page through Market Watch until you find the full name. Verify that name in the chart title and separately in the ticket. Compare contract size, tick size, tick value, account currency, minimum volume and step. Two feeds with the same first six letters can have different contracts. A strength quote cannot redirect a ticket.</p><p>In MT5, the strength lookup can also use currency metadata for a unique prefixed FX feed in Market Watch. Prefer a normal exact spelling when offered. Do not assume MT4 can resolve the same prefix. Gold and crypto lookups follow separate paths.</p><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-3"><div class="af-tag">03   /   Risk rehearsal</div><h3>Use a practice ticket to check the calculation</h3><p>Keep order submission disabled. Open the Trade tab and identify the risk selector, volume, stop and target. For this exercise assume a hypothetical balance of 10,000, equity of 9,700 and a displayed risk fraction of 1%. These are example inputs only.</p><div class="af-scroll"><table><thead><tr><th>Selector</th><th>Quantity held constant</th><th>Check after moving the hypothetical stop</th></tr></thead><tbody><tr><td>Balance %</td><td>1% of 10,000 gives 100 units of budget.</td><td>Doubling the distance should roughly halve the calculated volume before rounding.</td></tr><tr><td>Equity %</td><td>1% of 9,700 gives 97 units.</td><td>Floating results can change this amount even when the balance is unchanged.</td></tr><tr><td>Fixed money</td><td>Enter the amount in account currency.</td><td>The monetary input stays fixed. The suggested size can change.</td></tr><tr><td>Fixed lots</td><td>The volume stays fixed.</td><td>A wider stop can increase the estimated amount at risk.</td></tr></tbody></table></div><h4>Check the unit before trusting a lot size</h4><p>Suppose one tick is 0.00001 and the example stop is 0.00200 away. That is 200 ticks. If each tick is worth 1 account unit per lot, the simple estimate is 200 per lot, so a 100-unit budget gives 0.50 lots. A 0.00400 gap would give 0.25 lots. Change just the stop and compare the two estimates. Use your broker’s tick values and volume step, especially for indices and metals.</p><p>Round to the broker’s permitted step and recheck the displayed money risk. If the minimum volume would exceed the exercise budget, stop the exercise. Costs, currency conversion, spread, gaps and slippage can change the result. A stop is no guarantee of the exit price.</p><details><summary>The stop changed, but the lot size stayed fixed. Why?</summary><p>Check for Fixed Lots first. Then inspect minimum and maximum volume, volume step, the stop distance, the current instrument and whether the calculation has refreshed. Small changes can round to the same step.</p></details><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part" id="gl-4"><div class="af-tag">04   /   Management</div><h3>Know what will still work when the terminal closes</h3><div class="af-scroll"><table><thead><tr><th>Control</th><th>What to inspect</th><th>Safe rehearsal</th></tr></thead><tbody><tr><td>Chart lines</td><td>Which handle is entry, stop or target and which ticket it belongs to.</td><td>Compare the price printed by the line with the price field. Do not move a live order to learn the control.</td></tr><tr><td>Break-even</td><td>Trigger unit and offset. A percentage of target and a pip distance use different scales.</td><td>Check the selected unit and whether a target exists. An offset may still leave costs uncovered.</td></tr><tr><td>Trailing</td><td>Activation threshold, active method and the reference that advances the stop.</td><td>Read the eight methods below. Avoid combining rules until each can be explained separately.</td></tr><tr><td>Partials</td><td>Requested reduction, remaining lots and the broker’s volume step.</td><td>On paper, closing half of 0.03 leaves 0.015. A 0.01 step cannot represent that remainder exactly.</td></tr><tr><td>Stealth</td><td>Whether the protection exists at the broker or only in the utility.</td><td>A locally monitored rule needs the terminal, connection and permissions. Inspect actual broker-side protection separately.</td></tr><tr><td>OCO, grid and baskets</td><td>Number of pending orders, combined exposure, symbol and magic number scope.</td><td>A second order can activate before cancellation. Check the total exposure across all legs, including other open tickets.</td></tr><tr><td>Calendar</td><td>The news filter inputs and calendar are MT5-specific in these builds.</td><td>Check terminal time, calendar availability and the before/after window. An empty calendar does not establish a quiet session.</td></tr><tr><td>Profiles and Insights</td><td>Which accounts, dates, symbols and magic numbers are included.</td><td>Compare a known history item with the sample. A hypothetical adjustment in Insights is not an executed transaction.</td></tr></tbody></table></div><p>Before using any one-click action, check the active tab, symbol, order type, ticket scope and whether the shortcut is armed. The source defaults enable hotkeys. Turn them off for an inspection session. Start with a clean chart after importing a profile, then verify all four risk modes and the protection settings again.</p><a class="af-top" href="#fieldbook">Back to the lesson menu ↑</a></div><div class="af-part"><details class="af-index" id="settings-lookup"><summary>Find a setting   ·   63 entries</summary><p>Use a word you can see in Inputs, or search by its short name. Defaults apply to a fresh instance. A saved template, the chart buttons and broker data can change what you see. A preview label identifies a later build. Check your version first.</p><input aria-label="Search settings and defaults" placeholder="Search settings and defaults" type="search"/><output aria-live="polite"></output><div class="af-scroll"><table><thead><tr><th>Control</th><th>Default</th><th>Applies to</th></tr></thead><tbody><tr><td><strong>Panel X Position</strong><small>InpPanelX</small></td><td>20</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Panel Y Position</strong><small>InpPanelY</small></td><td>50</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Auto-fit panel to screen DPI (recommended)</strong><small>InpUIAutoDPI</small></td><td>On</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Manual overall scale % (50-200 • 100=design)</strong><small>InpUIGlobalScalePct</small></td><td>100</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Panel font size (0=auto from scale • else 6-24)</strong><small>InpUIFontSize</small></td><td>0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Panel width % (50-200 • 100=design 420)</strong><small>InpPanelWidthPct</small></td><td>100</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Panel height % (50-200 • 100=design 540)</strong><small>InpPanelHeightPct</small></td><td>100</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Magic Number</strong><small>InpMagic</small></td><td>123456</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Risk % of Balance</strong><small>InpRiskPercent</small></td><td>1.0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Default Lot Size</strong><small>InpDefaultLots</small></td><td>0.01</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Maximum Lot Size</strong><small>InpMaxLots</small></td><td>100.0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Auto Breakeven</strong><small>InpAutoBreakeven</small></td><td>On</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>BE Trigger (Pips or %TP)</strong><small>InpBE_Trigger</small></td><td>50</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>BE Offset (pips)</strong><small>InpBE_Offset</small></td><td>2</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Auto Trailing Stop</strong><small>InpAutoTrailing</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Trail Start (Pips or %TP)</strong><small>InpTrailStart</small></td><td>20</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Trail Step (pips)</strong><small>InpTrailStep</small></td><td>10</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Enable Grid</strong><small>InpGridEnabled</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Grid Orders Count</strong><small>InpGridOrders</small></td><td>5</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Grid Distance (pips)</strong><small>InpGridDistance</small></td><td>20</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Grid Lot Multiplier</strong><small>InpGridMultiplier</small></td><td>1.0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Auto SL: 0=Off, 1=ATR, 2=Candle HH/LL</strong><small>InpAutoSL_Mode</small></td><td>0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Auto TP: 0=Off, 1=ATR, 2=RR-Based</strong><small>InpAutoTP_Mode</small></td><td>0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>ATR Period</strong><small>InpATR_Period</small></td><td>14</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>ATR Multiplier</strong><small>InpATR_Multi</small></td><td>1.5</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Candle Lookback</strong><small>InpCandle_Count</small></td><td>5</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Enable Over-Trading Protection</strong><small>InpOT_Enabled</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Max Trades Per Day</strong><small>InpOT_MaxDay</small></td><td>10</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Max Trades Per Week</strong><small>InpOT_MaxWeek</small></td><td>30</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Max Loss Per Day ($)</strong><small>InpOT_MaxLossDay</small></td><td>200</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Enable Hotkeys</strong><small>InpHotkeys</small></td><td>On</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Buy Hotkey</strong><small>InpHK_Buy</small></td><td>B</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Sell Hotkey</strong><small>InpHK_Sell</small></td><td>S</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Close All Hotkey</strong><small>InpHK_CloseAll</small></td><td>C</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Breakeven Hotkey</strong><small>InpHK_BE</small></td><td>E</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Show Session Boxes on Chart</strong><small>InpShowSessions</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>London Session Start (hour)</strong><small>InpLondonStart</small></td><td>8</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>London Session End (hour)</strong><small>InpLondonEnd</small></td><td>16</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>New York Session Start (hour)</strong><small>InpNYStart</small></td><td>13</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>New York Session End (hour)</strong><small>InpNYEnd</small></td><td>21</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Tokyo Session Start (hour)</strong><small>InpTokyoStart</small></td><td>0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Tokyo Session End (hour)</strong><small>InpTokyoEnd</small></td><td>9</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Push Notifications</strong><small>InpPushNotify</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Email Notifications</strong><small>InpEmailNotify</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Screenshot on Trade</strong><small>InpScreenshot</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Sound Alerts (trade/BE/PC events)</strong><small>InpSoundAlerts</small></td><td>On</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Max Spread (points, 0=off)</strong><small>InpMaxSpreadPts</small></td><td>0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Max Slippage (points)</strong><small>InpDeviationPts</small></td><td>10</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Use Max Drawdown</strong><small>InpUseMaxDD</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Max Daily DD (%)</strong><small>InpMaxDD</small></td><td>5.0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Use Profit Target</strong><small>InpUseProfitTarget</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Daily Profit Target (%)</strong><small>InpProfitTarget</small></td><td>3.0</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Insights: analyse only this EA's trades (Magic)</strong><small>InpInsightsMagicOnly</small></td><td>On</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Insights: history window (days)</strong><small>InpInsightsDays</small></td><td>180</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Object Prefix (Must be unique per chart)</strong><small>InpObjPrefix</small></td><td>GLv3_</td><td>MT4 · 4.21 / MT4 · 4.22 preview</td></tr><tr><td><strong>Auto-expand envelope on new trade</strong><small>InpAutoExpand</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Show Dashboard-style info bars instead of Envelope</strong><small>InpShowDashBars</small></td><td>Off</td><td>MT4 + MT5 · 4.21 / MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Enable News Filter</strong><small>InpNewsFilter</small></td><td>On</td><td>MT5 · 4.21 / MT5 · 4.22 preview</td></tr><tr><td><strong>Stop Before News (min)</strong><small>InpNewsBefore</small></td><td>30</td><td>MT5 · 4.21 / MT5 · 4.22 preview</td></tr><tr><td><strong>Stop After News (min)</strong><small>InpNewsAfter</small></td><td>60</td><td>MT5 · 4.21 / MT5 · 4.22 preview</td></tr><tr><td><strong>Object Prefix (Must be unique per chart)</strong><small>InpObjPrefix</small></td><td>GLv4_</td><td>MT5 · 4.21 / MT5 · 4.22 preview</td></tr><tr><td><strong>Quote suffix (blank = automatic, e.g. .raw)</strong><small>InpSymbolSuffix</small></td><td>Blank</td><td>MT4 + MT5 · 4.22 preview</td></tr><tr><td><strong>Fit panel to the current chart, including strength</strong><small>InpFitChart</small></td><td>On</td><td>MT4 + MT5 · 4.22 preview</td></tr></tbody></table></div></details></div></section><div id="af-continue"></div>
 <!-- ============ TOC ============ -->
 <nav class="toc">
-  <h2>Table of Contents</h2>
-  <ol>
-    <li><a href="#installation">Installation &amp; Setup</a></li>
-    <li><a href="#overview">Panel Overview</a></li>
-    <li><a href="#trade-tab">Trade Tab</a></li>
-    <li><a href="#risk">Risk Management</a></li>
-    <li><a href="#trade-lines">Chart Trade Lines</a></li>
-    <li><a href="#stealth">Stealth SL/TP</a></li>
-    <li><a href="#trailing">8 Trailing Stop Modes</a></li>
-    <li><a href="#positions-tab">Positions Tab</a></li>
-    <li><a href="#tools-tab">Tools Tab</a></li>
-    <li><a href="#news-tab">News Calendar Tab</a></li>
-    <li><a href="#alerts-tab">Alerts &amp; Scheduler Tab</a></li>
-    <li><a href="#stats-tab">Stats Dashboard Tab</a></li>
-    <li><a href="#settings-tab">Settings Tab</a></li>
-    <li><a href="#insights-tab">Insights (Edge) Tab</a></li>
-    <li><a href="#oco">OCO Breakout System</a></li>
-    <li><a href="#grid">Grid Orders</a></li>
-    <li><a href="#basket">Basket Management</a></li>
-    <li><a href="#csm">Currency Strength Meter</a></li>
-    <li><a href="#hotkeys">Hotkeys</a></li>
-    <li><a href="#safety">Safety Features</a></li>
-    <li><a href="#notifications">Notifications</a></li>
-    <li><a href="#profiles">Profiles &amp; Persistence</a></li>
-    <li><a href="#display-scaling">Display scaling on laptops</a></li>
-    <li><a href="#inputs">Input Parameters Reference</a></li>
-    <li><a href="#mt4-vs-mt5">MT4 vs MT5 Differences</a></li>
-  </ol>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#installation">Installation &amp; Setup</a></li>
+<li><a href="#overview">Panel Overview</a></li>
+<li><a href="#trade-tab">Trade Tab</a></li>
+<li><a href="#risk">Risk Management</a></li>
+<li><a href="#trade-lines">Chart Trade Lines</a></li>
+<li><a href="#stealth">Stealth SL/TP</a></li>
+<li><a href="#trailing">8 Trailing Stop Modes</a></li>
+<li><a href="#positions-tab">Positions Tab</a></li>
+<li><a href="#tools-tab">Tools Tab</a></li>
+<li><a href="#news-tab">News Calendar Tab</a></li>
+<li><a href="#alerts-tab">Alerts &amp; Scheduler Tab</a></li>
+<li><a href="#stats-tab">Stats Dashboard Tab</a></li>
+<li><a href="#settings-tab">Settings Tab</a></li>
+<li><a href="#insights-tab">Insights (Edge) Tab</a></li>
+<li><a href="#oco">OCO Breakout System</a></li>
+<li><a href="#grid">Grid Orders</a></li>
+<li><a href="#basket">Basket Management</a></li>
+<li><a href="#csm">Currency Strength Meter</a></li>
+<li><a href="#hotkeys">Hotkeys</a></li>
+<li><a href="#safety">Safety Features</a></li>
+<li><a href="#notifications">Notifications</a></li>
+<li><a href="#profiles">Profiles &amp; Persistence</a></li>
+<li><a href="#display-scaling">Display scaling on laptops</a></li>
+<li><a href="#inputs">Input Parameters Reference</a></li>
+<li><a href="#mt4-vs-mt5">MT4 vs MT5 Differences</a></li>
+</ol>
 </nav>
-
 <!-- ============ 1. INSTALLATION ============ -->
 <section id="installation">
-  <h2><span class="num">1</span>Installation &amp; Setup</h2>
-  <h3>MetaTrader 5</h3>
-  <div class="card highlight">
-    <ol>
-      <li>In MetaTrader 5, sign in to the MQL5.community account used for the MT5 licence. Find Trade Manager in your Market purchases and use Install or Update. The Market supplies the compiled EA.</li>
-      <li>Open Navigator, expand Expert Advisors and find the Market installation. Drag it onto a separate demo chart with no open positions.</li>
-      <li>Review Inputs, especially the risk mode, scope, magic number and hotkeys. Keep trading permissions disabled while inspecting the panel. Press OK.</li>
-      <li>Check that the selected chart and exact symbol match the intended contract. Order actions require the appropriate permissions. A displayed calculation does not place an order.</li>
-    </ol>
-  </div>
-
-  <h3>MetaTrader 4</h3>
-  <div class="card highlight">
-    <ol>
-      <li>In MetaTrader 4, sign in to the MQL5.community account used for the MT4 licence. Find Trade Manager in your Market purchases and use Install or Update. The Market supplies the compiled EA.</li>
-      <li>Open Navigator, expand Expert Advisors and find the Market installation. Drag it onto a separate demo chart with no open positions.</li>
-      <li>Review Inputs, especially the risk mode, scope, magic number and hotkeys. Keep trading permissions disabled while inspecting the panel. Press OK.</li>
-      <li>Check that the selected chart and exact symbol match the intended contract. Order actions require the appropriate permissions. A displayed calculation does not place an order.</li>
-    </ol>
-  </div>
-  <div class="tip">See <a href="#mt4-vs-mt5">Section 24: MT4 vs MT5 Differences</a> for a full comparison between the two versions.</div>
-  <div class="tip">The panel position is saved automatically. Drag the header bar to reposition it anywhere on your chart.</div>
+<h2><span class="num">1</span>Installation &amp; Setup</h2>
+<h3>MetaTrader 5</h3>
+<div class="card highlight">
+<ol>
+<li>In MetaTrader 5, sign in to the MQL5.community account used for the MT5 licence. Find Trade Manager in your Market purchases and use Install or Update. The Market supplies the compiled EA.</li>
+<li>Open Navigator, expand Expert Advisors and find the Market installation. Drag it onto a separate demo chart with no open positions.</li>
+<li>Review Inputs, especially the risk mode, scope, magic number and hotkeys. Keep trading permissions disabled while inspecting the panel. Press OK.</li>
+<li>Check that the selected chart and exact symbol match the intended contract. Order actions require the appropriate permissions. A displayed calculation does not place an order.</li>
+</ol>
+</div>
+<h3>MetaTrader 4</h3>
+<div class="card highlight">
+<ol>
+<li>In MetaTrader 4, sign in to the MQL5.community account used for the MT4 licence. Find Trade Manager in your Market purchases and use Install or Update. The Market supplies the compiled EA.</li>
+<li>Open Navigator, expand Expert Advisors and find the Market installation. Drag it onto a separate demo chart with no open positions.</li>
+<li>Review Inputs, especially the risk mode, scope, magic number and hotkeys. Keep trading permissions disabled while inspecting the panel. Press OK.</li>
+<li>Check that the selected chart and exact symbol match the intended contract. Order actions require the appropriate permissions. A displayed calculation does not place an order.</li>
+</ol>
+</div>
+<div class="tip">See <a href="#mt4-vs-mt5">Section 24: MT4 vs MT5 Differences</a> for a full comparison between the two versions.</div>
+<div class="tip">The panel position is saved automatically. Drag the header bar to reposition it anywhere on your chart.</div>
 </section>
-
 <!-- ============ 2. OVERVIEW ============ -->
 <section id="overview">
-  <h2><span class="num">2</span>Panel Overview</h2>
-  <p>The panel is divided into a <strong>header bar</strong>, a <strong>tab bar</strong>, and a <strong>status bar</strong>. The MT5 version has <strong>8 tabs</strong> (Trade, Pos, Tools, News, Alerts, Stats, Config, Edge). The MT4 version has <strong>7 tabs</strong> &mdash; the same set minus <strong>News</strong>, which is not available on MT4.</p>
-
-  <h3>Header Bar</h3>
-  <ul>
-    <li><strong>Title</strong> &mdash; "G-Labs v4" in amber. Drag this area to move the panel.</li>
-    <li><strong>Daily P/L %</strong> &mdash; Shows today's combined realized + floating profit as a percentage of starting balance, color-coded green (profit) or red (loss). Updates live every tick.</li>
-    <li><strong>Symbol Changer</strong> &mdash; Click to open a symbol picker grid for quick chart switching.</li>
-    <li><strong>CS</strong> &mdash; Toggle the Currency Strength Meter heatmap.</li>
-    <li><strong>?</strong> &mdash; Open the built-in Help window (paginated).</li>
-    <li><strong>&minus;</strong> &mdash; Minimize/restore the panel.</li>
-  </ul>
-
-  <h3>Tab Bar</h3>
-  <p><strong>MT5:</strong> Eight tabs &mdash; <strong>Trade</strong>, <strong>Pos</strong>, <strong>Tools</strong>, <strong>News</strong>, <strong>Alerts</strong>, <strong>Stats</strong>, <strong>Config</strong>, <strong>Edge</strong>. Click to switch, or press <kbd>1</kbd>&ndash;<kbd>8</kbd>.</p>
-  <p><strong>MT4:</strong> Seven tabs &mdash; <strong>Trade</strong>, <strong>Pos</strong>, <strong>Tools</strong>, <strong>Alerts</strong>, <strong>Stats</strong>, <strong>Config</strong>, <strong>Edge</strong>. Press <kbd>1</kbd>&ndash;<kbd>7</kbd>.</p>
-
-  <h3>Status Bar</h3>
-  <p>The bottom bar shows live data at a glance:</p>
-  <table>
-    <tr><th>Element</th><th>Description</th></tr>
-    <tr><td><strong>Symbol</strong></td><td>Current chart symbol in amber</td></tr>
-    <tr><td><strong>Sp:</strong></td><td>Spread in points. <span class="label warn">Amber &gt; 30pts</span> <span class="label sell">Red &gt; Max Spread</span></td></tr>
-    <tr><td><strong>ML:</strong></td><td>Margin Level %. Color-coded: red &lt; 200%, amber &lt; 500%, normal otherwise</td></tr>
-    <tr><td><strong>P/L</strong></td><td>Floating profit/loss across all positions</td></tr>
-    <tr><td><strong>Countdown</strong></td><td>Time remaining until current candle closes (M:SS)</td></tr>
-    <tr><td><strong>P:</strong></td><td>Number of open positions managed by this EA</td></tr>
-    <tr><td><strong>Session</strong></td><td>Active market session: TKY, LDN, NY (or overlap)</td></tr>
-    <tr><td><strong>Time</strong></td><td>Server clock time (HH:MM:SS)</td></tr>
-  </table>
+<h2><span class="num">2</span>Panel Overview</h2>
+<p>The panel is divided into a <strong>header bar</strong>, a <strong>tab bar</strong>, and a <strong>status bar</strong>. The MT5 version has <strong>8 tabs</strong> (Trade, Pos, Tools, News, Alerts, Stats, Config, Edge). The MT4 version has <strong>7 tabs</strong> — the same set minus <strong>News</strong>, which is not available on MT4.</p>
+<h3>Header Bar</h3>
+<ul>
+<li><strong>Title</strong> — "G-Labs v4" in amber. Drag this area to move the panel.</li>
+<li><strong>Daily P/L %</strong> — Shows today's combined realized + floating profit as a percentage of starting balance, color-coded green (profit) or red (loss). Updates live every tick.</li>
+<li><strong>Symbol Changer</strong> — Click to open a symbol picker grid for quick chart switching.</li>
+<li><strong>CS</strong> — Toggle the Currency Strength Meter heatmap.</li>
+<li><strong>?</strong> — Open the built-in Help window (paginated).</li>
+<li><strong>−</strong> — Minimize/restore the panel.</li>
+</ul>
+<h3>Tab Bar</h3>
+<p><strong>MT5:</strong> Eight tabs — <strong>Trade</strong>, <strong>Pos</strong>, <strong>Tools</strong>, <strong>News</strong>, <strong>Alerts</strong>, <strong>Stats</strong>, <strong>Config</strong>, <strong>Edge</strong>. Click to switch, or press <kbd>1</kbd>–<kbd>8</kbd>.</p>
+<p><strong>MT4:</strong> Seven tabs — <strong>Trade</strong>, <strong>Pos</strong>, <strong>Tools</strong>, <strong>Alerts</strong>, <strong>Stats</strong>, <strong>Config</strong>, <strong>Edge</strong>. Press <kbd>1</kbd>–<kbd>7</kbd>.</p>
+<h3>Status Bar</h3>
+<p>The bottom bar shows live data at a glance:</p>
+<table>
+<tr><th>Element</th><th>Description</th></tr>
+<tr><td><strong>Symbol</strong></td><td>Current chart symbol in amber</td></tr>
+<tr><td><strong>Sp:</strong></td><td>Spread in points. <span class="label warn">Amber &gt; 30pts</span> <span class="label sell">Red &gt; Max Spread</span></td></tr>
+<tr><td><strong>ML:</strong></td><td>Margin Level %. Color-coded: red &lt; 200%, amber &lt; 500%, normal otherwise</td></tr>
+<tr><td><strong>P/L</strong></td><td>Floating profit/loss across all positions</td></tr>
+<tr><td><strong>Countdown</strong></td><td>Time remaining until current candle closes (M:SS)</td></tr>
+<tr><td><strong>P:</strong></td><td>Number of open positions managed by this EA</td></tr>
+<tr><td><strong>Session</strong></td><td>Active market session: TKY, LDN, NY (or overlap)</td></tr>
+<tr><td><strong>Time</strong></td><td>Server clock time (HH:MM:SS)</td></tr>
+</table>
 </section>
-
 <!-- ============ 3. TRADE TAB ============ -->
 <section id="trade-tab">
-  <h2><span class="num">3</span>Trade Tab</h2>
-  <p>The main tab for setting up and executing trades.</p>
-
-  <h3>Account Info</h3>
-  <p>Displays your <strong>Balance</strong>, <strong>Equity</strong>, <strong>P/L</strong>, and <strong>Free Margin</strong> in a compact two-column layout.</p>
-
-  <h3>Risk Mode Selector</h3>
-  <p>Four risk calculation modes are available as toggle buttons:</p>
-  <div class="feature-grid">
-    <div class="feature-card"><h4>% Bal</h4><p>Risk a percentage of your account balance per trade.</p></div>
-    <div class="feature-card"><h4>% Eq</h4><p>Risk a percentage of current equity per trade.</p></div>
-    <div class="feature-card"><h4>Fixed $</h4><p>Risk a fixed dollar amount per trade.</p></div>
-    <div class="feature-card"><h4>Lots</h4><p>Use a fixed lot size regardless of SL distance.</p></div>
-  </div>
-  <p>Use the <strong>+/&minus;</strong> buttons or type directly in the risk value field. Quick presets are available below (e.g., 0.5%, 1%, 2%).</p>
-
-  <h3>RR Presets</h3>
-  <p>Quick buttons to set the Risk:Reward ratio to <strong>1R</strong>, <strong>2R</strong>, or <strong>3R</strong>.</p>
-
-  <h3>SL / TP / RR Controls</h3>
-  <p>Set your Stop Loss and Take Profit in pips, and the RR ratio. Each has +/&minus; buttons for fine adjustment. The calculated <strong>Lot size</strong>, <strong>Risk $</strong>, and <strong>Reward $</strong> are displayed live.</p>
-
-  <h3>Live Trade Metrics</h3>
-  <table>
-    <tr><th>Metric</th><th>Description</th></tr>
-    <tr><td><strong>ATR</strong></td><td>14-period Average True Range in pips (current timeframe)</td></tr>
-    <tr><td><strong>PipV</strong></td><td>Pip value in $ for the calculated lot size</td></tr>
-    <tr><td><strong>Marg</strong></td><td>Estimated margin required. Turns <span style="color:var(--red)">red</span> if it exceeds free margin.</td></tr>
-  </table>
-
-  <h3>Breakeven &amp; Trailing</h3>
-  <p>Toggle <strong>BE</strong> and <strong>Trail</strong> on/off. Set the trigger value and choose between <strong>Pips</strong> or <strong>% of TP</strong> units. When trailing is ON, a row of 8 trail-mode buttons appears for quick switching.</p>
-
-  <h3>RR Lock</h3>
-  <div class="card teal-hl">
-    <p>When <strong>RR Lock</strong> is active, moving the SL (via +/&minus; buttons or dragging the chart line) automatically adjusts the TP <em>and all partial close levels</em> to maintain your R:R ratio. This keeps your entire trade structure proportional as you fine-tune your entry.</p>
-  </div>
-
-  <h3>Adjusting R:R Ratio</h3>
-  <p>Use the <strong>&minus;</strong> / <strong>+</strong> buttons or type directly into the R:R field. When you change the ratio, the TP line and all partial close lines reposition automatically to match the new ratio, keeping everything in sync.</p>
-
-  <h3>Partial Close (PC) Levels</h3>
-  <p>Up to 4 partial-close levels (PC1&ndash;PC4) with adjustable percentages. Toggle PC on/off, or press <strong>Reset</strong> to restore defaults (25/50/75/100%). Partial close lines always adjust proportionally when the TP changes &mdash; whether from dragging, RR Lock, or ratio adjustments.</p>
-
-  <h3>Trade Controls Row</h3>
-  <table>
-    <tr><th>Button</th><th>Function</th></tr>
-    <tr><td><strong>Lines</strong></td><td>Toggle draggable Entry/SL/TP/BE/PC lines on the chart</td></tr>
-    <tr><td><strong>Order Type</strong></td><td>Cycle: Market &rarr; Buy Limit &rarr; Sell Limit &rarr; Buy Stop &rarr; Sell Stop. When a pending type is selected, a drag handle appears on the entry line and the entry stays where you place it.</td></tr>
-    <tr><td><strong>FLIP</strong></td><td>Swap Buy/Sell direction while keeping SL/TP distances</td></tr>
-    <tr><td><strong>VSL / Stealth SL</strong></td><td>Virtual SL hidden from broker</td></tr>
-    <tr><td><strong>VTP / Stealth TP</strong></td><td>Virtual TP hidden from broker</td></tr>
-  </table>
-
-  <h3>Execution Helpers</h3>
-  <ul>
-    <li><strong>Confirm:ON/OFF</strong> &mdash; Require two clicks to execute a trade.</li>
-    <li><strong>Snap</strong> &mdash; Snap the entry line to the current market price.</li>
-    <li><strong>Reset</strong> &mdash; Reset all trade lines back to sensible default distances from the current price (20-pip SL, TP based on R:R ratio). Useful when lines have drifted too far apart.</li>
-    <li><strong>Auto SL</strong> &mdash; Cycle through auto SL modes: Off / ATR / Candle H/L.</li>
-    <li><strong>Auto TP</strong> &mdash; Cycle through auto TP modes: Off / ATR / RR-based.</li>
-  </ul>
-
-  <h3>Trade State Indicator</h3>
-  <div class="card green-hl">
-    <p><span style="color:var(--green)">&#x25CF; READY TO TRADE</span> &mdash; All checks pass. You can execute.</p>
-  </div>
-  <div class="card red-hl">
-    <p><span style="color:var(--red)">&#x25CF; BLOCKED: Spread 45 &gt; 30</span> &mdash; One or more pre-trade checks have failed. The reason is shown.</p>
-  </div>
-
-  <h3>Live BID / ASK / Spread</h3>
-  <p>Displayed directly above the BUY/SELL buttons. The spread turns red when it exceeds your configured max spread.</p>
-
-  <h3>BUY / SELL Buttons</h3>
-  <p>Large, color-coded execution buttons. Labels change based on order type (e.g., "BUY LIMIT"). When Confirm mode is on, the first click arms the button ("CONFIRM BUY"), the second click executes.</p>
-  <p>When modifying a pending order (loaded from the Positions tab or a chart envelope), the TRADE button changes to a blue <strong>MODIFY</strong> button. Adjust the entry, SL, and TP lines on the chart, then click MODIFY to apply the changes to the existing order without placing a new one.</p>
-
-  <h3>CLOSE ALL</h3>
-  <p>One-click button to close all open positions managed by this EA.</p>
+<h2><span class="num">3</span>Trade Tab</h2>
+<p>The main tab for setting up and executing trades.</p>
+<h3>Account Info</h3>
+<p>Displays your <strong>Balance</strong>, <strong>Equity</strong>, <strong>P/L</strong>, and <strong>Free Margin</strong> in a compact two-column layout.</p>
+<h3>Risk Mode Selector</h3>
+<p>Four risk calculation modes are available as toggle buttons:</p>
+<div class="feature-grid">
+<div class="feature-card"><h4>% Bal</h4><p>Risk a percentage of your account balance per trade.</p></div>
+<div class="feature-card"><h4>% Eq</h4><p>Risk a percentage of current equity per trade.</p></div>
+<div class="feature-card"><h4>Fixed $</h4><p>Risk a fixed dollar amount per trade.</p></div>
+<div class="feature-card"><h4>Lots</h4><p>Use a fixed lot size regardless of SL distance.</p></div>
+</div>
+<p>Use the <strong>+/−</strong> buttons or type directly in the risk value field. Quick presets are available below (e.g., 0.5%, 1%, 2%).</p>
+<h3>RR Presets</h3>
+<p>Quick buttons to set the Risk:Reward ratio to <strong>1R</strong>, <strong>2R</strong>, or <strong>3R</strong>.</p>
+<h3>SL / TP / RR Controls</h3>
+<p>Set your Stop Loss and Take Profit in pips, and the RR ratio. Each has +/− buttons for fine adjustment. The calculated <strong>Lot size</strong>, <strong>Risk $</strong>, and <strong>Reward $</strong> are displayed live.</p>
+<h3>Live Trade Metrics</h3>
+<table>
+<tr><th>Metric</th><th>Description</th></tr>
+<tr><td><strong>ATR</strong></td><td>14-period Average True Range in pips (current timeframe)</td></tr>
+<tr><td><strong>PipV</strong></td><td>Pip value in $ for the calculated lot size</td></tr>
+<tr><td><strong>Marg</strong></td><td>Estimated margin required. Turns <span style="color:var(--red)">red</span> if it exceeds free margin.</td></tr>
+</table>
+<h3>Breakeven &amp; Trailing</h3>
+<p>Toggle <strong>BE</strong> and <strong>Trail</strong> on/off. Set the trigger value and choose between <strong>Pips</strong> or <strong>% of TP</strong> units. When trailing is ON, a row of 8 trail-mode buttons appears for quick switching.</p>
+<h3>RR Lock</h3>
+<div class="card teal-hl">
+<p>When <strong>RR Lock</strong> is active, moving the SL (via +/− buttons or dragging the chart line) automatically adjusts the TP <em>and all partial close levels</em> to maintain your R:R ratio. This keeps your entire trade structure proportional as you fine-tune your entry.</p>
+</div>
+<h3>Adjusting R:R Ratio</h3>
+<p>Use the <strong>−</strong> / <strong>+</strong> buttons or type directly into the R:R field. When you change the ratio, the TP line and all partial close lines reposition automatically to match the new ratio, keeping everything in sync.</p>
+<h3>Partial Close (PC) Levels</h3>
+<p>Up to 4 partial-close levels (PC1–PC4) with adjustable percentages. Toggle PC on/off, or press <strong>Reset</strong> to restore defaults (25/50/75/100%). Partial close lines always adjust proportionally when the TP changes — whether from dragging, RR Lock, or ratio adjustments.</p>
+<h3>Trade Controls Row</h3>
+<table>
+<tr><th>Button</th><th>Function</th></tr>
+<tr><td><strong>Lines</strong></td><td>Toggle draggable Entry/SL/TP/BE/PC lines on the chart</td></tr>
+<tr><td><strong>Order Type</strong></td><td>Cycle: Market → Buy Limit → Sell Limit → Buy Stop → Sell Stop. When a pending type is selected, a drag handle appears on the entry line and the entry stays where you place it.</td></tr>
+<tr><td><strong>FLIP</strong></td><td>Swap Buy/Sell direction while keeping SL/TP distances</td></tr>
+<tr><td><strong>VSL / Stealth SL</strong></td><td>Virtual SL hidden from broker</td></tr>
+<tr><td><strong>VTP / Stealth TP</strong></td><td>Virtual TP hidden from broker</td></tr>
+</table>
+<h3>Execution Helpers</h3>
+<ul>
+<li><strong>Confirm:ON/OFF</strong> — Require two clicks to execute a trade.</li>
+<li><strong>Snap</strong> — Snap the entry line to the current market price.</li>
+<li><strong>Reset</strong> — Reset all trade lines back to sensible default distances from the current price (20-pip SL, TP based on R:R ratio). Useful when lines have drifted too far apart.</li>
+<li><strong>Auto SL</strong> — Cycle through auto SL modes: Off / ATR / Candle H/L.</li>
+<li><strong>Auto TP</strong> — Cycle through auto TP modes: Off / ATR / RR-based.</li>
+</ul>
+<h3>Trade State Indicator</h3>
+<div class="card green-hl">
+<p><span style="color:var(--green)">● READY TO TRADE</span> — All checks pass. You can execute.</p>
+</div>
+<div class="card red-hl">
+<p><span style="color:var(--red)">● BLOCKED: Spread 45 &gt; 30</span> — One or more pre-trade checks have failed. The reason is shown.</p>
+</div>
+<h3>Live BID / ASK / Spread</h3>
+<p>Displayed directly above the BUY/SELL buttons. The spread turns red when it exceeds your configured max spread.</p>
+<h3>BUY / SELL Buttons</h3>
+<p>Large, color-coded execution buttons. Labels change based on order type (e.g., "BUY LIMIT"). When Confirm mode is on, the first click arms the button ("CONFIRM BUY"), the second click executes.</p>
+<p>When modifying a pending order (loaded from the Positions tab or a chart envelope), the TRADE button changes to a blue <strong>MODIFY</strong> button. Adjust the entry, SL, and TP lines on the chart, then click MODIFY to apply the changes to the existing order without placing a new one.</p>
+<h3>CLOSE ALL</h3>
+<p>One-click button to close all open positions managed by this EA.</p>
 </section>
-
 <!-- ============ 4. RISK ============ -->
 <section id="risk">
-  <h2><span class="num">4</span>Risk Management</h2>
-  <div class="feature-grid">
-    <div class="feature-card">
-      <span class="icon">&#x1F4B0;</span>
-      <h4>% of Balance</h4>
-      <p>Calculates lot size so that if your SL is hit, you lose X% of your account balance.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon">&#x1F4C8;</span>
-      <h4>% of Equity</h4>
-      <p>Same as above but uses current equity instead of balance, accounting for floating P/L.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon">&#x1F4B5;</span>
-      <h4>Fixed Dollar</h4>
-      <p>Risk a fixed dollar amount per trade regardless of account size.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon">&#x1F4E6;</span>
-      <h4>Fixed Lots</h4>
-      <p>Use a specific lot size. Useful for scalping or when you want direct control.</p>
-    </div>
-  </div>
-  <div class="tip">The lot size is always clamped to the broker's min/max lot and step size. The panel will never exceed your configured maximum lot.</div>
+<h2><span class="num">4</span>Risk Management</h2>
+<div class="feature-grid">
+<div class="feature-card">
+<span class="icon">💰</span>
+<h4>% of Balance</h4>
+<p>Calculates lot size so that if your SL is hit, you lose X% of your account balance.</p>
+</div>
+<div class="feature-card">
+<span class="icon">📈</span>
+<h4>% of Equity</h4>
+<p>Same as above but uses current equity instead of balance, accounting for floating P/L.</p>
+</div>
+<div class="feature-card">
+<span class="icon">💵</span>
+<h4>Fixed Dollar</h4>
+<p>Risk a fixed dollar amount per trade regardless of account size.</p>
+</div>
+<div class="feature-card">
+<span class="icon">📦</span>
+<h4>Fixed Lots</h4>
+<p>Use a specific lot size. Useful for scalping or when you want direct control.</p>
+</div>
+</div>
+<div class="tip">The lot size is always clamped to the broker's min/max lot and step size. The panel will never exceed your configured maximum lot.</div>
 </section>
-
 <!-- ============ 5. TRADE LINES ============ -->
 <section id="trade-lines">
-  <h2><span class="num">5</span>Chart Trade Lines</h2>
-  <p>When <strong>Lines</strong> is toggled ON, draggable horizontal lines appear on the chart:</p>
-  <table>
-    <tr><th>Line</th><th>Color</th><th>Purpose</th></tr>
-    <tr><td><strong>Entry</strong></td><td>Amber</td><td>The price where your order will be placed. For market orders, this follows the current price.</td></tr>
-    <tr><td><strong>SL</strong></td><td>Red</td><td>Stop Loss price. Drag to adjust; the panel recalculates lot size in real-time.</td></tr>
-    <tr><td><strong>TP</strong></td><td>Green</td><td>Take Profit price. When RR Lock is on, this moves automatically with SL.</td></tr>
-    <tr><td><strong>BE</strong></td><td>Blue</td><td>Breakeven trigger level (when BE is enabled).</td></tr>
-    <tr><td><strong>PC1&ndash;PC4</strong></td><td>Lime shades</td><td>Partial close trigger levels.</td></tr>
-  </table>
-  <p>A <strong>shaded zone</strong> between SL and TP visually shows the trade's risk/reward area. A <strong>TRADE</strong> button appears on the entry line for one-click execution, and a <strong>FLIP</strong> button lets you reverse direction.</p>
-
-  <h3>Limit &amp; Stop Order Drag Handle</h3>
-  <p>When you select a pending order type (Buy Limit, Sell Limit, Buy Stop, or Sell Stop), a <strong>drag handle</strong> appears next to the FLIP button on the entry line. This small square button (labelled with the order type and direction arrows) lets you drag the entry price to your desired level without the line snapping back to market price.</p>
-  <ul>
-    <li>Hover over the handle to see the "Drag me to move entry price" tooltip.</li>
-    <li>Click and drag the handle up or down to position the entry line exactly where you want it.</li>
-    <li>The SL, TP, and all partial close lines move together as a block when you drag from the shaded zone, keeping your entire trade structure intact.</li>
-  </ul>
-
-  <h3>Block Drag</h3>
-  <p>Click and drag anywhere inside the shaded SL/TP zone to move the <strong>entire trade block</strong> (entry, SL, TP, partial closes) together. This is particularly useful for limit and stop orders &mdash; position your whole trade setup at once without adjusting each line individually. For pending order types, the block drag preserves the order type and entry price correctly.</p>
-
-  <h3>Reset Lines</h3>
-  <p>If your trade lines have become too spread apart (e.g., after dragging on a volatile chart), click the <strong>Reset</strong> button in the execution helpers row to snap all lines back to a manageable default distance from the current price. This resets the SL to 20 pips and the TP based on your current R:R ratio, bringing everything back into view.</p>
-
-  <div class="tip">Drag the SL line and the panel instantly recalculates your lot size, risk in dollars, and (with RR Lock) your TP level. Use the Reset button any time lines drift too far apart.</div>
+<h2><span class="num">5</span>Chart Trade Lines</h2>
+<p>When <strong>Lines</strong> is toggled ON, draggable horizontal lines appear on the chart:</p>
+<table>
+<tr><th>Line</th><th>Color</th><th>Purpose</th></tr>
+<tr><td><strong>Entry</strong></td><td>Amber</td><td>The price where your order will be placed. For market orders, this follows the current price.</td></tr>
+<tr><td><strong>SL</strong></td><td>Red</td><td>Stop Loss price. Drag to adjust; the panel recalculates lot size in real-time.</td></tr>
+<tr><td><strong>TP</strong></td><td>Green</td><td>Take Profit price. When RR Lock is on, this moves automatically with SL.</td></tr>
+<tr><td><strong>BE</strong></td><td>Blue</td><td>Breakeven trigger level (when BE is enabled).</td></tr>
+<tr><td><strong>PC1–PC4</strong></td><td>Lime shades</td><td>Partial close trigger levels.</td></tr>
+</table>
+<p>A <strong>shaded zone</strong> between SL and TP visually shows the trade's risk/reward area. A <strong>TRADE</strong> button appears on the entry line for one-click execution, and a <strong>FLIP</strong> button lets you reverse direction.</p>
+<h3>Limit &amp; Stop Order Drag Handle</h3>
+<p>When you select a pending order type (Buy Limit, Sell Limit, Buy Stop, or Sell Stop), a <strong>drag handle</strong> appears next to the FLIP button on the entry line. This small square button (labelled with the order type and direction arrows) lets you drag the entry price to your desired level without the line snapping back to market price.</p>
+<ul>
+<li>Hover over the handle to see the "Drag me to move entry price" tooltip.</li>
+<li>Click and drag the handle up or down to position the entry line exactly where you want it.</li>
+<li>The SL, TP, and all partial close lines move together as a block when you drag from the shaded zone, keeping your entire trade structure intact.</li>
+</ul>
+<h3>Block Drag</h3>
+<p>Click and drag anywhere inside the shaded SL/TP zone to move the <strong>entire trade block</strong> (entry, SL, TP, partial closes) together. This is particularly useful for limit and stop orders — position your whole trade setup at once without adjusting each line individually. For pending order types, the block drag preserves the order type and entry price correctly.</p>
+<h3>Reset Lines</h3>
+<p>If your trade lines have become too spread apart (e.g., after dragging on a volatile chart), click the <strong>Reset</strong> button in the execution helpers row to snap all lines back to a manageable default distance from the current price. This resets the SL to 20 pips and the TP based on your current R:R ratio, bringing everything back into view.</p>
+<div class="tip">Drag the SL line and the panel instantly recalculates your lot size, risk in dollars, and (with RR Lock) your TP level. Use the Reset button any time lines drift too far apart.</div>
 </section>
-
 <!-- ============ 6. STEALTH ============ -->
 <section id="stealth">
-  <h2><span class="num">6</span>Stealth SL/TP</h2>
-  <div class="card highlight">
-    <p>Stealth mode hides your Stop Loss and/or Take Profit from the broker. Instead of placing a real SL/TP with the order, the EA monitors price locally and closes the position when the level is reached.</p>
-    <h4>Why use Stealth mode?</h4>
-    <ul>
-      <li>Prevents broker stop-hunting on your exact SL price.</li>
-      <li>Hides your trade management strategy from the broker's book.</li>
-      <li>Useful when trading with brokers you suspect may widen spreads at SL clusters.</li>
-    </ul>
-    <h4>How it works</h4>
-    <ol>
-      <li>Toggle <strong>VSL</strong> (Stealth SL) or <strong>VTP</strong> (Stealth TP) before placing a trade.</li>
-      <li>The order is sent with SL=0 and/or TP=0 to the broker.</li>
-      <li>The EA stores the virtual levels internally and monitors every tick.</li>
-      <li>When price reaches the virtual level, the EA closes the position via a market order.</li>
-    </ol>
-  </div>
-  <div class="warn">Stealth SL/TP requires the EA to be running. If MetaTrader is closed or the EA is removed, your positions will have no protection. Always have a backup plan.</div>
+<h2><span class="num">6</span>Stealth SL/TP</h2>
+<div class="card highlight">
+<p>Stealth mode hides your Stop Loss and/or Take Profit from the broker. Instead of placing a real SL/TP with the order, the EA monitors price locally and closes the position when the level is reached.</p>
+<h4>Why use Stealth mode?</h4>
+<ul>
+<li>Prevents broker stop-hunting on your exact SL price.</li>
+<li>Hides your trade management strategy from the broker's book.</li>
+<li>Useful when trading with brokers you suspect may widen spreads at SL clusters.</li>
+</ul>
+<h4>How it works</h4>
+<ol>
+<li>Toggle <strong>VSL</strong> (Stealth SL) or <strong>VTP</strong> (Stealth TP) before placing a trade.</li>
+<li>The order is sent with SL=0 and/or TP=0 to the broker.</li>
+<li>The EA stores the virtual levels internally and monitors every tick.</li>
+<li>When price reaches the virtual level, the EA closes the position via a market order.</li>
+</ol>
+</div>
+<div class="warn">Stealth SL/TP requires the EA to be running. If MetaTrader is closed or the EA is removed, your positions will have no protection. Always have a backup plan.</div>
 </section>
-
 <!-- ============ 7. TRAILING ============ -->
 <section id="trailing">
-  <h2><span class="num">7</span>8 Trailing Stop Modes</h2>
-  <p>When trailing is enabled and the position moves into profit beyond the trail trigger, the SL is progressively moved to lock in gains. Choose from 8 modes:</p>
-  <table>
-    <tr><th>Mode</th><th>Code</th><th>Description</th></tr>
-    <tr><td><strong>Fixed</strong></td><td>Fix</td><td>Trail by a fixed number of pips behind the current price.</td></tr>
-    <tr><td><strong>ATR</strong></td><td>ATR</td><td>Trail by ATR value &times; multiplier. Adapts to volatility.</td></tr>
-    <tr><td><strong>Moving Average</strong></td><td>MA</td><td>Trail SL to the Moving Average price (e.g., 20 MA).</td></tr>
-    <tr><td><strong>Candle</strong></td><td>Cndl</td><td>Trail to the previous candle's high (sells) or low (buys).</td></tr>
-    <tr><td><strong>Parabolic SAR</strong></td><td>PSAR</td><td>Trail to the Parabolic SAR indicator value.</td></tr>
-    <tr><td><strong>Fractal</strong></td><td>Frac</td><td>Trail to the most recent fractal high/low.</td></tr>
-    <tr><td><strong>RR-Based</strong></td><td>RR</td><td>Move SL in increments as position reaches 1R, 2R, 3R of profit.</td></tr>
-    <tr><td><strong>Profit %</strong></td><td>P%</td><td>Lock a percentage of unrealized profit by adjusting SL.</td></tr>
-  </table>
-  <div class="tip">When Trail:ON, the trail mode selector appears directly on the Trade Tab for quick switching. No need to visit Settings.</div>
+<h2><span class="num">7</span>8 Trailing Stop Modes</h2>
+<p>When trailing is enabled and the position moves into profit beyond the trail trigger, the SL is progressively moved to lock in gains. Choose from 8 modes:</p>
+<table>
+<tr><th>Mode</th><th>Code</th><th>Description</th></tr>
+<tr><td><strong>Fixed</strong></td><td>Fix</td><td>Trail by a fixed number of pips behind the current price.</td></tr>
+<tr><td><strong>ATR</strong></td><td>ATR</td><td>Trail by ATR value × multiplier. Adapts to volatility.</td></tr>
+<tr><td><strong>Moving Average</strong></td><td>MA</td><td>Trail SL to the Moving Average price (e.g., 20 MA).</td></tr>
+<tr><td><strong>Candle</strong></td><td>Cndl</td><td>Trail to the previous candle's high (sells) or low (buys).</td></tr>
+<tr><td><strong>Parabolic SAR</strong></td><td>PSAR</td><td>Trail to the Parabolic SAR indicator value.</td></tr>
+<tr><td><strong>Fractal</strong></td><td>Frac</td><td>Trail to the most recent fractal high/low.</td></tr>
+<tr><td><strong>RR-Based</strong></td><td>RR</td><td>Move SL in increments as position reaches 1R, 2R, 3R of profit.</td></tr>
+<tr><td><strong>Profit %</strong></td><td>P%</td><td>Lock a percentage of unrealized profit by adjusting SL.</td></tr>
+</table>
+<div class="tip">When Trail:ON, the trail mode selector appears directly on the Trade Tab for quick switching. No need to visit Settings.</div>
 </section>
-
 <!-- ============ 8. POSITIONS ============ -->
 <section id="positions-tab">
-  <h2><span class="num">8</span>Positions Tab</h2>
-
-  <h3>View Modes</h3>
-  <p>Toggle between <strong>OPEN</strong> (live positions) and <strong>HIST</strong> (trade history).</p>
-
-  <h3>Symbol Filter</h3>
-  <p>Click the filter button (shows <strong>All</strong> or the current symbol name) to toggle between viewing positions for <em>all symbols</em> or only the <em>current chart symbol</em>. This is especially useful when trading multiple pairs simultaneously &mdash; quickly focus on just the positions relevant to the chart you're looking at. The filter setting is persisted between sessions.</p>
-
-  <h3>Quick Action Buttons</h3>
-  <div class="feature-grid">
-    <div class="feature-card"><h4>Close All</h4><p>Close all open positions instantly.</p></div>
-    <div class="feature-card"><h4>Close +</h4><p>Close only positions currently in profit.</p></div>
-    <div class="feature-card"><h4>Close &minus;</h4><p>Close only positions currently in loss.</p></div>
-    <div class="feature-card"><h4>Flatten</h4><p>Close-by opposing positions (hedge netting).</p></div>
-  </div>
-
-  <h3>Position Rows</h3>
-  <p>Each open position displays two rows of information:</p>
-  <h4>Row 1 &mdash; Main Info &amp; Actions</h4>
-  <table>
-    <tr><th>Column</th><th>Description</th></tr>
-    <tr><td><strong>#</strong></td><td>Last 5 digits of the ticket number</td></tr>
-    <tr><td><strong>Sym</strong></td><td>Symbol name</td></tr>
-    <tr><td><strong>Type</strong></td><td>BUY (teal) or SELL (red)</td></tr>
-    <tr><td><strong>Lots</strong></td><td>Volume</td></tr>
-    <tr><td><strong>P/L</strong></td><td>Profit/loss including swap &amp; commission</td></tr>
-    <tr><td><strong>Pips</strong></td><td>Distance in pips from entry</td></tr>
-    <tr><td><kbd>M</kbd></td><td>Manage &mdash; load position onto chart lines</td></tr>
-    <tr><td><kbd>BE</kbd></td><td>Move SL to breakeven + offset</td></tr>
-    <tr><td><kbd>1/2</kbd></td><td>Close 50% of the position</td></tr>
-    <tr><td><kbd>CLOSE</kbd></td><td>Close the entire position</td></tr>
-  </table>
-
-  <h4>Row 2 &mdash; Details</h4>
-  <ul>
-    <li><strong>SL / TP</strong> values (or "---" if none)</li>
-    <li><strong>@ Price</strong> &mdash; the entry price</li>
-    <li><strong>Duration</strong> &mdash; how long the position has been open (e.g., "2h 15m")</li>
-  </ul>
-
-  <h3>P/L Progress Bar</h3>
-  <p>A thin color bar beneath each position shows where the current price sits between SL and TP. Green when in profit territory, red when closer to SL.</p>
-
-  <h3>Chart Envelopes (Open Positions)</h3>
-  <p>Every open position draws a compact <strong>envelope</strong> directly on the chart at its entry price. The envelope shows the ticket, direction, lot size, and current P/L at a glance.</p>
-  <ul>
-    <li><strong>Click</strong> the envelope to enter <em>Manage</em> mode &mdash; this loads the position's SL, TP, and entry onto the chart's draggable lines so you can adjust them visually.</li>
-    <li><strong>Drag</strong> the envelope left or right to reposition it on the chart if it overlaps with other objects.</li>
-    <li>Buy envelopes are tinted <span style="color:var(--green)">green</span>, sell envelopes are tinted <span style="color:var(--red)">red</span>.</li>
-  </ul>
-
-  <h3>Pending Orders</h3>
-  <p>Listed below open positions with symbol, type, price, volume, a <strong>Mod</strong> button, and a <strong>Delete</strong> button for each.</p>
-  <ul>
-    <li><kbd>Mod</kbd> &mdash; Load the pending order onto the chart lines for visual modification. The TRADE button changes to <strong>MODIFY</strong> (blue). Drag the entry, SL, and TP lines to new levels, then click MODIFY to apply the changes.</li>
-    <li><kbd>Del</kbd> &mdash; Delete the pending order.</li>
-  </ul>
-
-  <h3>Chart Envelopes (Pending Orders)</h3>
-  <p>Pending orders also draw envelopes on the chart at their entry price level, styled in <span style="color:#4fc3f7">blue</span> (buy-side) or <span style="color:#ffb74d">amber</span> (sell-side) to distinguish them from filled positions.</p>
-  <ul>
-    <li><strong>Click</strong> a pending order envelope to load it for modification &mdash; the entry, SL, and TP lines appear on the chart, and the TRADE button changes to <strong>MODIFY</strong>.</li>
-    <li>The envelope displays the order type (Buy Limit, Sell Stop, etc.), lot size, and entry price.</li>
-  </ul>
-
-  <h3>Summary</h3>
-  <p>At the bottom: total open P/L, position count, win rate, profit factor, average win, and average loss for currently open positions.</p>
-
-  <h3>History View</h3>
-  <p>Switch to HIST to see closed trades over the last 7, 30, or 90 days with pagination.</p>
+<h2><span class="num">8</span>Positions Tab</h2>
+<h3>View Modes</h3>
+<p>Toggle between <strong>OPEN</strong> (live positions) and <strong>HIST</strong> (trade history).</p>
+<h3>Symbol Filter</h3>
+<p>Click the filter button (shows <strong>All</strong> or the current symbol name) to toggle between viewing positions for <em>all symbols</em> or only the <em>current chart symbol</em>. This is especially useful when trading multiple pairs simultaneously — quickly focus on just the positions relevant to the chart you're looking at. The filter setting is persisted between sessions.</p>
+<h3>Quick Action Buttons</h3>
+<div class="feature-grid">
+<div class="feature-card"><h4>Close All</h4><p>Close all open positions instantly.</p></div>
+<div class="feature-card"><h4>Close +</h4><p>Close only positions currently in profit.</p></div>
+<div class="feature-card"><h4>Close −</h4><p>Close only positions currently in loss.</p></div>
+<div class="feature-card"><h4>Flatten</h4><p>Close-by opposing positions (hedge netting).</p></div>
+</div>
+<h3>Position Rows</h3>
+<p>Each open position displays two rows of information:</p>
+<h4>Row 1 — Main Info &amp; Actions</h4>
+<table>
+<tr><th>Column</th><th>Description</th></tr>
+<tr><td><strong>#</strong></td><td>Last 5 digits of the ticket number</td></tr>
+<tr><td><strong>Sym</strong></td><td>Symbol name</td></tr>
+<tr><td><strong>Type</strong></td><td>BUY (teal) or SELL (red)</td></tr>
+<tr><td><strong>Lots</strong></td><td>Volume</td></tr>
+<tr><td><strong>P/L</strong></td><td>Profit/loss including swap &amp; commission</td></tr>
+<tr><td><strong>Pips</strong></td><td>Distance in pips from entry</td></tr>
+<tr><td><kbd>M</kbd></td><td>Manage — load position onto chart lines</td></tr>
+<tr><td><kbd>BE</kbd></td><td>Move SL to breakeven + offset</td></tr>
+<tr><td><kbd>1/2</kbd></td><td>Close 50% of the position</td></tr>
+<tr><td><kbd>CLOSE</kbd></td><td>Close the entire position</td></tr>
+</table>
+<h4>Row 2 — Details</h4>
+<ul>
+<li><strong>SL / TP</strong> values (or "---" if none)</li>
+<li><strong>@ Price</strong> — the entry price</li>
+<li><strong>Duration</strong> — how long the position has been open (e.g., "2h 15m")</li>
+</ul>
+<h3>P/L Progress Bar</h3>
+<p>A thin color bar beneath each position shows where the current price sits between SL and TP. Green when in profit territory, red when closer to SL.</p>
+<h3>Chart Envelopes (Open Positions)</h3>
+<p>Every open position draws a compact <strong>envelope</strong> directly on the chart at its entry price. The envelope shows the ticket, direction, lot size, and current P/L at a glance.</p>
+<ul>
+<li><strong>Click</strong> the envelope to enter <em>Manage</em> mode — this loads the position's SL, TP, and entry onto the chart's draggable lines so you can adjust them visually.</li>
+<li><strong>Drag</strong> the envelope left or right to reposition it on the chart if it overlaps with other objects.</li>
+<li>Buy envelopes are tinted <span style="color:var(--green)">green</span>, sell envelopes are tinted <span style="color:var(--red)">red</span>.</li>
+</ul>
+<h3>Pending Orders</h3>
+<p>Listed below open positions with symbol, type, price, volume, a <strong>Mod</strong> button, and a <strong>Delete</strong> button for each.</p>
+<ul>
+<li><kbd>Mod</kbd> — Load the pending order onto the chart lines for visual modification. The TRADE button changes to <strong>MODIFY</strong> (blue). Drag the entry, SL, and TP lines to new levels, then click MODIFY to apply the changes.</li>
+<li><kbd>Del</kbd> — Delete the pending order.</li>
+</ul>
+<h3>Chart Envelopes (Pending Orders)</h3>
+<p>Pending orders also draw envelopes on the chart at their entry price level, styled in <span style="color:#4fc3f7">blue</span> (buy-side) or <span style="color:#ffb74d">amber</span> (sell-side) to distinguish them from filled positions.</p>
+<ul>
+<li><strong>Click</strong> a pending order envelope to load it for modification — the entry, SL, and TP lines appear on the chart, and the TRADE button changes to <strong>MODIFY</strong>.</li>
+<li>The envelope displays the order type (Buy Limit, Sell Stop, etc.), lot size, and entry price.</li>
+</ul>
+<h3>Summary</h3>
+<p>At the bottom: total open P/L, position count, win rate, profit factor, average win, and average loss for currently open positions.</p>
+<h3>History View</h3>
+<p>Switch to HIST to see closed trades over the last 7, 30, or 90 days with pagination.</p>
 </section>
-
 <!-- ============ 9. TOOLS ============ -->
 <section id="tools-tab">
-  <h2><span class="num">9</span>Tools Tab</h2>
-
-  <h3>Quick Actions</h3>
-  <div class="feature-grid">
-    <div class="feature-card"><h4>Close Buys</h4><p>Close all buy positions.</p></div>
-    <div class="feature-card"><h4>Close Sells</h4><p>Close all sell positions.</p></div>
-    <div class="feature-card"><h4>Close Profit</h4><p>Close all profitable positions.</p></div>
-    <div class="feature-card"><h4>Close Loss</h4><p>Close all losing positions.</p></div>
-    <div class="feature-card"><h4>Delete Pending</h4><p>Delete all pending orders.</p></div>
-    <div class="feature-card"><h4>Reverse All</h4><p>Reverse all open positions (close and reopen opposite).</p></div>
-  </div>
-
-  <h3>Scale Out (2-Click Confirm)</h3>
-  <ul>
-    <li><strong>Win 50%</strong> &mdash; Close 50% of all winning positions.</li>
-    <li><strong>Lose 50%</strong> &mdash; Close 50% of all losing positions.</li>
-    <li><strong>All 50%</strong> &mdash; Close 50% of every position.</li>
-  </ul>
-
-  <h3>Basket Management</h3>
-  <ul>
-    <li><strong>Basket BE</strong> &mdash; Calculates and displays the weighted breakeven price across all positions.</li>
-    <li><strong>Close-By</strong> &mdash; Nets opposing buy/sell positions (hedge cleanup).</li>
-    <li><strong>Hedge</strong> &mdash; Opens an opposite position of equal size.</li>
-    <li><strong>Hedge Box</strong> &mdash; Draws a draggable range box on the chart for planning hedges or OCO entries.</li>
-  </ul>
-
-  <h3>Emergency (2-Click Confirm)</h3>
-  <div class="warn">These are destructive actions. The first click arms the button (turns amber with "CONFIRM"), the second click executes.</div>
-  <ul>
-    <li><strong>Panic (Sym)</strong> &mdash; Close ALL positions for the current symbol.</li>
-    <li><strong>Panic (All)</strong> &mdash; Close ALL positions across the entire account.</li>
-    <li><strong>DelPend (Sym)</strong> &mdash; Delete all pending orders for this symbol.</li>
-    <li><strong>DelPend (All)</strong> &mdash; Delete all pending orders account-wide.</li>
-  </ul>
-
-  <h3>Grid Orders</h3>
-  <p>Configure <strong>Distance</strong> (pips), <strong>Count</strong>, and <strong>Multiplier</strong> (lot scaling). Then click <strong>Grid Buy</strong> or <strong>Grid Sell</strong> to place a ladder of limit orders.</p>
-
-  <h3>Close at Time</h3>
-  <p>Automatically close all open positions at a specific server time. Ideal for end-of-day or pre-news flat strategies.</p>
-  <ul>
-    <li><strong>ON/OFF</strong> &mdash; Toggle the timer. When active, the button turns green and a countdown shows remaining time.</li>
-    <li><strong>Hour / Minute</strong> &mdash; Adjust using the +/&minus; spinners. Minutes increment in 5-minute steps.</li>
-    <li><strong>Countdown</strong> &mdash; Shows remaining time (e.g. "in 2h 15m") until the close trigger.</li>
-  </ul>
-  <p>When the set time arrives, all positions are closed, a toast notification is shown, and a sound alert plays. The timer automatically disables after triggering. The time setting persists between sessions.</p>
+<h2><span class="num">9</span>Tools Tab</h2>
+<h3>Quick Actions</h3>
+<div class="feature-grid">
+<div class="feature-card"><h4>Close Buys</h4><p>Close all buy positions.</p></div>
+<div class="feature-card"><h4>Close Sells</h4><p>Close all sell positions.</p></div>
+<div class="feature-card"><h4>Close Profit</h4><p>Close all profitable positions.</p></div>
+<div class="feature-card"><h4>Close Loss</h4><p>Close all losing positions.</p></div>
+<div class="feature-card"><h4>Delete Pending</h4><p>Delete all pending orders.</p></div>
+<div class="feature-card"><h4>Reverse All</h4><p>Reverse all open positions (close and reopen opposite).</p></div>
+</div>
+<h3>Scale Out (2-Click Confirm)</h3>
+<ul>
+<li><strong>Win 50%</strong> — Close 50% of all winning positions.</li>
+<li><strong>Lose 50%</strong> — Close 50% of all losing positions.</li>
+<li><strong>All 50%</strong> — Close 50% of every position.</li>
+</ul>
+<h3>Basket Management</h3>
+<ul>
+<li><strong>Basket BE</strong> — Calculates and displays the weighted breakeven price across all positions.</li>
+<li><strong>Close-By</strong> — Nets opposing buy/sell positions (hedge cleanup).</li>
+<li><strong>Hedge</strong> — Opens an opposite position of equal size.</li>
+<li><strong>Hedge Box</strong> — Draws a draggable range box on the chart for planning hedges or OCO entries.</li>
+</ul>
+<h3>Emergency (2-Click Confirm)</h3>
+<div class="warn">These are destructive actions. The first click arms the button (turns amber with "CONFIRM"), the second click executes.</div>
+<ul>
+<li><strong>Panic (Sym)</strong> — Close ALL positions for the current symbol.</li>
+<li><strong>Panic (All)</strong> — Close ALL positions across the entire account.</li>
+<li><strong>DelPend (Sym)</strong> — Delete all pending orders for this symbol.</li>
+<li><strong>DelPend (All)</strong> — Delete all pending orders account-wide.</li>
+</ul>
+<h3>Grid Orders</h3>
+<p>Configure <strong>Distance</strong> (pips), <strong>Count</strong>, and <strong>Multiplier</strong> (lot scaling). Then click <strong>Grid Buy</strong> or <strong>Grid Sell</strong> to place a ladder of limit orders.</p>
+<h3>Close at Time</h3>
+<p>Automatically close all open positions at a specific server time. Ideal for end-of-day or pre-news flat strategies.</p>
+<ul>
+<li><strong>ON/OFF</strong> — Toggle the timer. When active, the button turns green and a countdown shows remaining time.</li>
+<li><strong>Hour / Minute</strong> — Adjust using the +/− spinners. Minutes increment in 5-minute steps.</li>
+<li><strong>Countdown</strong> — Shows remaining time (e.g. "in 2h 15m") until the close trigger.</li>
+</ul>
+<p>When the set time arrives, all positions are closed, a toast notification is shown, and a sound alert plays. The timer automatically disables after triggering. The time setting persists between sessions.</p>
 </section>
-
 <!-- ============ 10. NEWS ============ -->
 <section id="news-tab">
-  <h2><span class="num">10</span>News Calendar Tab <span class="badge amber" style="font-size:0.7rem; vertical-align:middle;">MT5 Only</span></h2>
-  <p>Displays upcoming economic events from the built-in MetaTrader 5 calendar. This feature uses the MT5 <code>CalendarValueHistory</code> API and is <strong>not available in the MT4 version</strong> (MetaTrader 4 does not provide a built-in economic calendar).</p>
-  <h3>Filters</h3>
-  <ul>
-    <li><strong>Impact</strong> &mdash; Low / Medium / High</li>
-    <li><strong>Currencies</strong> &mdash; USD, EUR, GBP, JPY, AUD, CAD, CHF, NZD (or All)</li>
-    <li><strong>Days</strong> &mdash; Filter by weekday (or All)</li>
-    <li><strong>Pair Only</strong> &mdash; Only show events for currencies in the current chart pair</li>
-  </ul>
-  <h3>Event Table</h3>
-  <p>Shows day, time, remaining time, currency, event name, and previous/forecast/actual values. Actual values are color-coded vs. forecast.</p>
-  <h3>Chart Integration</h3>
-  <p>Toggle <strong>On Chart</strong> to display news markers directly on the chart as vertical lines.</p>
-  <h3>Time Modes</h3>
-  <p>Switch between Local, Server, and GMT time display.</p>
+<h2><span class="num">10</span>News Calendar Tab <span class="badge amber" style="font-size:0.7rem; vertical-align:middle;">MT5 Only</span></h2>
+<p>Displays upcoming economic events from the built-in MetaTrader 5 calendar. This feature uses the MT5 <code>CalendarValueHistory</code> API and is <strong>not available in the MT4 version</strong> (MetaTrader 4 does not provide a built-in economic calendar).</p>
+<h3>Filters</h3>
+<ul>
+<li><strong>Impact</strong> — Low / Medium / High</li>
+<li><strong>Currencies</strong> — USD, EUR, GBP, JPY, AUD, CAD, CHF, NZD (or All)</li>
+<li><strong>Days</strong> — Filter by weekday (or All)</li>
+<li><strong>Pair Only</strong> — Only show events for currencies in the current chart pair</li>
+</ul>
+<h3>Event Table</h3>
+<p>Shows day, time, remaining time, currency, event name, and previous/forecast/actual values. Actual values are color-coded vs. forecast.</p>
+<h3>Chart Integration</h3>
+<p>Toggle <strong>On Chart</strong> to display news markers directly on the chart as vertical lines.</p>
+<h3>Time Modes</h3>
+<p>Switch between Local, Server, and GMT time display.</p>
 </section>
-
 <!-- ============ 11. ALERTS ============ -->
 <section id="alerts-tab">
-  <h2><span class="num">11</span>Alerts &amp; Scheduler Tab</h2>
-  <h3>Price Alerts</h3>
-  <p>Click <strong>Add Alert</strong> to place an alert line at the current price. When price crosses the line, a notification fires. Up to 5 active alerts.</p>
-  <h3>Task Scheduler</h3>
-  <p>Schedule automated actions at specific times:</p>
-  <ul>
-    <li><strong>Close All</strong> &mdash; Close all positions at a set time.</li>
-    <li><strong>Screenshot</strong> &mdash; Take a chart screenshot.</li>
-    <li><strong>Close Profit</strong> / <strong>Close Loss</strong> &mdash; Close filtered positions.</li>
-  </ul>
-  <p>Tasks can be one-time or recurring (weekly).</p>
-  <h3>Over-Trading Monitor</h3>
-  <p>Displays today's trade count vs. max, weekly count vs. max, and daily loss vs. limit.</p>
+<h2><span class="num">11</span>Alerts &amp; Scheduler Tab</h2>
+<h3>Price Alerts</h3>
+<p>Click <strong>Add Alert</strong> to place an alert line at the current price. When price crosses the line, a notification fires. Up to 5 active alerts.</p>
+<h3>Task Scheduler</h3>
+<p>Schedule automated actions at specific times:</p>
+<ul>
+<li><strong>Close All</strong> — Close all positions at a set time.</li>
+<li><strong>Screenshot</strong> — Take a chart screenshot.</li>
+<li><strong>Close Profit</strong> / <strong>Close Loss</strong> — Close filtered positions.</li>
+</ul>
+<p>Tasks can be one-time or recurring (weekly).</p>
+<h3>Over-Trading Monitor</h3>
+<p>Displays today's trade count vs. max, weekly count vs. max, and daily loss vs. limit.</p>
 </section>
-
 <!-- ============ 12. STATS ============ -->
 <section id="stats-tab">
-  <h2><span class="num">12</span>Stats Dashboard Tab</h2>
-  <p>A comprehensive performance analytics dashboard calculated from your trade history.</p>
-
-  <h3>P/L Summary Cards</h3>
-  <div class="feature-grid">
-    <div class="feature-card"><h4>Today</h4><p>Profit/loss for trades closed today.</p></div>
-    <div class="feature-card"><h4>Week</h4><p>Profit/loss for the last 7 days.</p></div>
-    <div class="feature-card"><h4>Month</h4><p>Profit/loss for the last 30 days.</p></div>
-    <div class="feature-card"><h4>Trades</h4><p>Total number of closed trades.</p></div>
-  </div>
-
-  <h3>Win Rate Bar</h3>
-  <p>A visual progress bar showing your win percentage. Green if &ge; 50%, red if below.</p>
-
-  <h3>Key Metrics</h3>
-  <table>
-    <tr><th>Metric</th><th>Description</th></tr>
-    <tr><td><strong>Profit Factor</strong></td><td>Gross profit / gross loss. Above 1.0 is profitable.</td></tr>
-    <tr><td><strong>Expectancy</strong></td><td>Average profit per trade. Positive means your edge is profitable.</td></tr>
-    <tr><td><strong>Avg RR</strong></td><td>Realized average risk:reward ratio.</td></tr>
-    <tr><td><strong>Avg Win / Avg Loss</strong></td><td>Average dollar amounts for winning and losing trades.</td></tr>
-    <tr><td><strong>Max Drawdown</strong></td><td>Largest peak-to-trough equity decline.</td></tr>
-    <tr><td><strong>Best / Worst Trade</strong></td><td>Largest single win and largest single loss.</td></tr>
-    <tr><td><strong>Gross Profit</strong></td><td>Total profit from all winning trades.</td></tr>
-  </table>
-
-  <h3>Streaks</h3>
-  <p>Maximum consecutive wins and maximum consecutive losses.</p>
-
-  <h3>Equity Curve</h3>
-  <p>A visual mini equity curve rendered directly in the panel using colored bars. Each bar represents a closed trade, plotted as cumulative P/L. Green bars indicate cumulative profit, red bars indicate cumulative loss. A zero line is shown when the curve crosses from profit to loss territory. Start and end values are labeled. This provides an at-a-glance view of your trading trajectory without leaving the panel.</p>
-
-  <h3>CSV Export</h3>
-  <p>Click the <strong>Export CSV</strong> button in the top-right corner of the Stats tab to export the last 90 days of trade history to a CSV file. The file is saved to the MT5 <code>Files/</code> directory and includes:</p>
-  <ul>
-    <li>Ticket, Time, Symbol, Type, Volume</li>
-    <li>Entry Price, Exit Price, SL, TP</li>
-    <li>Profit, Swap, Commission, Net P/L</li>
-    <li>Duration (seconds), Magic Number</li>
-  </ul>
-  <p>Perfect for importing into Excel, Google Sheets, or journaling tools like Edgewonk and TraderVue.</p>
-
-  <h3>Account Summary</h3>
-  <p>Balance, Equity, Free Margin, and Margin Level % at the bottom of the tab.</p>
+<h2><span class="num">12</span>Stats Dashboard Tab</h2>
+<p>A comprehensive performance analytics dashboard calculated from your trade history.</p>
+<h3>P/L Summary Cards</h3>
+<div class="feature-grid">
+<div class="feature-card"><h4>Today</h4><p>Profit/loss for trades closed today.</p></div>
+<div class="feature-card"><h4>Week</h4><p>Profit/loss for the last 7 days.</p></div>
+<div class="feature-card"><h4>Month</h4><p>Profit/loss for the last 30 days.</p></div>
+<div class="feature-card"><h4>Trades</h4><p>Total number of closed trades.</p></div>
+</div>
+<h3>Win Rate Bar</h3>
+<p>A visual progress bar showing your win percentage. Green if ≥ 50%, red if below.</p>
+<h3>Key Metrics</h3>
+<table>
+<tr><th>Metric</th><th>Description</th></tr>
+<tr><td><strong>Profit Factor</strong></td><td>Gross profit / gross loss. Above 1.0 is profitable.</td></tr>
+<tr><td><strong>Expectancy</strong></td><td>Average profit per trade. Positive means your edge is profitable.</td></tr>
+<tr><td><strong>Avg RR</strong></td><td>Realized average risk:reward ratio.</td></tr>
+<tr><td><strong>Avg Win / Avg Loss</strong></td><td>Average dollar amounts for winning and losing trades.</td></tr>
+<tr><td><strong>Max Drawdown</strong></td><td>Largest peak-to-trough equity decline.</td></tr>
+<tr><td><strong>Best / Worst Trade</strong></td><td>Largest single win and largest single loss.</td></tr>
+<tr><td><strong>Gross Profit</strong></td><td>Total profit from all winning trades.</td></tr>
+</table>
+<h3>Streaks</h3>
+<p>Maximum consecutive wins and maximum consecutive losses.</p>
+<h3>Equity Curve</h3>
+<p>A visual mini equity curve rendered directly in the panel using colored bars. Each bar represents a closed trade, plotted as cumulative P/L. Green bars indicate cumulative profit, red bars indicate cumulative loss. A zero line is shown when the curve crosses from profit to loss territory. Start and end values are labeled. This provides an at-a-glance view of your trading trajectory without leaving the panel.</p>
+<h3>CSV Export</h3>
+<p>Click the <strong>Export CSV</strong> button in the top-right corner of the Stats tab to export the last 90 days of trade history to a CSV file. The file is saved to the MT5 <code>Files/</code> directory and includes:</p>
+<ul>
+<li>Ticket, Time, Symbol, Type, Volume</li>
+<li>Entry Price, Exit Price, SL, TP</li>
+<li>Profit, Swap, Commission, Net P/L</li>
+<li>Duration (seconds), Magic Number</li>
+</ul>
+<p>Perfect for importing into Excel, Google Sheets, or journaling tools like Edgewonk and TraderVue.</p>
+<h3>Account Summary</h3>
+<p>Balance, Equity, Free Margin, and Margin Level % at the bottom of the tab.</p>
 </section>
-
 <!-- ============ 13. SETTINGS ============ -->
 <section id="settings-tab">
-  <h2><span class="num">13</span>Settings Tab</h2>
-  <h3>General</h3>
-  <ul>
-    <li><strong>Magic Number</strong> &mdash; Read-only display of the EA's magic number.</li>
-    <li><strong>Max Daily DD %</strong> &mdash; Toggle on/off and set the maximum daily drawdown percentage. Trading locks automatically if breached.</li>
-    <li><strong>Profit Target %</strong> &mdash; Toggle on/off and set a daily profit target. Trading locks when reached.</li>
-  </ul>
-  <h3>News Filter <span class="badge amber" style="font-size:0.65rem; vertical-align:middle;">MT5 Only</span></h3>
-  <ul>
-    <li>Toggle the news trading block on/off.</li>
-    <li>Set minutes to block <strong>before</strong> and <strong>after</strong> high-impact news.</li>
-    <li><em>This section is not present on the MT4 version (no calendar data available).</em></li>
-  </ul>
-  <h3>Trade Filters</h3>
-  <ul>
-    <li><strong>Max Spread</strong> &mdash; Block trades when spread exceeds this value (in points). Set 0 to disable.</li>
-    <li><strong>Slippage</strong> &mdash; Maximum allowed slippage in points.</li>
-  </ul>
-  <h3>Save / Load Settings</h3>
-  <p>Save all current panel settings to a file, or load them back. Settings persist across restarts automatically.</p>
+<h2><span class="num">13</span>Settings Tab</h2>
+<h3>General</h3>
+<ul>
+<li><strong>Magic Number</strong> — Read-only display of the EA's magic number.</li>
+<li><strong>Max Daily DD %</strong> — Toggle on/off and set the maximum daily drawdown percentage. Trading locks automatically if breached.</li>
+<li><strong>Profit Target %</strong> — Toggle on/off and set a daily profit target. Trading locks when reached.</li>
+</ul>
+<h3>News Filter <span class="badge amber" style="font-size:0.65rem; vertical-align:middle;">MT5 Only</span></h3>
+<ul>
+<li>Toggle the news trading block on/off.</li>
+<li>Set minutes to block <strong>before</strong> and <strong>after</strong> high-impact news.</li>
+<li><em>This section is not present on the MT4 version (no calendar data available).</em></li>
+</ul>
+<h3>Trade Filters</h3>
+<ul>
+<li><strong>Max Spread</strong> — Block trades when spread exceeds this value (in points). Set 0 to disable.</li>
+<li><strong>Slippage</strong> — Maximum allowed slippage in points.</li>
+</ul>
+<h3>Save / Load Settings</h3>
+<p>Save all current panel settings to a file, or load them back. Settings persist across restarts automatically.</p>
 </section>
-
 <!-- ============ 14. INSIGHTS (EDGE) ============ -->
 <section id="insights-tab">
-  <h2><span class="num">14</span>Insights (Edge) Tab <span class="badge green" style="font-size:0.7rem; vertical-align:middle;">New in v4.2</span> <span class="badge blue" style="font-size:0.7rem; vertical-align:middle;">MT4 &amp; MT5</span></h2>
-  <p>The <strong>Edge</strong> tab is a behavioural analytics engine that goes beyond the Stats dashboard. Where <em>Stats</em> answers <em>"how did I perform?"</em>, <strong>Insights answers "which of my behaviours are hurting my performance?"</strong> It automatically studies your closed trades, surfaces the most damaging patterns, and lets you run a historical "what-if" on each one.</p>
-
-  <div class="card highlight">
-    <h4>The concept: Analyse &rarr; Discover &rarr; Simulate</h4>
-    <p>The engine reconstructs your real trade history into logical trades, ranks the patterns that cost you the most, and then shows what your history <em>would</em> have looked like if you had followed a suggested rule. Every simulation is clearly labelled <strong>HISTORICAL SIMULATION</strong> &mdash; it is never a prediction of future profit.</p>
-  </div>
-
-  <h3>What it detects</h3>
-  <table>
-    <tr><th>Leak</th><th>What it looks for</th></tr>
-    <tr><td><strong>Overtrading</strong></td><td>Groups trades by their chronological number within each day and finds the daily trade limit that would have avoided the most losses.</td></tr>
-    <tr><td><strong>Loss-streak behaviour</strong></td><td>Performance of trades taken after 1, 2, or 3+ consecutive losses &mdash; revenge-trading detection.</td></tr>
-    <tr><td><strong>Position-size escalation</strong></td><td>Whether your lot size increases after losses, and the historical result of those larger post-loss trades. Reported as lot/volume behaviour (not fabricated per-symbol risk).</td></tr>
-    <tr><td><strong>Time / session leak</strong></td><td>Finds a cut-off hour after which your entries lose money (broker server clock).</td></tr>
-    <tr><td><strong>Weak day / symbol / direction</strong></td><td>Worst-performing weekday, worst symbol, and whether your BUYs or SELLs materially underperform.</td></tr>
-    <tr><td><strong>Trade-management effectiveness</strong></td><td>Whether break-even, trailing, or partial-close usage is associated with worse expectancy. <em>Uses only trades opened through the EA after this feature was installed</em> (see Enhanced data below).</td></tr>
-  </table>
-
-  <h3>Reading the tab</h3>
-  <ul>
-    <li><strong>Header</strong> &mdash; <em>"N trades analysed"</em> with the history window (days) and account currency. If you have prospective data, it also shows how many trades are <em>enhanced</em>.</li>
-    <li><strong>Scope</strong> button &mdash; toggle between analysing only this EA's trades (by Magic number) and <em>all</em> account trades.</li>
-    <li><strong>Refresh</strong> button &mdash; rebuild the analysis on demand. The engine also rebuilds automatically when new trades close, and caches results so it never scans history on every tick.</li>
-  </ul>
-
-  <h3>Top Performance Leaks</h3>
-  <p>Findings are ranked by a <strong>relative impact</strong> measure (not just the raw cash figure) and shown as cards, each with:</p>
-  <table>
-    <tr><th>Element</th><th>Meaning</th></tr>
-    <tr><td><strong>Impact badge</strong></td><td><span class="label sell">HIGH</span> / <span class="label warn">MEDIUM</span> / <span class="label off">LOW</span> &mdash; severity relative to your overall activity, not the dollar size alone.</td></tr>
-    <tr><td><strong>Summary</strong></td><td>One-line headline, e.g. <em>"After 2+ losses: -8.40"</em>. A "(low sample)" tag appears when data is thin.</td></tr>
-    <tr><td><kbd>Details</kbd></td><td>Expands supporting statistics (win rate, trade counts, expectancy) for the finding.</td></tr>
-    <tr><td><kbd>Simulate</kbd></td><td>Runs a HISTORICAL SIMULATION of the suggested rule.</td></tr>
-  </table>
-
-  <h3>Historical Simulation (What-If)</h3>
-  <p>Clicking <strong>Simulate</strong> hypothetically removes the trades a rule would have excluded and recomputes your history side by side:</p>
-  <table>
-    <tr><th>Column</th><th>Shows</th></tr>
-    <tr><td><strong>Actual</strong></td><td>Your real trades, net P/L, win rate.</td></tr>
-    <tr><td><strong>Simulated</strong></td><td>The same metrics with the rule applied.</td></tr>
-    <tr><td><strong>Difference</strong></td><td>Trades avoided and the net P/L change.</td></tr>
-  </table>
-  <p>Rules that can be simulated include: max trades per day, stop after N consecutive losses, allowed trading hours, avoid a weekday, and exclude a symbol or direction.</p>
-
-  <h3>Confidence &amp; sample gating</h3>
-  <p>The engine will not shout "insight" on noise. Findings below a minimum sample are suppressed or flagged. Confidence tiers are <strong>Insufficient</strong> (under ~10 trades), <strong>Low</strong> (~10&ndash;29), and <strong>Usable</strong> (30+). This keeps conclusions honest and deterministic &mdash; there is no black-box "AI signal".</p>
-
-  <h3>Enhanced (prospective) data</h3>
-  <div class="card blue-hl">
-    <p>Some questions &mdash; like whether your break-even or trailing settings actually helped &mdash; can't be answered reliably from raw MetaTrader history, because the original stop, target, and intended risk may have changed. From the moment this feature is installed, the Trade Manager records that context for every trade you open <em>through the panel</em> (original SL/TP, intended risk, R:R, and BE/trail/partial-close configuration).</p>
-    <p>This metadata is stored locally in the MetaTrader common files sandbox &mdash; no DLLs, no external servers &mdash; and survives EA reloads, chart changes, and terminal restarts. The <strong>Trade-management effectiveness</strong> insight and reliable R-multiples only appear once enough enhanced trades have accumulated.</p>
-  </div>
-
-  <div class="tip">Open the Edge tab by clicking it or pressing <kbd>8</kbd> on MT5 (<kbd>7</kbd> on MT4). Use the Scope button to switch between EA-only and account-wide analysis.</div>
-  <div class="warn">Insights describe your <strong>historical</strong> behaviour and simulate past outcomes only. They are educational and are not financial advice or a guarantee of future results.</div>
-  <div class="tip"><strong>MT4 note:</strong> because MetaTrader 4 records a partial close as a separate order (with its own ticket), each partial fragment is analysed as its own logical trade. MT5 groups a position's partial closes into one logical trade. Results are therefore near-identical for trades you close in one go, and differ slightly only when you routinely scale out.</div>
+<h2><span class="num">14</span>Insights (Edge) Tab <span class="badge green" style="font-size:0.7rem; vertical-align:middle;">New in v4.2</span> <span class="badge blue" style="font-size:0.7rem; vertical-align:middle;">MT4 &amp; MT5</span></h2>
+<p>The <strong>Edge</strong> tab is a behavioural analytics engine that goes beyond the Stats dashboard. Where <em>Stats</em> answers <em>"how did I perform?"</em>, <strong>Insights answers "which of my behaviours are hurting my performance?"</strong> It automatically studies your closed trades, surfaces the most damaging patterns, and lets you run a historical "what-if" on each one.</p>
+<div class="card highlight">
+<h4>The concept: Analyse → Discover → Simulate</h4>
+<p>The engine reconstructs your real trade history into logical trades, ranks the patterns that cost you the most, and then shows what your history <em>would</em> have looked like if you had followed a suggested rule. Every simulation is clearly labelled <strong>HISTORICAL SIMULATION</strong> — it is never a prediction of future profit.</p>
+</div>
+<h3>What it detects</h3>
+<table>
+<tr><th>Leak</th><th>What it looks for</th></tr>
+<tr><td><strong>Overtrading</strong></td><td>Groups trades by their chronological number within each day and finds the daily trade limit that would have avoided the most losses.</td></tr>
+<tr><td><strong>Loss-streak behaviour</strong></td><td>Performance of trades taken after 1, 2, or 3+ consecutive losses — revenge-trading detection.</td></tr>
+<tr><td><strong>Position-size escalation</strong></td><td>Whether your lot size increases after losses, and the historical result of those larger post-loss trades. Reported as lot/volume behaviour (not fabricated per-symbol risk).</td></tr>
+<tr><td><strong>Time / session leak</strong></td><td>Finds a cut-off hour after which your entries lose money (broker server clock).</td></tr>
+<tr><td><strong>Weak day / symbol / direction</strong></td><td>Worst-performing weekday, worst symbol, and whether your BUYs or SELLs materially underperform.</td></tr>
+<tr><td><strong>Trade-management effectiveness</strong></td><td>Whether break-even, trailing, or partial-close usage is associated with worse expectancy. <em>Uses only trades opened through the EA after this feature was installed</em> (see Enhanced data below).</td></tr>
+</table>
+<h3>Reading the tab</h3>
+<ul>
+<li><strong>Header</strong> — <em>"N trades analysed"</em> with the history window (days) and account currency. If you have prospective data, it also shows how many trades are <em>enhanced</em>.</li>
+<li><strong>Scope</strong> button — toggle between analysing only this EA's trades (by Magic number) and <em>all</em> account trades.</li>
+<li><strong>Refresh</strong> button — rebuild the analysis on demand. The engine also rebuilds automatically when new trades close, and caches results so it never scans history on every tick.</li>
+</ul>
+<h3>Top Performance Leaks</h3>
+<p>Findings are ranked by a <strong>relative impact</strong> measure (not just the raw cash figure) and shown as cards, each with:</p>
+<table>
+<tr><th>Element</th><th>Meaning</th></tr>
+<tr><td><strong>Impact badge</strong></td><td><span class="label sell">HIGH</span> / <span class="label warn">MEDIUM</span> / <span class="label off">LOW</span> — severity relative to your overall activity, not the dollar size alone.</td></tr>
+<tr><td><strong>Summary</strong></td><td>One-line headline, e.g. <em>"After 2+ losses: -8.40"</em>. A "(low sample)" tag appears when data is thin.</td></tr>
+<tr><td><kbd>Details</kbd></td><td>Expands supporting statistics (win rate, trade counts, expectancy) for the finding.</td></tr>
+<tr><td><kbd>Simulate</kbd></td><td>Runs a HISTORICAL SIMULATION of the suggested rule.</td></tr>
+</table>
+<h3>Historical Simulation (What-If)</h3>
+<p>Clicking <strong>Simulate</strong> hypothetically removes the trades a rule would have excluded and recomputes your history side by side:</p>
+<table>
+<tr><th>Column</th><th>Shows</th></tr>
+<tr><td><strong>Actual</strong></td><td>Your real trades, net P/L, win rate.</td></tr>
+<tr><td><strong>Simulated</strong></td><td>The same metrics with the rule applied.</td></tr>
+<tr><td><strong>Difference</strong></td><td>Trades avoided and the net P/L change.</td></tr>
+</table>
+<p>Rules that can be simulated include: max trades per day, stop after N consecutive losses, allowed trading hours, avoid a weekday, and exclude a symbol or direction.</p>
+<h3>Confidence &amp; sample gating</h3>
+<p>The engine will not shout "insight" on noise. Findings below a minimum sample are suppressed or flagged. Confidence tiers are <strong>Insufficient</strong> (under ~10 trades), <strong>Low</strong> (~10–29), and <strong>Usable</strong> (30+). This keeps conclusions honest and deterministic — there is no black-box "AI signal".</p>
+<h3>Enhanced (prospective) data</h3>
+<div class="card blue-hl">
+<p>Some questions — like whether your break-even or trailing settings actually helped — can't be answered reliably from raw MetaTrader history, because the original stop, target, and intended risk may have changed. From the moment this feature is installed, the Trade Manager records that context for every trade you open <em>through the panel</em> (original SL/TP, intended risk, R:R, and BE/trail/partial-close configuration).</p>
+<p>This metadata is stored locally in the MetaTrader common files sandbox — no DLLs, no external servers — and survives EA reloads, chart changes, and terminal restarts. The <strong>Trade-management effectiveness</strong> insight and reliable R-multiples only appear once enough enhanced trades have accumulated.</p>
+</div>
+<div class="tip">Open the Edge tab by clicking it or pressing <kbd>8</kbd> on MT5 (<kbd>7</kbd> on MT4). Use the Scope button to switch between EA-only and account-wide analysis.</div>
+<div class="warn">Insights describe your <strong>historical</strong> behaviour and simulate past outcomes only. They are educational and are not financial advice or a guarantee of future results.</div>
+<div class="tip"><strong>MT4 note:</strong> because MetaTrader 4 records a partial close as a separate order (with its own ticket), each partial fragment is analysed as its own logical trade. MT5 groups a position's partial closes into one logical trade. Results are therefore near-identical for trades you close in one go, and differ slightly only when you routinely scale out.</div>
 </section>
-
 <!-- ============ 15. OCO ============ -->
 <section id="oco">
-  <h2><span class="num">15</span>OCO Breakout System</h2>
-  <div class="card highlight">
-    <p>OCO (One-Cancels-Other) lets you place a breakout setup where you anticipate a move in either direction but don't know which way.</p>
-    <ol>
-      <li>Click <strong>Box</strong> to draw a Hedge Box on the chart.</li>
-      <li>Drag the top and bottom lines to define your breakout range.</li>
-      <li>Click <strong>OCO</strong> to place a Buy Stop at the top and a Sell Stop at the bottom.</li>
-      <li>SL for each order is placed on the opposite side of the range.</li>
-      <li>When one order triggers, the other pending order is automatically cancelled.</li>
-    </ol>
-  </div>
-  <p>Use <strong>Cancel</strong> to remove the OCO pending orders at any time.</p>
+<h2><span class="num">15</span>OCO Breakout System</h2>
+<div class="card highlight">
+<p>OCO (One-Cancels-Other) lets you place a breakout setup where you anticipate a move in either direction but don't know which way.</p>
+<ol>
+<li>Click <strong>Box</strong> to draw a Hedge Box on the chart.</li>
+<li>Drag the top and bottom lines to define your breakout range.</li>
+<li>Click <strong>OCO</strong> to place a Buy Stop at the top and a Sell Stop at the bottom.</li>
+<li>SL for each order is placed on the opposite side of the range.</li>
+<li>When one order triggers, the other pending order is automatically cancelled.</li>
+</ol>
+</div>
+<p>Use <strong>Cancel</strong> to remove the OCO pending orders at any time.</p>
 </section>
-
 <!-- ============ 15. GRID ============ -->
 <section id="grid">
-  <h2><span class="num">16</span>Grid Orders</h2>
-  <p>Place a ladder of limit or stop orders with configurable parameters:</p>
-  <table>
-    <tr><th>Parameter</th><th>Description</th></tr>
-    <tr><td><strong>Dist</strong></td><td>Distance between grid levels in pips.</td></tr>
-    <tr><td><strong>Cnt</strong></td><td>Number of orders in the grid.</td></tr>
-    <tr><td><strong>Mul</strong></td><td>Lot multiplier for each subsequent level (e.g., 1.5x martingale or 1.0 for flat).</td></tr>
-  </table>
-  <p>Click <strong>Grid Buy</strong> or <strong>Grid Sell</strong> to deploy. All orders use your current risk settings as the base lot.</p>
+<h2><span class="num">16</span>Grid Orders</h2>
+<p>Place a ladder of limit or stop orders with configurable parameters:</p>
+<table>
+<tr><th>Parameter</th><th>Description</th></tr>
+<tr><td><strong>Dist</strong></td><td>Distance between grid levels in pips.</td></tr>
+<tr><td><strong>Cnt</strong></td><td>Number of orders in the grid.</td></tr>
+<tr><td><strong>Mul</strong></td><td>Lot multiplier for each subsequent level (e.g., 1.5x martingale or 1.0 for flat).</td></tr>
+</table>
+<p>Click <strong>Grid Buy</strong> or <strong>Grid Sell</strong> to deploy. All orders use your current risk settings as the base lot.</p>
 </section>
-
 <!-- ============ 16. BASKET ============ -->
 <section id="basket">
-  <h2><span class="num">17</span>Basket Management</h2>
-  <ul>
-    <li><strong>Basket BE</strong> &mdash; Shows a line on the chart at the weighted average entry of all open positions. Useful for hedging strategies.</li>
-    <li><strong>Close-By</strong> &mdash; Closes opposing buy and sell positions against each other, netting the result. Reduces the number of open trades.</li>
-    <li><strong>Hedge</strong> &mdash; Opens an equal and opposite position to lock in current P/L.</li>
-    <li><strong>Hedge Box</strong> &mdash; A draggable rectangle on the chart for visually planning hedge ranges or breakout zones.</li>
-  </ul>
+<h2><span class="num">17</span>Basket Management</h2>
+<ul>
+<li><strong>Basket BE</strong> — Shows a line on the chart at the weighted average entry of all open positions. Useful for hedging strategies.</li>
+<li><strong>Close-By</strong> — Closes opposing buy and sell positions against each other, netting the result. Reduces the number of open trades.</li>
+<li><strong>Hedge</strong> — Opens an equal and opposite position to lock in current P/L.</li>
+<li><strong>Hedge Box</strong> — A draggable rectangle on the chart for visually planning hedge ranges or breakout zones.</li>
+</ul>
 </section>
-
 <!-- ============ 17. CSM ============ -->
 <section id="csm">
-  <h2><span class="num">18</span>Currency Strength Meter</h2>
-  <div class="card blue-hl">
-    <p>Click <strong>CS</strong> on the header to open the Currency Strength Meter heatmap.</p>
-    <ul>
-      <li>Displays relative strength (0&ndash;10) for major currencies, crypto, and metals &mdash; all sorted from strongest to weakest.</li>
-      <li>Calculation uses a weighted average of RSI values across M15 and H1 timeframes, normalised to a 0&ndash;10 scale.</li>
-      <li>Scores &gt; 7 = <span style="color:var(--green)">Strong (Green)</span></li>
-      <li>Scores &lt; 3 = <span style="color:var(--red)">Weak (Red)</span></li>
-      <li>Bar lengths are <strong>proportional to strength</strong> &mdash; stronger currencies have longer bars, weaker currencies have shorter bars, giving an instant visual comparison.</li>
-      <li>The heatmap window moves with the main panel.</li>
-    </ul>
-  </div>
-
-  <h3>Supported Instruments</h3>
-  <table>
-    <tr><th>Category</th><th>Instruments</th></tr>
-    <tr><td><strong>Forex Majors</strong></td><td>USD, EUR, GBP, JPY, AUD, CAD, CHF, NZD</td></tr>
-    <tr><td><strong>Crypto</strong></td><td>BTC, ETH, LTC, SOL, XRP (compared against USD)</td></tr>
-    <tr><td><strong>Metals</strong></td><td>XAU (Gold), XAG (Silver) (compared against USD)</td></tr>
-  </table>
-  <p>Exotic currencies are automatically filtered out. Only major currencies and your broker's available crypto/metal pairs are displayed, keeping the meter clean and relevant.</p>
-
-  <h3>Smart Symbol Discovery</h3>
-  <p>The meter automatically discovers crypto and metal symbols regardless of your broker's naming convention. Whether your broker lists Bitcoin as <code>BTCUSD</code>, <code>#BTCUSD</code>, <code>BTCUSD.m</code>, or <code>BITCOIN</code>, the meter will find and include it. Symbols are scanned from Market Watch first, then all broker symbols, with a final probe of common name variations.</p>
-
-  <h3>Fast Recalculation</h3>
-  <p>The symbol universe is cached after the first scan, so switching pairs or timeframes triggers an instant RSI recalculation without a full rebuild. Scores update smoothly without resetting to defaults.</p>
-
-  <div class="tip">Use the CSM to identify the strongest and weakest currencies, then trade pairs where you're buying strength and selling weakness. BTC and Gold are measured against USD, so their score reflects relative strength vs. the dollar.</div>
+<h2><span class="num">18</span>Currency Strength Meter</h2>
+<div class="card blue-hl">
+<p>Click <strong>CS</strong> on the header to open the Currency Strength Meter heatmap.</p>
+<ul>
+<li>Displays relative strength (0–10) for major currencies, crypto, and metals — all sorted from strongest to weakest.</li>
+<li>Calculation uses a weighted average of RSI values across M15 and H1 timeframes, normalised to a 0–10 scale.</li>
+<li>Scores &gt; 7 = <span style="color:var(--green)">Strong (Green)</span></li>
+<li>Scores &lt; 3 = <span style="color:var(--red)">Weak (Red)</span></li>
+<li>Bar lengths are <strong>proportional to strength</strong> — stronger currencies have longer bars, weaker currencies have shorter bars, giving an instant visual comparison.</li>
+<li>The heatmap window moves with the main panel.</li>
+</ul>
+</div>
+<h3>Supported Instruments</h3>
+<table>
+<tr><th>Category</th><th>Instruments</th></tr>
+<tr><td><strong>Forex Majors</strong></td><td>USD, EUR, GBP, JPY, AUD, CAD, CHF, NZD</td></tr>
+<tr><td><strong>Crypto</strong></td><td>BTC, ETH, LTC, SOL, XRP (compared against USD)</td></tr>
+<tr><td><strong>Metals</strong></td><td>XAU (Gold), XAG (Silver) (compared against USD)</td></tr>
+</table>
+<p>Exotic currencies are automatically filtered out. Only major currencies and your broker's available crypto/metal pairs are displayed, keeping the meter clean and relevant.</p>
+<h3>Smart Symbol Discovery</h3>
+<p>The meter automatically discovers crypto and metal symbols regardless of your broker's naming convention. Whether your broker lists Bitcoin as <code>BTCUSD</code>, <code>#BTCUSD</code>, <code>BTCUSD.m</code>, or <code>BITCOIN</code>, the meter will find and include it. Symbols are scanned from Market Watch first, then all broker symbols, with a final probe of common name variations.</p>
+<h3>Fast Recalculation</h3>
+<p>The symbol universe is cached after the first scan, so switching pairs or timeframes triggers an instant RSI recalculation without a full rebuild. Scores update smoothly without resetting to defaults.</p>
+<div class="tip">Use the CSM to identify the strongest and weakest currencies, then trade pairs where you're buying strength and selling weakness. BTC and Gold are measured against USD, so their score reflects relative strength vs. the dollar.</div>
 </section>
-
 <!-- ============ 18. HOTKEYS ============ -->
 <section id="hotkeys">
-  <h2><span class="num">19</span>Hotkeys</h2>
-  <p>Hotkeys are enabled via the <code>InpHotkeys</code> input. Press keys when the chart is focused:</p>
-  <table>
-    <tr><th>Key</th><th>Action</th></tr>
-    <tr><td><kbd>1</kbd> &ndash; <kbd>8</kbd></td><td>Switch to tab 1&ndash;8 (Trade, Pos, Tools, News, Alerts, Stats, Config, Edge) &mdash; MT4: <kbd>1</kbd>&ndash;<kbd>7</kbd> (no News tab)</td></tr>
-    <tr><td><kbd>B</kbd></td><td>Market Buy</td></tr>
-    <tr><td><kbd>S</kbd></td><td>Market Sell</td></tr>
-    <tr><td><kbd>C</kbd></td><td>Close All Positions</td></tr>
-    <tr><td><kbd>E</kbd></td><td>Breakeven All Positions</td></tr>
-    <tr><td><kbd>L</kbd></td><td>Toggle Trade Lines on chart</td></tr>
-    <tr><td><kbd>F</kbd></td><td>Flip trade direction (Buy &harr; Sell)</td></tr>
-    <tr><td><kbd>D</kbd></td><td>Delete all pending orders</td></tr>
-    <tr><td><kbd>R</kbd></td><td>Reverse all positions</td></tr>
-    <tr><td><kbd>H</kbd></td><td>Open hedge position</td></tr>
-    <tr><td><kbd>Shift</kbd>+<kbd>B</kbd></td><td>Place Buy Limit order</td></tr>
-    <tr><td><kbd>Shift</kbd>+<kbd>S</kbd></td><td>Place Sell Limit order</td></tr>
-    <tr><td><kbd>Shift</kbd>+<kbd>M</kbd></td><td>Minimize / restore panel</td></tr>
-  </table>
-  <div class="tip">Hotkeys only work when the chart window is focused. You can customize the Buy, Sell, Close All, and Breakeven keys in the EA inputs.</div>
+<h2><span class="num">19</span>Hotkeys</h2>
+<p>Hotkeys start enabled. While learning, turn InpHotkeys off and keep automated trading disabled. With a focused chart, order and bulk-action keys can act immediately. The B, S, C and E mappings below are configurable.</p>
+<table>
+<tr><th>Key</th><th>Action</th></tr>
+<tr><td><kbd>1</kbd> – <kbd>8</kbd></td><td>Switch to tab 1–8 (Trade, Pos, Tools, News, Alerts, Stats, Config, Edge) — MT4: <kbd>1</kbd>–<kbd>7</kbd> (no News tab)</td></tr>
+<tr><td><kbd>B</kbd></td><td>Send the selected buy order type. Check the order mode first.</td></tr>
+<tr><td><kbd>S</kbd></td><td>Send the selected sell order type. Check the order mode first.</td></tr>
+<tr><td><kbd>C</kbd></td><td>Close All Positions</td></tr>
+<tr><td><kbd>E</kbd></td><td>Breakeven All Positions</td></tr>
+<tr><td><kbd>L</kbd></td><td>Toggle Trade Lines on chart</td></tr>
+<tr><td><kbd>F</kbd></td><td>Flip trade direction (Buy ↔ Sell)</td></tr>
+<tr><td><kbd>D</kbd></td><td>Delete all pending orders</td></tr>
+<tr><td><kbd>R</kbd></td><td>Reverse all positions</td></tr>
+<tr><td><kbd>H</kbd></td><td>Open hedge position</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>B</kbd></td><td>Place Buy Limit order</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>S</kbd></td><td>Place Sell Limit order</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>M</kbd></td><td>Minimize / restore panel</td></tr>
+</table>
+<div class="tip">Hotkeys only work when the chart window is focused. You can customize the Buy, Sell, Close All, and Breakeven keys in the EA inputs.</div>
 </section>
-
 <!-- ============ 19. SAFETY ============ -->
 <section id="safety">
-  <h2><span class="num">20</span>Safety Features</h2>
-  <p>Multiple layers of protection prevent accidental losses:</p>
-
-  <div class="feature-grid">
-    <div class="feature-card">
-      <span class="icon" style="color:var(--red)">&#x1F6E1;</span>
-      <h4>Margin Check</h4>
-      <p>Blocks trade execution if required margin exceeds free margin.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon" style="color:var(--amber)">&#x26A0;</span>
-      <h4>Spread Gate</h4>
-      <p>Blocks trades when current spread exceeds your max spread setting.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon" style="color:var(--blue)">&#x1F4F0;</span>
-      <h4>News Filter</h4>
-      <p>Blocks trading X minutes before and after high-impact news events.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon" style="color:var(--red)">&#x1F4C9;</span>
-      <h4>Drawdown Protection</h4>
-      <p>Locks trading and optionally closes all positions when daily drawdown exceeds your limit.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon" style="color:var(--green)">&#x1F3AF;</span>
-      <h4>Profit Target</h4>
-      <p>Locks trading when daily profit target is reached, preventing over-trading.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon" style="color:var(--teal)">&#x1F512;</span>
-      <h4>Trade Confirmation</h4>
-      <p>Two-click confirmation prevents accidental trade execution.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon" style="color:var(--amber)">&#x23F1;</span>
-      <h4>Over-Trading Protection</h4>
-      <p>Limits trades per day, per week, and maximum daily loss.</p>
-    </div>
-    <div class="feature-card">
-      <span class="icon" style="color:var(--red)">&#x1F6D1;</span>
-      <h4>Emergency Panic</h4>
-      <p>Two-click panic buttons to instantly flatten everything.</p>
-    </div>
-  </div>
+<h2><span class="num">20</span>Safety Features</h2>
+<p>Multiple layers of protection prevent accidental losses:</p>
+<div class="feature-grid">
+<div class="feature-card">
+<span class="icon" style="color:var(--red)">🛡</span>
+<h4>Margin Check</h4>
+<p>Blocks trade execution if required margin exceeds free margin.</p>
+</div>
+<div class="feature-card">
+<span class="icon" style="color:var(--amber)">⚠</span>
+<h4>Spread Gate</h4>
+<p>Blocks trades when current spread exceeds your max spread setting.</p>
+</div>
+<div class="feature-card">
+<span class="icon" style="color:var(--blue)">📰</span>
+<h4>News Filter</h4>
+<p>Blocks trading X minutes before and after high-impact news events.</p>
+</div>
+<div class="feature-card">
+<span class="icon" style="color:var(--red)">📉</span>
+<h4>Drawdown Protection</h4>
+<p>Locks trading and optionally closes all positions when daily drawdown exceeds your limit.</p>
+</div>
+<div class="feature-card">
+<span class="icon" style="color:var(--green)">🎯</span>
+<h4>Profit Target</h4>
+<p>Locks trading when daily profit target is reached, preventing over-trading.</p>
+</div>
+<div class="feature-card">
+<span class="icon" style="color:var(--teal)">🔒</span>
+<h4>Trade Confirmation</h4>
+<p>Two-click confirmation prevents accidental trade execution.</p>
+</div>
+<div class="feature-card">
+<span class="icon" style="color:var(--amber)">⏱</span>
+<h4>Over-Trading Protection</h4>
+<p>Limits trades per day, per week, and maximum daily loss.</p>
+</div>
+<div class="feature-card">
+<span class="icon" style="color:var(--red)">🛑</span>
+<h4>Emergency Panic</h4>
+<p>Two-click panic buttons to instantly flatten everything.</p>
+</div>
+</div>
 </section>
-
 <!-- ============ 20. NOTIFICATIONS ============ -->
 <section id="notifications">
-  <h2><span class="num">21</span>Notifications</h2>
-  <table>
-    <tr><th>Type</th><th>Input</th><th>Description</th></tr>
-    <tr><td><strong>Push</strong></td><td>InpPushNotify</td><td>Send push notifications to the MetaTrader mobile app.</td></tr>
-    <tr><td><strong>Email</strong></td><td>InpEmailNotify</td><td>Send email alerts on trade events.</td></tr>
-    <tr><td><strong>Screenshot</strong></td><td>InpScreenshot</td><td>Auto-capture a chart screenshot on trade execution.</td></tr>
-    <tr><td><strong>Sound</strong></td><td>InpSoundAlerts</td><td>Play sound alerts for trades, breakeven, partial closes, and price alerts.</td></tr>
-    <tr><td><strong>Toast</strong></td><td>Built-in</td><td>On-screen popup messages that appear above the status bar for 2.5 seconds.</td></tr>
-  </table>
+<h2><span class="num">21</span>Notifications</h2>
+<table>
+<tr><th>Type</th><th>Input</th><th>Description</th></tr>
+<tr><td><strong>Push</strong></td><td>InpPushNotify</td><td>Send push notifications to the MetaTrader mobile app.</td></tr>
+<tr><td><strong>Email</strong></td><td>InpEmailNotify</td><td>Send email alerts on trade events.</td></tr>
+<tr><td><strong>Screenshot</strong></td><td>InpScreenshot</td><td>Auto-capture a chart screenshot on trade execution.</td></tr>
+<tr><td><strong>Sound</strong></td><td>InpSoundAlerts</td><td>Play sound alerts for trades, breakeven, partial closes, and price alerts.</td></tr>
+<tr><td><strong>Toast</strong></td><td>Built-in</td><td>On-screen popup messages that appear above the status bar for 2.5 seconds.</td></tr>
+</table>
 </section>
-
 <!-- ============ 21. PROFILES ============ -->
 <section id="profiles">
-  <h2><span class="num">22</span>Profiles &amp; Persistence</h2>
-  <h3>Quick Profiles (Trade Tab)</h3>
-  <p>Three profile slots are available on the Trade tab:</p>
-  <ul>
-    <li><strong>#1, #2, #3</strong> &mdash; Load a saved profile.</li>
-    <li><strong>S1, S2, S3</strong> &mdash; Save current settings to a profile.</li>
-  </ul>
-  <p>Each profile stores: risk mode, risk %, lot size, SL/TP, RR ratio, virtual SL/TP, breakeven, trailing, and partial close settings.</p>
-
-  <h3>Settings Persistence</h3>
-  <p>All panel settings are automatically saved to an INI file when you close the chart or remove the EA. They are restored when you re-attach the EA. You can also manually save/load via the Settings tab.</p>
-
-  <h3>Position State</h3>
-  <p>Per-position state (breakeven status, trailing type, partial close levels) is persisted via MetaTrader's Global Variables, surviving EA restarts and terminal restarts.</p>
+<h2><span class="num">22</span>Profiles &amp; Persistence</h2>
+<h3>Quick Profiles (Trade Tab)</h3>
+<p>Three profile slots are available on the Trade tab:</p>
+<ul>
+<li><strong>#1, #2, #3</strong> — Load a saved profile.</li>
+<li><strong>S1, S2, S3</strong> — Save current settings to a profile.</li>
+</ul>
+<p>Each profile stores: risk mode, risk %, lot size, SL/TP, RR ratio, virtual SL/TP, breakeven, trailing, and partial close settings.</p>
+<h3>Settings Persistence</h3>
+<p>All panel settings are automatically saved to an INI file when you close the chart or remove the EA. They are restored when you re-attach the EA. You can also manually save/load via the Settings tab.</p>
+<h3>Position State</h3>
+<p>Per-position state (breakeven status, trailing type, partial close levels) is persisted via MetaTrader's Global Variables, surviving EA restarts and terminal restarts.</p>
 </section>
-
 <!-- ============ 22. INPUTS ============ -->
 <section id="display-scaling">
-  <h2>Display scaling on laptops</h2>
-  <p>Trade Manager v4.21 adds automatic display scaling on MT4 and MT5 for laptops and high-resolution screens. Open the EA properties, choose <strong>Inputs</strong>, and find the <strong>Panel</strong> group.</p>
-  <ol>
-    <li>Leave <strong>Auto-fit panel to screen DPI</strong> on. At standard 96 DPI, the default panel size matches the previous release.</li>
-    <li>If the whole panel still looks small, raise <strong>Manual overall scale %</strong>. If only the text needs to be larger, try <strong>Panel font size</strong> at 10 or 11.</li>
-    <li>If the controls feel cramped, try <strong>Panel width %</strong> or <strong>Panel height %</strong> at 125%. Increase the dimension that needs more room, and check that the panel fits on your chart.</li>
-  </ol>
-  <p>After updating the EA, reattach it to reload the panel. Do this when it is safe to interrupt any active EA-managed orders or virtual stops. See the <a href="#inputs">Panel input reference</a> for every setting.</p>
+<h2>Display scaling on laptops</h2>
+<p>Trade Manager v4.21 adds automatic display scaling on MT4 and MT5 for laptops and high-resolution screens. Open the EA properties, choose <strong>Inputs</strong>, and find the <strong>Panel</strong> group.</p>
+<ol>
+<li>Leave <strong>Auto-fit panel to screen DPI</strong> on. At standard 96 DPI, the default panel size matches the previous release.</li>
+<li>If the whole panel still looks small, raise <strong>Manual overall scale %</strong>. If only the text needs to be larger, try <strong>Panel font size</strong> at 10 or 11.</li>
+<li>If the controls feel cramped, try <strong>Panel width %</strong> or <strong>Panel height %</strong> at 125%. Increase the dimension that needs more room, and check that the panel fits on your chart.</li>
+</ol>
+<p>After updating the EA, reattach it to reload the panel. Do this when it is safe to interrupt any active EA-managed orders or virtual stops. See the <a href="#inputs">Panel input reference</a> for every setting.</p>
 </section>
-
 <section id="inputs">
-  <h2><span class="num">23</span>Input Parameters Reference</h2>
-
-  <h3>Panel</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpPanelX</td><td>20</td><td>Initial panel X position</td></tr>
-    <tr><td>InpPanelY</td><td>40</td><td>Initial panel Y position</td></tr>
-    <tr><td>InpMagic</td><td>123456</td><td>Magic number for order identification</td></tr>
-    <tr><td><code>InpUIAutoDPI</code><br>Auto-fit panel to screen DPI</td><td>true</td><td>Scales the panel using the DPI reported by MetaTrader. Leave enabled for high-DPI displays.</td></tr>
-    <tr><td><code>InpUIGlobalScalePct</code><br>Manual overall scale %</td><td>100</td><td>Scales the whole panel by an additional 50&ndash;200%. At 100%, only automatic DPI scaling applies when enabled.</td></tr>
-    <tr><td><code>InpUIFontSize</code><br>Panel font size</td><td>0</td><td>Uses the scaled font size at 0. Set 6&ndash;24 to override it. Rows and buttons expand as needed to fit larger text.</td></tr>
-    <tr><td><code>InpPanelWidthPct</code><br>Panel width %</td><td>100</td><td>Adjusts width independently from 50&ndash;200%. At 100%, it uses the scaled design width.</td></tr>
-    <tr><td><code>InpPanelHeightPct</code><br>Panel height %</td><td>100</td><td>Adjusts height independently from 50&ndash;200%. At 100%, it uses the scaled design height.</td></tr>
-  </table>
-
-  <h3>Risk Management</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpRiskPercent</td><td>1.0</td><td>Default risk percentage</td></tr>
-    <tr><td>InpDefaultLots</td><td>0.01</td><td>Default lot size</td></tr>
-    <tr><td>InpMaxLots</td><td>10.0</td><td>Maximum allowed lot size</td></tr>
-  </table>
-
-  <h3>Trade Management</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpAutoBreakeven</td><td>false</td><td>Enable auto breakeven</td></tr>
-    <tr><td>InpBETrigger</td><td>20.0</td><td>Breakeven trigger distance</td></tr>
-    <tr><td>InpBEOffset</td><td>2.0</td><td>Breakeven offset (pips above entry)</td></tr>
-    <tr><td>InpAutoTrailing</td><td>false</td><td>Enable auto trailing stop</td></tr>
-    <tr><td>InpTrailStart</td><td>20.0</td><td>Trail activation distance</td></tr>
-    <tr><td>InpTrailStep</td><td>5.0</td><td>Trailing step size</td></tr>
-  </table>
-
-  <h3>Grid Orders</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpGridDistance</td><td>20</td><td>Distance between grid levels (pips)</td></tr>
-    <tr><td>InpGridOrders</td><td>5</td><td>Number of grid orders</td></tr>
-    <tr><td>InpGridMultiplier</td><td>1.0</td><td>Lot multiplier per level</td></tr>
-  </table>
-
-  <h3>Hotkeys</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpHotkeys</td><td>true</td><td>Enable keyboard shortcuts</td></tr>
-    <tr><td>InpHK_Buy</td><td>B</td><td>Buy hotkey</td></tr>
-    <tr><td>InpHK_Sell</td><td>S</td><td>Sell hotkey</td></tr>
-    <tr><td>InpHK_CloseAll</td><td>C</td><td>Close All hotkey</td></tr>
-    <tr><td>InpHK_BE</td><td>E</td><td>Breakeven hotkey</td></tr>
-  </table>
-
-  <h3>Sessions</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpShowSessions</td><td>true</td><td>Show session boxes on chart</td></tr>
-    <tr><td>InpLondonStart/End</td><td>7/16</td><td>London session hours (GMT)</td></tr>
-    <tr><td>InpNewYorkStart/End</td><td>12/21</td><td>New York session hours (GMT)</td></tr>
-    <tr><td>InpTokyoStart/End</td><td>0/9</td><td>Tokyo session hours (GMT)</td></tr>
-  </table>
-
-  <h3>Notifications</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpPushNotify</td><td>false</td><td>Send push notifications</td></tr>
-    <tr><td>InpEmailNotify</td><td>false</td><td>Send email notifications</td></tr>
-    <tr><td>InpScreenshot</td><td>false</td><td>Screenshot on trade</td></tr>
-    <tr><td>InpSoundAlerts</td><td>true</td><td>Play sound alerts</td></tr>
-  </table>
-
-  <h3>Equity Protection</h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpUseMaxDD</td><td>false</td><td>Enable daily drawdown protection</td></tr>
-    <tr><td>InpMaxDD</td><td>5.0</td><td>Maximum daily drawdown (%)</td></tr>
-    <tr><td>InpUseProfitTarget</td><td>false</td><td>Enable profit target</td></tr>
-    <tr><td>InpProfitTarget</td><td>3.0</td><td>Daily profit target (%)</td></tr>
-  </table>
-
-  <h3>Insights (Edge Tab) <span class="badge blue" style="font-size:0.65rem; vertical-align:middle;">MT4 &amp; MT5</span></h3>
-  <table>
-    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
-    <tr><td>InpInsightsMagicOnly</td><td>true</td><td>Analyse only this EA's trades (by Magic number). Toggle live with the Scope button on the Edge tab.</td></tr>
-    <tr><td>InpInsightsDays</td><td>180</td><td>History window in days used for reconstruction and analysis.</td></tr>
-  </table>
+<h2><span class="num">23</span>Input Parameters Reference</h2>
+<h3>Panel</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpPanelX</td><td>20</td><td>Initial panel X position</td></tr>
+<tr><td>InpPanelY</td><td>50</td><td>Initial panel Y position</td></tr>
+<tr><td>InpMagic</td><td>123456</td><td>Magic number for order identification</td></tr>
+<tr><td><code>InpUIAutoDPI</code><br/>Auto-fit panel to screen DPI</td><td>true</td><td>Scales the panel using the DPI reported by MetaTrader. Leave enabled for high-DPI displays.</td></tr>
+<tr><td><code>InpUIGlobalScalePct</code><br/>Manual overall scale %</td><td>100</td><td>Scales the whole panel by an additional 50–200%. At 100%, only automatic DPI scaling applies when enabled.</td></tr>
+<tr><td><code>InpUIFontSize</code><br/>Panel font size</td><td>0</td><td>Uses the scaled font size at 0. Set 6–24 to override it. Rows and buttons expand as needed to fit larger text.</td></tr>
+<tr><td><code>InpPanelWidthPct</code><br/>Panel width %</td><td>100</td><td>Adjusts width independently from 50–200%. At 100%, it uses the scaled design width.</td></tr>
+<tr><td><code>InpPanelHeightPct</code><br/>Panel height %</td><td>100</td><td>Adjusts height independently from 50–200%. At 100%, it uses the scaled design height.</td></tr>
+</table>
+<h3>Risk Management</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpRiskPercent</td><td>1.0</td><td>Default risk percentage</td></tr>
+<tr><td>InpDefaultLots</td><td>0.01</td><td>Default lot size</td></tr>
+<tr><td>InpMaxLots</td><td>100.0</td><td>Software ceiling only. Verify volume step, broker limit, margin and individual risk.</td></tr>
+</table>
+<h3>Trade Management</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpAutoBreakeven</td><td>On</td><td>Initial automatic breakeven switch. Check the current profile and each managed position.</td></tr>
+<tr><td>InpBE_Trigger</td><td>50</td><td>Trigger in pips or percentage of the TP distance, depending on mode.</td></tr>
+<tr><td>InpBE_Offset</td><td>2</td><td>Breakeven offset in pips. Check direction and broker limits.</td></tr>
+<tr><td>InpAutoTrailing</td><td>Off</td><td>Enable auto trailing stop</td></tr>
+<tr><td>InpTrailStart</td><td>20</td><td>Trail activation distance</td></tr>
+<tr><td>InpTrailStep</td><td>10</td><td>Trailing step size</td></tr>
+</table>
+<h3>Grid Orders</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpGridDistance</td><td>20</td><td>Distance between grid levels (pips)</td></tr>
+<tr><td>InpGridOrders</td><td>5</td><td>Number of grid orders</td></tr>
+<tr><td>InpGridMultiplier</td><td>1.0</td><td>Lot multiplier per level</td></tr>
+</table>
+<h3>Hotkeys</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpHotkeys</td><td>On</td><td>Enable keyboard shortcuts</td></tr>
+<tr><td>InpHK_Buy</td><td>B</td><td>Buy hotkey</td></tr>
+<tr><td>InpHK_Sell</td><td>S</td><td>Sell hotkey</td></tr>
+<tr><td>InpHK_CloseAll</td><td>C</td><td>Close All hotkey</td></tr>
+<tr><td>InpHK_BE</td><td>E</td><td>Breakeven hotkey</td></tr>
+</table>
+<h3>Sessions</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpShowSessions</td><td>Off</td><td>Show session boxes on chart</td></tr>
+<tr><td>InpLondonStart/End</td><td>8/16</td><td>Session start and finish hours. Check against the chart clock.</td></tr>
+<tr><td>InpNYStart/End</td><td>13/21</td><td>Session start and finish hours. Check against the chart clock.</td></tr>
+<tr><td>InpTokyoStart/End</td><td>0/9</td><td>Session start and finish hours. Check against the chart clock.</td></tr>
+</table>
+<h3>Notifications</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpPushNotify</td><td>Off</td><td>Send push notifications</td></tr>
+<tr><td>InpEmailNotify</td><td>Off</td><td>Send email notifications</td></tr>
+<tr><td>InpScreenshot</td><td>Off</td><td>Screenshot on trade</td></tr>
+<tr><td>InpSoundAlerts</td><td>On</td><td>Play sound alerts</td></tr>
+</table>
+<h3>Equity Protection</h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpUseMaxDD</td><td>Off</td><td>Enable daily drawdown protection</td></tr>
+<tr><td>InpMaxDD</td><td>5.0</td><td>Maximum daily drawdown (%)</td></tr>
+<tr><td>InpUseProfitTarget</td><td>Off</td><td>Enable profit target</td></tr>
+<tr><td>InpProfitTarget</td><td>3.0</td><td>Daily profit target (%)</td></tr>
+</table>
+<h3>Insights (Edge Tab) <span class="badge blue" style="font-size:0.65rem; vertical-align:middle;">MT4 &amp; MT5</span></h3>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+<tr><td>InpInsightsMagicOnly</td><td>On</td><td>Analyse only this EA's trades (by Magic number). Toggle live with the Scope button on the Edge tab.</td></tr>
+<tr><td>InpInsightsDays</td><td>180</td><td>History window in days used for reconstruction and analysis.</td></tr>
+</table>
 </section>
-
 <!-- ============ 23. MT4 vs MT5 ============ -->
 <section id="mt4-vs-mt5">
-  <h2><span class="num">24</span>MT4 vs MT5 Differences</h2>
-  <p>G-Labs Trade Manager is available for both MetaTrader 4 and MetaTrader 5. The two versions share the same design, layout, and feature set wherever the platform allows. The differences below are caused by API and architectural differences between MetaTrader 4 and MetaTrader 5.</p>
-
-  <h3>Feature Comparison</h3>
-  <table>
-    <tr><th style="width:40%">Feature</th><th style="width:30%">MT5</th><th style="width:30%">MT4</th></tr>
-    <tr><td><strong>Trade Tab</strong> &mdash; Risk modes, SL/TP, RR Lock, partial closes, breakeven, trailing, stealth SL/TP</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Chart Trade Lines</strong> &mdash; Drag handle, block drag, reset, shaded zone</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Positions Tab</strong> &mdash; Open trades, quick actions, chart envelopes, pending order modify</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Tools Tab</strong> &mdash; Bulk close, scale out, basket, grid, close at time</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>News Calendar Tab</strong> &mdash; Economic calendar, filters, chart markers, news-based trade blocking</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--red)">&#10007; Not available</td></tr>
-    <tr><td><strong>Alerts &amp; Scheduler Tab</strong> &mdash; Price alerts, task scheduler, over-trading monitor</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Stats Dashboard</strong> &mdash; Performance metrics, equity curve, CSV export</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Settings Tab</strong> &mdash; DD protection, profit target, spread/slippage filters, save/load</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Insights (Edge) Tab</strong> &mdash; Behavioural leak finder, what-if simulation, prospective metadata</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full <span style="color:var(--muted); font-size:0.85em;">(partial closes counted individually)</span></td></tr>
-    <tr><td><strong>Currency Strength Meter</strong> &mdash; Forex, crypto, metals, proportional bars</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>OCO Breakout</strong> &mdash; Hedge box, paired orders</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Hotkeys</strong></td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Notifications</strong> &mdash; Push, email, sound, screenshot, toast</td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-    <tr><td><strong>Profiles &amp; Persistence</strong></td><td style="color:var(--green)">&#10003; Full</td><td style="color:var(--green)">&#10003; Full</td></tr>
-  </table>
-
-  <h3>Tab Layout</h3>
-  <table>
-    <tr><th>MT5 (8 tabs)</th><th>MT4 (7 tabs)</th></tr>
-    <tr><td>Trade</td><td>Trade</td></tr>
-    <tr><td>Pos</td><td>Pos</td></tr>
-    <tr><td>Tools</td><td>Tools</td></tr>
-    <tr><td>News</td><td>&mdash;</td></tr>
-    <tr><td>Alerts</td><td>Alerts</td></tr>
-    <tr><td>Stats</td><td>Stats</td></tr>
-    <tr><td>Config</td><td>Config</td></tr>
-    <tr><td>Edge (Insights)</td><td>Edge (Insights)</td></tr>
-  </table>
-  <p>The MT4 version has 7 tabs &mdash; the full MT5 set except <strong>News</strong>. As of v4.2 the <strong>Edge/Insights</strong> tab is available on both platforms; the MT4 build reconstructs logical trades from the classic order history and stores prospective metadata in the shared file sandbox. Only the News tab remains MT5-only, because MetaTrader 4 has no built-in economic calendar API.</p>
-
-  <h3>Why No News Calendar on MT4?</h3>
-  <div class="card blue-hl">
-    <p>MetaTrader 5 includes a native <code>CalendarValueHistory</code> function that provides real-time economic event data directly from MetaQuotes servers. MetaTrader 4 has no equivalent API. Rather than displaying an empty or non-functional tab, the MT4 build removes the News tab entirely and gives you a clean 7-tab layout.</p>
-  </div>
-
-  <h3>Other Technical Differences</h3>
-  <table>
-    <tr><th>Area</th><th>MT5</th><th>MT4</th></tr>
-    <tr><td><strong>Order API</strong></td><td>Uses <code>CTrade</code> class, <code>PositionSelect</code>, <code>OrderSend</code> with request struct</td><td>Uses classic <code>OrderSend()</code>, <code>OrderSelect()</code>, <code>OrderModify()</code></td></tr>
-    <tr><td><strong>Position model</strong></td><td>Netting or hedging (broker-dependent)</td><td>Always hedging (multiple positions per symbol)</td></tr>
-    <tr><td><strong>Ticket type</strong></td><td><code>ulong</code> (64-bit)</td><td><code>int</code> (32-bit)</td></tr>
-    <tr><td><strong>Symbol info</strong></td><td><code>SymbolInfoDouble()</code>, <code>SymbolInfoString()</code></td><td><code>MarketInfo()</code></td></tr>
-    <tr><td><strong>Input groups</strong></td><td><code>input group "..."</code> supported</td><td>No input groups (flat parameter list)</td></tr>
-    <tr><td><strong>News-based trade block</strong></td><td>Blocks trading before/after high-impact events</td><td>Not active (no calendar data source)</td></tr>
-  </table>
-
-  <h3>Check the installation</h3><p>Use the MT4 product in MetaTrader 4 and the MT5 product in MetaTrader 5. Both are Expert Advisors. Market manages the executable files. Customers do not need source files, include folders or MetaEditor.</p><p>MT5 has a calendar tab. The MT4 history model also handles partial closes differently. Compare the rows above before transferring a workflow.</p></section>
-
-<div class="back-top"><a href="#top">&uarr; Back to top</a></div>
-
+<h2><span class="num">24</span>MT4 vs MT5 Differences</h2>
+<p>G-Labs Trade Manager is available for both MetaTrader 4 and MetaTrader 5. The two versions share the same design, layout, and feature set wherever the platform allows. The differences below are caused by API and architectural differences between MetaTrader 4 and MetaTrader 5.</p>
+<h3>Feature Comparison</h3>
+<table>
+<tr><th style="width:40%">Feature</th><th style="width:30%">MT5</th><th style="width:30%">MT4</th></tr>
+<tr><td><strong>Trade Tab</strong> — Risk modes, SL/TP, RR Lock, partial closes, breakeven, trailing, stealth SL/TP</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Chart Trade Lines</strong> — Drag handle, block drag, reset, shaded zone</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Positions Tab</strong> — Open trades, quick actions, chart envelopes, pending order modify</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Tools Tab</strong> — Bulk close, scale out, basket, grid, close at time</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>News Calendar Tab</strong> — Economic calendar, filters, chart markers, news-based trade blocking</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--red)">✗ Not available</td></tr>
+<tr><td><strong>Alerts &amp; Scheduler Tab</strong> — Price alerts, task scheduler, over-trading monitor</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Stats Dashboard</strong> — Performance metrics, equity curve, CSV export</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Settings Tab</strong> — DD protection, profit target, spread/slippage filters, save/load</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Insights (Edge) Tab</strong> — Behavioural leak finder, what-if simulation, prospective metadata</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full <span style="color:var(--muted); font-size:0.85em;">(partial closes counted individually)</span></td></tr>
+<tr><td><strong>Currency Strength Meter</strong> — Forex, crypto, metals, proportional bars</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>OCO Breakout</strong> — Hedge box, paired orders</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Hotkeys</strong></td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Notifications</strong> — Push, email, sound, screenshot, toast</td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+<tr><td><strong>Profiles &amp; Persistence</strong></td><td style="color:var(--green)">✓ Full</td><td style="color:var(--green)">✓ Full</td></tr>
+</table>
+<h3>Tab Layout</h3>
+<table>
+<tr><th>MT5 (8 tabs)</th><th>MT4 (7 tabs)</th></tr>
+<tr><td>Trade</td><td>Trade</td></tr>
+<tr><td>Pos</td><td>Pos</td></tr>
+<tr><td>Tools</td><td>Tools</td></tr>
+<tr><td>News</td><td>—</td></tr>
+<tr><td>Alerts</td><td>Alerts</td></tr>
+<tr><td>Stats</td><td>Stats</td></tr>
+<tr><td>Config</td><td>Config</td></tr>
+<tr><td>Edge (Insights)</td><td>Edge (Insights)</td></tr>
+</table>
+<p>The MT4 version has 7 tabs — the full MT5 set except <strong>News</strong>. As of v4.2 the <strong>Edge/Insights</strong> tab is available on both platforms; the MT4 build reconstructs logical trades from the classic order history and stores prospective metadata in the shared file sandbox. Only the News tab remains MT5-only, because MetaTrader 4 has no built-in economic calendar API.</p>
+<h3>Why No News Calendar on MT4?</h3>
+<div class="card blue-hl">
+<p>MetaTrader 5 includes a native <code>CalendarValueHistory</code> function that provides real-time economic event data directly from MetaQuotes servers. MetaTrader 4 has no equivalent API. Rather than displaying an empty or non-functional tab, the MT4 build removes the News tab entirely and gives you a clean 7-tab layout.</p>
 </div>
-
+<h3>Other Technical Differences</h3>
+<table>
+<tr><th>Area</th><th>MT5</th><th>MT4</th></tr>
+<tr><td><strong>Order API</strong></td><td>Uses <code>CTrade</code> class, <code>PositionSelect</code>, <code>OrderSend</code> with request struct</td><td>Uses classic <code>OrderSend()</code>, <code>OrderSelect()</code>, <code>OrderModify()</code></td></tr>
+<tr><td><strong>Position model</strong></td><td>Netting or hedging (broker-dependent)</td><td>Always hedging (multiple positions per symbol)</td></tr>
+<tr><td><strong>Ticket type</strong></td><td><code>ulong</code> (64-bit)</td><td><code>int</code> (32-bit)</td></tr>
+<tr><td><strong>Symbol info</strong></td><td><code>SymbolInfoDouble()</code>, <code>SymbolInfoString()</code></td><td><code>MarketInfo()</code></td></tr>
+<tr><td><strong>Input groups</strong></td><td><code>input group "..."</code> supported</td><td>No input groups (flat parameter list)</td></tr>
+<tr><td><strong>News-based trade block</strong></td><td>Blocks trading before/after high-impact events</td><td>Not active (no calendar data source)</td></tr>
+</table>
+<h3>Check the installation</h3><p>Use the MT4 product in MetaTrader 4 and the MT5 product in MetaTrader 5. Both are Expert Advisors. Market manages the executable files. Customers do not need source files, include folders or MetaEditor.</p><p>MT5 has a calendar tab. The MT4 history model also handles partial closes differently. Compare the rows above before transferring a workflow.</p></section>
+<div class="back-top"><a href="#top">↑ Back to top</a></div>
+</div>
 <footer>
-  <p><strong>G-Labs Trade Manager v4.21</strong> &mdash; G-Labs Trading Technologies</p>
-  <p>Pure UI &bull; No BMP &bull; Zero DLL &bull; Built for MetaTrader 5 &amp; MetaTrader 4</p>
+<p><strong>G-Labs Trade Manager v4.21</strong> — G-Labs Trading Technologies</p>
+<p>Pure UI • No BMP • Zero DLL • Built for MetaTrader 5 &amp; MetaTrader 4</p>
 </footer>
-
-</body>
+<script>
+(()=>{const g=document.querySelector('#fieldbook');if(!g)return;
+const t=g.querySelector('.af-index input'),rows=[...g.querySelectorAll('.af-index tbody tr')];function filter(){let n=0;for(let r of rows){r.hidden=!t.value.trim().toLowerCase().split(/\s+/).every(w=>r.textContent.toLowerCase().includes(w));if(!r.hidden)n++}g.querySelector('.af-index output').textContent=n? n+' matching settings':'No matches. Try a shorter word or check the edition.'}
+t.oninput=filter;filter();
+function open(){if(location.hash==='#settings-lookup')g.querySelector('.af-index').open=true}window.addEventListener('hashchange',open);open();
+g.querySelectorAll('.af-test').forEach(card=>{
+let out=card.querySelector('output'),ins=[...card.querySelectorAll('input,select')],run=()=>{if(ins.some(x=>x.value===''||!x.validity.valid)){out.textContent='Complete each box using the range shown.';return}
+let [a,b,c,d]=ins.map(e=>Number(e.value)),f=n=>Number(n).toFixed(5),pct=n=>Number(n).toFixed(1)+'%',s='';
+switch(card.dataset.test){
+case 'tm':s='Preferred size before fitting or rounding is '+pct(a*b*c/10000)+' wide and '+pct(a*b*d/10000)+' high, relative to the design. If controls overlap, lower the global scale first.';break;
+case 'se':s=a<=b?'The high must exceed the low.': 'Midpoint '+((a+b)/2).toFixed(6)+'   •   Width '+((a-b)*10000).toFixed(1)+' pips. From the marker, TP1 '+f(c+d*(a-b))+'   •   TP2 '+f(c+d*2*(a-b))+'.';break;
+case 'am':s=b>0?'Maximum '+(a/b).toFixed(2)+' ADR   •   Current '+(c/b).toFixed(2)+' ADR   •   Given back '+((a-c)/b).toFixed(2)+' ADR.':'';if(c>a)s='The current move cannot exceed the maximum measured over the same window.';break;
+case 'ml':s='SL '+f(a-d*b/10000)+'   •   ML1 '+f(a+d*b*c/10000)+'   •   ML2 '+f(a+d*2*b*c/10000)+'   •   ML3 '+f(a+d*3*b*c/10000)+'.';break;
+case 'co':s=a<=b?'Choose a swing high above the low.':c>a?'Above the selected high. Check the study’s break label and bar time.':c<b?'Below the selected low. Check the study’s break label and bar time.':'Inside or at the edge of the example range. A wick or touch alone does not answer this close-based exercise.';break;}
+out.textContent=s};ins.forEach(e=>e.oninput=run);run()})
+})();</script><script>function openGuideLookup(){if(location.hash==='#settings-lookup'){const d=document.getElementById('settings-lookup');d.open=true;d.scrollIntoView()}}window.addEventListener('hashchange',openGuideLookup);window.addEventListener('load',openGuideLookup)</script></body>
 </html>
