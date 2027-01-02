@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Scanner | Price, volume and market cap | G-Labs</title>
+<meta name="description" content="Screen up to 750 crypto assets by 24-hour price change, market cap and turnover. Inspect each match with G-Labs’ free market scanner.">
+<link rel="canonical" href="https://www.g-labs.software/crypto-scanner.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="crypto-scanner.css">
+<script src="crypto-scanner.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img src="favicon.svg" width="32" height="32" alt="">G-LABS <span>SOFTWARE</span></a>
+<nav aria-label="Site"><a href="index.html">Home</a><a href="global_intel.html">Trader Hub</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><h1>Crypto Scanner</h1><p>Compare 24-hour moves, trading volume and market size in USD.</p></div>
+<div class="source"><div class="status" id="status" role="status">Collecting prices…</div>
+<span>Data provided by <a href="https://www.coinlore.com/" rel="noopener" target="_blank">CoinLore</a></span></div>
+</section>
+<noscript>Enable JavaScript to load the market data and filters.</noscript>
+<p id="notice" class="warning" role="status" hidden></p>
+<section class="metrics" aria-label="Market overview">
+<div><h2>Assets scanned</h2><b id="scanned">—</b><small>Top 750 by market cap</small></div>
+<div><h2>Up in 24 hours</h2><b id="rising">—</b><div id="bar" class="breadth"><i></i></div></div>
+<div><h2>Bitcoin · 24h</h2><b id="bitcoin">—</b><small id="btcprice">BTC / USD</small></div>
+<div class="focus"><h2>Growth matches</h2><b id="matches">—</b><small id="subset">All four filters met</small></div>
+</section>
+<section class="results" aria-label="Scan results">
+<div class="tools">
+<div class="filters" role="group" aria-label="Market filters">
+<button type="button" data-scope="match" aria-pressed="true">Growth matches</button>
+<button type="button" data-scope="band" aria-pressed="false">$10M–$500M</button>
+<button type="button" data-scope="all" aria-pressed="false">All assets</button>
+</div>
+<div class="find">
+<label><span class="visually">Search this view by name or symbol</span><input type="search" id="query" placeholder="Search this view" maxlength="80" autocomplete="off"></label>
+<label><span class="visually">Sort by</span><select id="sort"><option value="change">24h gain ↓</option><option value="fall">24h loss ↓</option><option value="cap">Market cap ↓</option><option value="volume">Volume ↓</option><option value="turn">Turnover ↓</option><option value="week">7d gain ↓</option></select></label>
+</div>
+</div>
+<p class="rule" id="rules">Market cap $10M–$500M · Price up to $5 · 24h gain at least 15% · Turnover above 2%</p>
+<div id="loading" class="message" role="status"><strong>Checking the market</strong>A fresh scan takes about ten seconds. Cached results load sooner.</div>
+<div id="board" hidden>
+<div class="labels" aria-hidden="true"><span>Asset</span><span>Price</span><span>24h change</span><span>7d change</span><span>Market cap</span><span>24h volume</span><span>Turnover</span><span></span></div>
+<div id="rows"></div>
+<div class="message" id="empty" hidden><strong id="why"></strong><button type="button" id="reset">View all assets</button></div>
+<div class="pagination"><span id="range" aria-live="polite"></span><span><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></span></div>
+</div>
+</section>
+<div class="info">
+<div><h2>Why did a coin match?</h2><p>Open any row to check each of the four filters. Turnover is 24-hour trading volume divided by market cap. A high ratio alone says little about how easily you could sell.</p></div>
+<div><h2>When does it update?</h2><p>G-Labs checks for a new scan every 15 minutes while this page is in use. Source times are in UTC. We skip duplicate coins and incomplete quotes.</p><p id="timing"></p></div>
+</div>
+<footer>Market data for research only. Price moves describe the past. Crypto assets are volatile and you can lose your entire investment. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+</main></body></html>
